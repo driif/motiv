@@ -1,5 +1,11 @@
 # @driif/motiv
 
+## 0.43.0
+
+### Minor Changes
+
+- ede9e5a: New comic style: `@driif/motiv/comic` and `comic.css` cover every component category with inked panels, hard shadows, halftone dots and click bursts, plus `Burst`, `SpeechBubble`, `Caption` and `TradingCard`.
+
 ## 0.42.0
 
 ### Minor Changes
