@@ -1,0 +1,146 @@
+@layer motiv.components {
+  .motiv-comic-chips {
+    --_accent: var(--motiv-chip-accent, var(--motiv-color-secondary));
+
+    font-size: var(--motiv-font-size);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 2.5);
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-comic-chips__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--motiv-space) * 2.5);
+  }
+
+  /* A sticker that lifts on hover and gets slapped down, tilted and green, when pressed. */
+  .motiv-comic-chips__chip {
+    --_lift: 3px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2);
+    box-sizing: border-box;
+    min-height: var(--motiv-control-height);
+    padding: 0 calc(var(--motiv-space) * 3.5) 0 calc(var(--motiv-space) * 2);
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--motiv-chip-color, var(--motiv-color-text));
+    background: var(--motiv-chip-bg, var(--motiv-color-surface));
+    border: 2px solid var(--motiv-chip-border-color, var(--motiv-comic-line-color));
+    border-radius: var(--motiv-chip-radius, 999px 900px 999px 950px);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
+    cursor: pointer;
+    transition:
+      transform 0.18s var(--motiv-ease-spring),
+      box-shadow 0.18s var(--motiv-ease-spring);
+
+    &:hover {
+      --_lift: 5px;
+
+      transform: translate(-2px, -2px);
+    }
+
+    &:active {
+      --_lift: 1px;
+
+      transform: translate(2px, 2px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--motiv-comic-ink);
+      background: var(--_accent);
+      rotate: -2deg;
+    }
+  }
+
+  .motiv-comic-chips__box {
+    display: inline-grid;
+    place-items: center;
+    width: 1.1em;
+    height: 1.1em;
+    background: var(--motiv-comic-paper);
+    border: 2px solid var(--motiv-comic-line-color);
+    border-radius: 50%;
+
+    & svg {
+      width: 0.85em;
+      height: 0.85em;
+      fill: none;
+      stroke: var(--motiv-comic-ink);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      scale: 0;
+      transition: scale 0.22s var(--motiv-ease-spring);
+    }
+
+    [aria-pressed="true"] > & svg {
+      scale: 1;
+    }
+  }
+
+  .motiv-comic-chips__summary {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 3);
+    min-height: var(--motiv-control-height);
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 700;
+    color: var(--motiv-color-text-muted);
+  }
+
+  .motiv-comic-chips__clear {
+    padding: 0 var(--motiv-space);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--motiv-color-text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--motiv-comic-wobble-sm);
+    cursor: pointer;
+    text-decoration: underline var(--motiv-comic-line) var(--_accent);
+    text-underline-offset: 0.2em;
+    transition: transform 0.16s var(--motiv-ease-spring);
+
+    &:hover {
+      transform: rotate(-3deg) scale(1.06);
+    }
+
+    &:disabled {
+      visibility: hidden;
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-chips__chip,
+    .motiv-comic-chips__box svg,
+    .motiv-comic-chips__clear {
+      transition: none;
+    }
+
+    .motiv-comic-chips__chip,
+    .motiv-comic-chips__clear {
+      &:is(:hover, :active) {
+        transform: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,210 @@
+@layer motiv.components {
+  .motiv-comic-btn {
+    --_ink: var(--motiv-comic-line-color);
+    --_bg: var(--motiv-button-bg, var(--motiv-color-primary));
+    --_text: var(--motiv-button-color, var(--motiv-color-on-primary));
+    --_border: var(--motiv-button-border-color, var(--_ink));
+    --_lift: 4px;
+
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--motiv-space) * 2);
+    min-height: var(--motiv-button-height, var(--_height));
+    padding: 0 var(--motiv-button-px, var(--_px));
+    font-family: var(--motiv-button-font, var(--motiv-font-title));
+    font-size: var(--_font-size);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: var(--_text);
+    background: var(--_bg);
+    border: var(--motiv-button-border-width, var(--motiv-comic-line)) solid var(--_border);
+    border-radius: var(--motiv-button-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--_lift) var(--_lift) 0 var(--_ink);
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring);
+
+    /* Hatching that "boils" on hover: the hatch jitters between three positions. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--motiv-comic-hatch);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) {
+      --_lift: 6px;
+
+      background: var(--motiv-button-bg-hover, var(--_bg));
+      border-color: var(--motiv-button-border-color-hover, var(--_border));
+      transform: translate(-2px, -2px);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    /* Boil on hover only: a focused button would jitter for as long as it keeps focus. */
+    &:hover:not(:disabled, [aria-disabled="true"])::before {
+      animation: motiv-comic-btn-boil 0.36s steps(1) infinite;
+    }
+
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      --_lift: 1px;
+
+      transform: translate(3px, 3px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+      --_lift: 2px;
+
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    &[aria-busy="true"] {
+      cursor: progress;
+    }
+  }
+
+  .motiv-comic-btn--sm {
+    --_height: var(--motiv-control-height);
+    --_px: calc(var(--motiv-space) * 3.5);
+    --_font-size: var(--motiv-font-size);
+    --_lift: 3px;
+  }
+  .motiv-comic-btn--md {
+    --_height: var(--motiv-field-height);
+    --_px: calc(var(--motiv-space) * 5);
+    --_font-size: var(--motiv-font-size-lg);
+  }
+  .motiv-comic-btn--lg {
+    --_height: calc(var(--motiv-control-height) * 1.75);
+    --_px: calc(var(--motiv-space) * 7);
+    --_font-size: var(--motiv-font-size-xl);
+  }
+
+  .motiv-comic-btn--secondary {
+    --_bg: var(--motiv-button-bg, var(--motiv-color-secondary));
+    --_text: var(--motiv-button-color, var(--motiv-color-on-secondary));
+  }
+
+  .motiv-comic-btn--danger {
+    --_bg: var(--motiv-button-bg, var(--motiv-color-danger));
+    --_text: var(--motiv-button-color, var(--motiv-color-on-danger));
+  }
+
+  .motiv-comic-btn--outline {
+    --_bg: var(--motiv-button-bg, var(--motiv-color-surface));
+    --_text: var(--motiv-button-color, var(--motiv-color-text));
+    --_border: var(
+      --motiv-button-outline-border-color,
+      var(--motiv-button-border-color, var(--_ink))
+    );
+  }
+
+  .motiv-comic-btn--ghost {
+    --_bg: var(--motiv-button-bg, transparent);
+    --_text: var(--motiv-button-color, var(--motiv-color-text));
+    --_border: var(--motiv-button-border-color, transparent);
+
+    box-shadow: none;
+
+    &:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) {
+      --_bg: var(--motiv-button-bg, var(--motiv-color-primary-subtle));
+
+      border-color: var(--motiv-button-border-color-hover, var(--motiv-color-text));
+      border-style: dashed;
+      transform: rotate(-1.5deg);
+    }
+
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      transform: translate(1px, 1px) rotate(-1.5deg);
+    }
+  }
+
+  .motiv-comic-btn__icon {
+    display: inline-flex;
+
+    & > svg {
+      width: 1.15em;
+      height: 1.15em;
+    }
+  }
+
+  .motiv-comic-btn__spinner {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    border: var(--motiv-comic-line) solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: motiv-comic-btn-spin 0.7s linear infinite;
+  }
+
+  /* Without iconLeft there is no slot to take over, so the spinner overlays the label to keep width. */
+  .motiv-comic-btn__spinner--overlay {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+
+    & + .motiv-comic-btn__label {
+      opacity: 0;
+    }
+  }
+
+  @keyframes motiv-comic-btn-boil {
+    0% {
+      transform: none;
+    }
+    33% {
+      transform: translate(-0.5px, 0.5px) rotate(-0.4deg);
+    }
+    66% {
+      transform: translate(0.5px, -0.5px) rotate(0.4deg);
+    }
+  }
+
+  @keyframes motiv-comic-btn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-btn {
+      transition: none;
+
+      &:is(:hover, :focus-visible, :active):not(:disabled, [aria-disabled="true"]) {
+        transform: none;
+
+        &::before {
+          animation: none;
+        }
+      }
+    }
+
+    .motiv-comic-btn__spinner {
+      animation-duration: 2.4s;
+    }
+  }
+}

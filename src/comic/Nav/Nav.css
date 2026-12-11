@@ -1,0 +1,116 @@
+@layer motiv.components {
+  .motiv-comic-nav {
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size);
+    width: 100%;
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-comic-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 1.5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .motiv-comic-nav__item {
+    --_lift: 0px;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    width: 100%;
+    min-height: var(--motiv-field-height);
+    padding: 0 calc(var(--motiv-space) * 3);
+    font: inherit;
+    font-weight: 800;
+    text-align: start;
+    text-decoration: none;
+    color: var(--motiv-nav-color, var(--motiv-color-text));
+    background: transparent;
+    border: var(--motiv-comic-line) solid transparent;
+    border-radius: var(--motiv-nav-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring),
+      background-color var(--motiv-duration) var(--motiv-ease);
+
+    &:hover {
+      background: color-mix(in oklch, var(--motiv-comic-gold) 30%, transparent);
+      border-color: var(--motiv-comic-line-color);
+      border-style: dashed;
+    }
+
+    /* The current page is a sticker slapped on the list. */
+    &[aria-current="page"] {
+      --_lift: 3px;
+
+      color: var(--motiv-color-on-primary);
+      background: var(--motiv-nav-accent, var(--motiv-color-primary));
+      border-color: var(--motiv-comic-line-color);
+      border-style: solid;
+      transform: rotate(-1deg);
+    }
+
+    &:active {
+      --_lift: 0px;
+
+      transform: translate(2px, 2px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .motiv-comic-nav__icon {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+
+    & > svg {
+      width: var(--motiv-icon-size);
+      height: var(--motiv-icon-size);
+    }
+  }
+
+  .motiv-comic-nav__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* An ink tag with gold lettering, readable on paper and on the orange sticker. */
+  .motiv-comic-nav__count {
+    flex-shrink: 0;
+    min-width: 1.6em;
+    padding: 0 calc(var(--motiv-space) * 1.5);
+    font-family: var(--motiv-font-title);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--motiv-comic-gold);
+    background: var(--motiv-comic-ink);
+    border-radius: var(--motiv-comic-wobble-sm);
+    transform: rotate(3deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-nav__item {
+      transition: none;
+
+      &:is([aria-current="page"], :active) {
+        transform: none;
+      }
+    }
+  }
+}

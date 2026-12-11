@@ -1,0 +1,208 @@
+@layer motiv.components {
+  .motiv-comic-toast-stack {
+    position: fixed;
+    z-index: 1000;
+    right: calc(var(--motiv-space) * 4);
+    bottom: calc(var(--motiv-space) * 4);
+    width: min(calc(var(--motiv-space) * 96), calc(100% - var(--motiv-space) * 8));
+    pointer-events: none;
+    color: var(--motiv-toast-color, var(--motiv-color-text));
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-sm);
+    line-height: var(--motiv-line-height);
+  }
+
+  /* Padding leaves room for the tilt, the hard shadow and the slam-in overshoot. */
+  .motiv-comic-toast-stack__list {
+    box-sizing: border-box;
+    display: grid;
+    gap: calc(var(--motiv-space) * 4);
+    max-height: calc(100dvh - var(--motiv-space) * 8);
+    margin: 0;
+    padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 4) calc(var(--motiv-space) * 4)
+      calc(var(--motiv-space) * 3);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    list-style: none;
+    pointer-events: auto;
+  }
+
+  .motiv-comic-toast-stack__list:empty {
+    display: none;
+  }
+
+  /* A narration caption that slams onto the page, tilted a little; the tone is the sticker. */
+  .motiv-comic-toast {
+    --_tone: var(--motiv-color-primary);
+    --_tag: "i";
+
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--motiv-space) * 3);
+    padding: calc(var(--motiv-space) * 3);
+    background: var(--motiv-toast-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-toast-border-color, var(--motiv-comic-line-color));
+    border-radius: var(--motiv-toast-radius, var(--motiv-comic-wobble));
+    box-shadow: var(--motiv-comic-shadow-sm);
+    rotate: -0.8deg;
+    opacity: 1;
+    transform: none;
+    transition-property: opacity, transform;
+    transition-duration: 0.32s;
+    transition-timing-function: var(--motiv-ease-spring);
+
+    &:nth-child(even) {
+      rotate: 0.8deg;
+    }
+
+    @starting-style {
+      opacity: 0;
+      transform: translateX(calc(var(--motiv-space) * 12)) scale(1.3) rotate(6deg);
+    }
+  }
+
+  .motiv-comic-toast--success {
+    --_tone: var(--motiv-color-success);
+    --_tag: "✓";
+  }
+
+  .motiv-comic-toast--error {
+    --_tone: var(--motiv-color-danger);
+    --_tag: "!";
+  }
+
+  .motiv-comic-toast[data-exiting] {
+    opacity: 0;
+    transform: translateX(calc(var(--motiv-space) * 12)) rotate(8deg) scale(0.9);
+    pointer-events: none;
+  }
+
+  .motiv-comic-toast__tag {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--motiv-field-height);
+    height: var(--motiv-field-height);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-xl);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--motiv-comic-ink);
+    background: var(--_tone);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+    border-radius: 50% 46% 52% 44% / 46% 52% 44% 50%;
+    box-shadow: 2px 2px 0 var(--motiv-comic-line-color);
+    rotate: -8deg;
+
+    &::before {
+      content: var(--_tag);
+    }
+  }
+
+  /* Bangers draws i as a capital I, so the info tag uses the body font. */
+  .motiv-comic-toast--info > .motiv-comic-toast__tag {
+    font-family: var(--motiv-font-body);
+    font-weight: 900;
+  }
+
+  .motiv-comic-toast__content {
+    flex: 1;
+    min-width: 0;
+    padding-block: calc(var(--motiv-space) * 0.5);
+    overflow-wrap: anywhere;
+  }
+
+  .motiv-comic-toast__title {
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .motiv-comic-toast__description {
+    margin-top: calc(var(--motiv-space) * 0.5);
+    font-weight: 600;
+    color: var(--motiv-color-text-muted);
+  }
+
+  .motiv-comic-toast__action {
+    margin-top: calc(var(--motiv-space) * 2);
+    padding: calc(var(--motiv-space) * 0.5) calc(var(--motiv-space) * 3);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-align: start;
+    color: var(--motiv-comic-ink);
+    background: var(--motiv-comic-gold);
+    border: 2px solid var(--motiv-comic-line-color);
+    border-radius: var(--motiv-comic-wobble-sm);
+    box-shadow: 2px 2px 0 var(--motiv-comic-line-color);
+    cursor: pointer;
+  }
+
+  .motiv-comic-toast__dismiss {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--motiv-control-height);
+    height: var(--motiv-control-height);
+    padding: 0;
+    color: var(--motiv-toast-color, var(--motiv-color-text));
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: var(--motiv-comic-wobble-sm);
+    cursor: pointer;
+
+    & > svg {
+      width: var(--motiv-icon-size-sm);
+      height: var(--motiv-icon-size-sm);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+  }
+
+  .motiv-comic-toast__action,
+  .motiv-comic-toast__dismiss {
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 2px;
+    }
+
+    &:active {
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-comic-toast__action:hover:not(:active) {
+      background: color-mix(in oklch, var(--motiv-comic-gold), var(--motiv-comic-paper) 35%);
+    }
+
+    .motiv-comic-toast__dismiss:hover:not(:active) {
+      color: var(--motiv-comic-ink);
+      background: var(--motiv-comic-gold);
+      border-color: var(--motiv-comic-line-color);
+    }
+  }
+
+  /* The li keeps its transition at 0s so the exit timer still reads a duration and completes. */
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-toast,
+    .motiv-comic-toast[data-exiting] {
+      transition-duration: 0s;
+      transform: none;
+    }
+
+    .motiv-comic-toast__action:active,
+    .motiv-comic-toast__dismiss:active {
+      transform: none;
+    }
+  }
+}

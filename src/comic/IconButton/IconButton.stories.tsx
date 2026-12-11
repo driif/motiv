@@ -1,0 +1,60 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemePair } from '../../../.storybook/ThemePair';
+import { withComic } from '../../../.storybook/withComic';
+import { IconButton, IconButtonGroup } from './IconButton';
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+      <path d={d} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const edit = <Icon d="M4 20l4-1 11-11-3-3L5 16l-1 4z" />;
+
+function Group() {
+  return (
+    <IconButtonGroup label="Tools">
+      <IconButton icon={edit} label="Edit" />
+      <IconButton icon={<Icon d="M12 5v14M5 12h14" />} label="Add" />
+      <IconButton icon={<Icon d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" />} label="Delete" />
+    </IconButtonGroup>
+  );
+}
+
+const meta = {
+  title: 'Comic/IconButton',
+  component: IconButton,
+  decorators: [withComic],
+  args: { icon: edit, label: 'Edit' },
+} satisfies Meta<typeof IconButton>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const Small: Story = { args: { size: 'sm' } };
+
+export const RowHeight: Story = { args: { size: 'xs' } };
+
+export const Round: Story = { args: { shape: 'round' } };
+
+export const RoundSmall: Story = { args: { shape: 'round', size: 'sm' } };
+
+export const SmallInGroup: Story = {
+  render: () => (
+    <IconButtonGroup label="Row actions" size="sm">
+      <IconButton icon={edit} label="Edit row" />
+      <IconButton icon={<Icon d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" />} label="Delete row" />
+      <IconButton shape="round" icon={<Icon d="M12 5v14M5 12h14" />} label="Add row" />
+    </IconButtonGroup>
+  ),
+};
+
+export const InGroup: Story = { render: () => <Group /> };
+
+export const Themes: Story = {
+  render: () => <ThemePair>{() => <Group />}</ThemePair>,
+};

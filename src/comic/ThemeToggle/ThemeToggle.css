@@ -1,0 +1,153 @@
+@layer motiv.components {
+  .motiv-comic-theme-toggle {
+    --_bg: var(--motiv-theme-toggle-bg, var(--motiv-color-surface));
+    --_lift: 3px;
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: max(24px, var(--motiv-field-height));
+    height: max(24px, var(--motiv-field-height));
+    padding: 0;
+    color: var(--motiv-theme-toggle-color, var(--motiv-color-text));
+    background:
+      var(--motiv-comic-halftone) 0 0 / calc(var(--motiv-space) * 1.5)
+      calc(var(--motiv-space) * 1.5),
+      var(--_bg);
+    border: var(--motiv-comic-line) solid
+      var(--motiv-theme-toggle-border-color, var(--motiv-comic-line-color));
+    border-radius: var(--motiv-comic-wobble-sm);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring);
+
+    &:is(:hover, :focus-visible):not(:disabled) {
+      --_lift: 5px;
+
+      background-color: color-mix(in oklch, var(--_bg), var(--motiv-comic-gold) 45%);
+      transform: translate(-2px, -2px);
+    }
+
+    &:active:not(:disabled) {
+      --_lift: 0px;
+
+      transform: translate(3px, 3px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-comic-theme-toggle svg {
+    grid-area: 1 / 1;
+    width: 76%;
+    height: 76%;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+      scale 0.42s var(--motiv-ease-spring),
+      rotate 0.42s var(--motiv-ease-spring),
+      opacity 0.2s var(--motiv-ease);
+  }
+
+  .motiv-comic-theme-toggle__sun {
+    fill: none;
+    stroke: currentColor;
+
+    & circle {
+      fill: var(--motiv-comic-gold);
+      stroke: var(--motiv-comic-ink);
+    }
+  }
+
+  .motiv-comic-theme-toggle__moon {
+    fill: var(--motiv-comic-paper);
+    stroke: var(--motiv-comic-line-color);
+    stroke-width: 1.5;
+  }
+
+  .motiv-comic-theme-toggle__star {
+    fill: var(--motiv-comic-gold);
+    stroke-width: 1;
+  }
+
+  /* The hidden icon spins down to nothing; the shown one springs back past full size. */
+  .motiv-comic-theme-toggle__moon,
+  .motiv-comic-theme-toggle--dark .motiv-comic-theme-toggle__sun {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -120deg;
+  }
+
+  .motiv-comic-theme-toggle--dark .motiv-comic-theme-toggle__moon {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+
+  .motiv-comic-theme-toggle:is(:hover, :focus-visible):not(:disabled) {
+    & .motiv-comic-theme-toggle__sun {
+      rotate: 45deg;
+    }
+
+    & .motiv-comic-theme-toggle__moon {
+      rotate: -18deg;
+    }
+  }
+
+  /* With no aria-pressed yet (server render, before hydration) the root theme picks the icon. */
+  :root[data-theme="dark"] .motiv-comic-theme-toggle:not([aria-pressed]) {
+    & .motiv-comic-theme-toggle__sun {
+      opacity: 0;
+      scale: 0.2;
+    }
+
+    & .motiv-comic-theme-toggle__moon {
+      opacity: 1;
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .motiv-comic-theme-toggle:not([aria-pressed]) {
+      & .motiv-comic-theme-toggle__sun {
+        opacity: 0;
+        scale: 0.2;
+      }
+
+      & .motiv-comic-theme-toggle__moon {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-theme-toggle,
+    .motiv-comic-theme-toggle svg {
+      transition: none;
+    }
+
+    .motiv-comic-theme-toggle:is(:hover, :focus-visible, :active):not(:disabled) {
+      transform: none;
+
+      & :is(.motiv-comic-theme-toggle__sun, .motiv-comic-theme-toggle__moon) {
+        rotate: 0deg;
+      }
+    }
+  }
+}

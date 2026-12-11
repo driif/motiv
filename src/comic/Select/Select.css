@@ -1,0 +1,214 @@
+@layer motiv.components {
+  .motiv-comic-select {
+    --_accent: var(--motiv-select-accent, var(--motiv-color-primary));
+    --_bg: var(--motiv-select-bg, var(--motiv-color-surface));
+    --_border: var(--motiv-select-border-color, var(--motiv-comic-line-color));
+    /* A gold highlighter that keeps ink text in both themes. */
+    --_hover: var(
+      --motiv-select-bg-hover,
+      color-mix(in oklch, var(--motiv-comic-paper), var(--motiv-comic-gold) 70%)
+    );
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 1.5);
+    min-width: 0;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-select-color, var(--motiv-color-text));
+  }
+
+  .motiv-comic-select__label {
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .motiv-comic-select__anchor {
+    position: relative;
+  }
+
+  .motiv-comic-select__trigger {
+    --_lift: 3px;
+
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--motiv-field-height);
+    padding: 0 0 0 calc(var(--motiv-space) * 3.5);
+    overflow: hidden;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-align: start;
+    background: var(--_bg);
+    border: var(--motiv-comic-line) solid var(--_border);
+    border-radius: var(--motiv-select-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring);
+
+    &:active:not(:disabled) {
+      --_lift: 1px;
+
+      transform: translate(2px, 2px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      --_lift: 2px;
+
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-comic-select__value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .motiv-comic-select__value--empty {
+    font-weight: 600;
+    color: var(--motiv-color-text-muted);
+  }
+
+  /* A small ink sticker: readable on every fill because it carries its own paper. */
+  .motiv-comic-select__code {
+    flex-shrink: 0;
+    padding: 0 calc(var(--motiv-space) * 1.5);
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    color: var(--motiv-comic-ink);
+    background: var(--motiv-comic-paper);
+    border: 2px solid var(--motiv-comic-line-color);
+    border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px;
+  }
+
+  /* The arrow sits in a gold tab cut off by an ink line, like a panel gutter. */
+  .motiv-comic-select__cap {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    flex-shrink: 0;
+    width: calc(var(--motiv-space) * 9);
+    color: var(--motiv-comic-ink);
+    background: var(--motiv-comic-gold);
+    border-inline-start: var(--motiv-comic-line) solid var(--_border);
+  }
+
+  .motiv-comic-select__arrow {
+    width: 60%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s var(--motiv-ease-spring);
+
+    .motiv-comic-select--open & {
+      transform: rotate(180deg);
+    }
+  }
+
+  .motiv-comic-select__list {
+    position: fixed;
+    inset: auto;
+    z-index: 10;
+    box-sizing: border-box;
+    display: grid;
+    align-content: start;
+    gap: calc(var(--motiv-space) * 0.5);
+    margin: 0;
+    padding: calc(var(--motiv-space) * 1.5);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-select-color, var(--motiv-color-text));
+    background: var(--_bg);
+    border: var(--motiv-comic-line) solid var(--_border);
+    border-radius: var(--motiv-select-radius, var(--motiv-comic-wobble));
+    box-shadow: var(--motiv-comic-shadow);
+    transform-origin: 50% calc(var(--_flip, 0) * 100%);
+    transition:
+      opacity 0.14s var(--motiv-ease),
+      transform 0.24s var(--motiv-ease-spring);
+
+    &[hidden] {
+      display: none;
+    }
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.9) rotate(-1.5deg);
+    }
+  }
+
+  .motiv-comic-select__option {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    min-height: calc(var(--motiv-row-height) * 1.35);
+    padding: calc(var(--motiv-space) * 1.5) calc(var(--motiv-space) * 3);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    border: 2px solid transparent;
+    border-radius: var(--motiv-comic-wobble-sm);
+    cursor: pointer;
+
+    &[aria-selected="true"] {
+      color: var(--motiv-comic-ink);
+      background: var(--_accent);
+      border-color: var(--motiv-comic-line-color);
+    }
+  }
+
+  .motiv-comic-select__option--active {
+    border-color: var(--motiv-comic-line-color);
+    border-style: dashed;
+
+    &:not([aria-selected="true"]) {
+      color: var(--motiv-comic-ink);
+      background: var(--_hover);
+    }
+  }
+
+  .motiv-comic-select__hint {
+    margin: 0;
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+  }
+
+  @media (hover: hover) {
+    .motiv-comic-select__trigger:hover:not(:disabled, :active) {
+      --_lift: 5px;
+
+      transform: translate(-2px, -2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-select__trigger,
+    .motiv-comic-select__arrow,
+    .motiv-comic-select__list {
+      transition: none;
+    }
+
+    .motiv-comic-select__trigger:is(:hover, :active):not(:disabled) {
+      transform: none;
+    }
+  }
+}

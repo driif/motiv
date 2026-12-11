@@ -1,0 +1,106 @@
+@layer motiv.components {
+  /* clip-path would cut a border off, so the outer span inks the star's outline with drop-shadows. */
+  .motiv-comic-burst {
+    --_size: var(--motiv-burst-size, calc(var(--motiv-space) * 30));
+    --_ink: var(--motiv-comic-line-color);
+    --_line: var(--motiv-comic-line);
+
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    rotate: -8deg;
+    filter: drop-shadow(var(--_line) 0 0 var(--_ink))
+      drop-shadow(calc(var(--_line) * -1) 0 0 var(--_ink)) drop-shadow(0 var(--_line) 0 var(--_ink))
+      drop-shadow(0 calc(var(--_line) * -1) 0 var(--_ink))
+      drop-shadow(calc(var(--_line) + 1px) calc(var(--_line) + 1px) 0 var(--_ink));
+  }
+
+  .motiv-comic-burst__shape {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--_size);
+    aspect-ratio: 1;
+    padding: calc(var(--_size) * 0.15);
+    font-family: var(--motiv-font-title);
+    font-size: calc(var(--_size) * 0.24);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: normal;
+    color: var(--motiv-comic-ink);
+    background: radial-gradient(
+      circle,
+      color-mix(in oklch, var(--_tone), var(--motiv-comic-paper) 50%) 0 22%,
+      var(--_tone) 60%
+    );
+    clip-path: polygon(
+      50% 0%,
+      61% 18%,
+      82% 7%,
+      80% 30%,
+      100% 35%,
+      85% 52%,
+      98% 70%,
+      76% 72%,
+      74% 95%,
+      56% 82%,
+      40% 100%,
+      34% 78%,
+      12% 86%,
+      18% 64%,
+      0% 55%,
+      16% 40%,
+      4% 20%,
+      27% 22%,
+      32% 2%
+    );
+  }
+
+  .motiv-comic-burst--gold {
+    --_tone: var(--motiv-comic-gold);
+  }
+
+  .motiv-comic-burst--orange {
+    --_tone: var(--motiv-color-primary);
+  }
+
+  .motiv-comic-burst--green {
+    --_tone: var(--motiv-color-secondary);
+  }
+
+  /* The click burst of Button and IconButton, placed at the pointer by inline left/top. */
+  .motiv-comic-pow {
+    --motiv-burst-size: calc(var(--motiv-field-height) * 1.9);
+
+    position: fixed;
+    z-index: 1000;
+    translate: -50% -50%;
+    pointer-events: none;
+    animation: motiv-comic-pow 0.65s var(--motiv-ease-spring) forwards;
+  }
+
+  @keyframes motiv-comic-pow {
+    0% {
+      scale: 0.2;
+      rotate: -28deg;
+    }
+    55% {
+      scale: 1;
+      rotate: 0deg;
+      opacity: 1;
+    }
+    100% {
+      scale: 1.1;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-pow {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,134 @@
+@layer motiv.components {
+  .motiv-comic-menu-button {
+    --_bg: var(--motiv-menu-button-bg, var(--motiv-color-surface));
+    --_lift: 3px;
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-grid;
+    flex-shrink: 0;
+    width: max(24px, var(--motiv-field-height));
+    height: max(24px, var(--motiv-field-height));
+    padding: 0;
+    color: var(--motiv-menu-button-color, var(--motiv-color-text));
+    background: var(--_bg);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+    border-radius: var(--motiv-menu-button-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring);
+
+    &:is(:hover, :focus-visible):not(:disabled) {
+      --_lift: 5px;
+
+      background: color-mix(in oklch, var(--_bg), var(--motiv-comic-gold) 45%);
+      transform: translate(-2px, -2px);
+    }
+
+    /* Open reads as pressed in: the button sits down on its shadow. */
+    &:is(:active, [aria-expanded="true"]):not(:disabled) {
+      --_lift: 0px;
+
+      transform: translate(3px, 3px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  /* Hand-inked bars, a little askew, on the centre row; transforms stack them and cross them. */
+  .motiv-comic-menu-button__bar {
+    --_y: 0px;
+    --_r: 0deg;
+
+    grid-area: 1 / 1;
+    place-self: center;
+    width: 55%;
+    height: 3px;
+    background: currentColor;
+    border-radius: 2px;
+    transform: translateY(var(--_y)) rotate(var(--_r));
+    transition:
+      transform 0.38s var(--motiv-ease-spring),
+      opacity 0.15s var(--motiv-ease);
+
+    &:nth-child(1) {
+      --_y: -7px;
+      --_r: -3deg;
+    }
+
+    &:nth-child(2) {
+      --_r: 1deg;
+    }
+
+    &:nth-child(3) {
+      --_y: 7px;
+      --_r: -2deg;
+    }
+  }
+
+  .motiv-comic-menu-button[aria-expanded="true"] .motiv-comic-menu-button__bar {
+    --_y: 0px;
+
+    &:nth-child(1) {
+      --_r: 45deg;
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      --_r: -45deg;
+    }
+  }
+
+  /* The bars boil while the pointer is over the closed button. */
+  @media (prefers-reduced-motion: no-preference) {
+    .motiv-comic-menu-button:not([aria-expanded="true"]):hover .motiv-comic-menu-button__bar {
+      animation: motiv-comic-menu-button-boil 0.36s steps(1) infinite;
+
+      &:nth-child(2) {
+        animation-delay: -0.12s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: -0.24s;
+      }
+    }
+  }
+
+  @keyframes motiv-comic-menu-button-boil {
+    0% {
+      scale: 1 1;
+    }
+    33% {
+      scale: 0.82 1.2;
+    }
+    66% {
+      scale: 1.08 0.9;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-menu-button,
+    .motiv-comic-menu-button__bar {
+      transition: none;
+    }
+
+    .motiv-comic-menu-button:is(:hover, :focus-visible, :active, [aria-expanded="true"]):not(
+        :disabled
+      ) {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,129 @@
+@layer motiv.components {
+  .motiv-comic-card {
+    --_bg: var(--motiv-color-surface);
+    --_shadow: var(--motiv-comic-shadow);
+
+    font-size: var(--motiv-font-size);
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--motiv-card-gap, calc(var(--motiv-space) * 4));
+    padding: var(--motiv-card-padding, var(--_pad));
+    color: var(--motiv-color-text);
+    background-color: var(--motiv-card-bg, var(--_bg));
+    background-image: var(--_dots, none);
+    background-size: calc(var(--motiv-space) * 2.25) calc(var(--motiv-space) * 2.25);
+    border: var(--motiv-comic-line) solid
+      var(--motiv-card-border-color, var(--motiv-comic-line-color));
+    border-radius: var(--motiv-card-radius, var(--motiv-comic-wobble));
+    box-shadow: var(--motiv-card-shadow, var(--_shadow));
+  }
+
+  .motiv-comic-card--outlined {
+    --_bg: transparent;
+    --_shadow: none;
+  }
+
+  /* A tinted panel with halftone dots, like a flashback panel. */
+  .motiv-comic-card--subtle {
+    --_bg: color-mix(in oklch, var(--motiv-color-primary) 16%, var(--motiv-color-surface));
+    --_dots: var(--motiv-comic-halftone);
+    --_shadow: var(--motiv-comic-shadow-sm);
+  }
+
+  .motiv-comic-card--p-none {
+    --_pad: 0;
+  }
+  .motiv-comic-card--p-sm {
+    --_pad: calc(var(--motiv-space) * 3);
+  }
+  .motiv-comic-card--p-md {
+    --_pad: calc(var(--motiv-space) * 5);
+  }
+  .motiv-comic-card--p-lg {
+    --_pad: calc(var(--motiv-space) * 8);
+  }
+
+  .motiv-comic-card--interactive {
+    cursor: pointer;
+    transition:
+      transform 0.3s var(--motiv-ease-spring),
+      box-shadow 0.3s var(--motiv-ease-spring);
+
+    &:is(:hover, :focus-visible) {
+      transform: translate(-3px, -4px) rotate(-0.6deg);
+      box-shadow: var(
+        --motiv-card-shadow-hover,
+        var(--motiv-card-shadow, var(--motiv-comic-shadow-lg))
+      );
+    }
+
+    &:active {
+      transform: translate(2px, 2px);
+      box-shadow: var(--motiv-comic-shadow-sm);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 5px;
+    }
+  }
+
+  /* In a narrow card the actions wrap below the heading. */
+  .motiv-comic-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 4);
+  }
+
+  .motiv-comic-card__heading {
+    flex: 1 1 calc(var(--motiv-space) * 40);
+    min-width: 0;
+  }
+
+  .motiv-comic-card__title {
+    margin: 0;
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-xl);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+  }
+
+  .motiv-comic-card__description {
+    margin: var(--motiv-space) 0 0;
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 600;
+    color: var(--motiv-color-text-muted);
+  }
+
+  .motiv-comic-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--motiv-space) * 3);
+  }
+
+  .motiv-comic-card__body {
+    flex: 1;
+  }
+
+  .motiv-comic-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: calc(var(--motiv-space) * 3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-card--interactive {
+      transition: none;
+
+      &:is(:hover, :focus-visible, :active) {
+        transform: none;
+      }
+    }
+  }
+}

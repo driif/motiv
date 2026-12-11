@@ -1,0 +1,115 @@
+@layer motiv.components {
+  /* Loaded after the shared Markdown.css: lettered headings, inked caption quotes and code panels. */
+  .motiv-markdown {
+    & :where(h1, h2, h3, h4, h5, h6) {
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    & :where(h1, h2) {
+      text-decoration-line: underline;
+      text-decoration-color: var(--motiv-color-primary);
+      text-decoration-thickness: 0.12em;
+      text-decoration-skip-ink: none;
+      text-underline-offset: 0.12em;
+    }
+
+    & :where(h1) {
+      text-shadow: 2px 2px 0 var(--motiv-color-primary);
+    }
+
+    & :where(strong) {
+      font-weight: 900;
+    }
+
+    & :where(ul) > li::marker {
+      color: var(--motiv-comic-focus);
+    }
+
+    & :where(ol) > li::marker {
+      font-family: var(--motiv-font-title);
+      letter-spacing: 0.04em;
+    }
+
+    /* Orange fails as text on paper: the ink stays the text colour, orange is the underline. */
+    & :where(a) {
+      color: inherit;
+      font-weight: 800;
+      text-decoration-line: underline;
+      text-decoration-color: var(--motiv-color-primary);
+      text-decoration-thickness: var(--motiv-comic-line);
+      text-underline-offset: 0.2em;
+      border-radius: 2px;
+    }
+
+    & :where(a):focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    & :where(a):active {
+      color: var(--motiv-comic-ink);
+      background: var(--motiv-comic-gold);
+    }
+
+    /* A narration caption box. */
+    & :where(blockquote) {
+      padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 4);
+      color: var(--motiv-comic-ink);
+      font-weight: 700;
+      font-style: italic;
+      background: var(--motiv-comic-paper);
+      border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+      border-radius: var(--motiv-comic-wobble-sm);
+      box-shadow: var(--motiv-comic-shadow-sm);
+    }
+
+    & :where(code) {
+      background: color-mix(in oklch, var(--motiv-comic-gold) 28%, var(--motiv-color-surface));
+      border: 2px solid var(--motiv-comic-line-color);
+      border-radius: 6px 3px 7px 3px / 3px 7px 3px 6px;
+    }
+
+    & :where(blockquote code) {
+      background: color-mix(in oklch, var(--motiv-comic-gold) 40%, var(--motiv-comic-paper));
+    }
+
+    & :where(pre) {
+      color: var(--motiv-comic-paper);
+      background: var(--motiv-comic-ink);
+      border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+      border-radius: var(--motiv-comic-wobble-sm);
+      box-shadow: 5px 5px 0 var(--motiv-color-primary);
+    }
+
+    & :where(pre) > code {
+      background: none;
+      border: 0;
+    }
+
+    & :where(img) {
+      border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+      border-radius: var(--motiv-comic-wobble-sm);
+    }
+
+    & :where(hr) {
+      height: calc(var(--motiv-space) * 1.5);
+      border: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--motiv-color-primary) 0 6px,
+        transparent 6px 9px,
+        var(--motiv-color-secondary) 9px 15px,
+        transparent 15px 18px
+      );
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-markdown :where(a):hover {
+      color: var(--motiv-comic-ink);
+      background: var(--motiv-comic-gold);
+    }
+  }
+}

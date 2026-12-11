@@ -1,0 +1,152 @@
+@layer motiv.components {
+  .motiv-comic-otp {
+    --_accent: var(--motiv-text-field-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: inline-flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+    border: 0;
+  }
+
+  .motiv-comic-otp__label {
+    padding: 0;
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .motiv-comic-otp__boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--motiv-space) * 2.5);
+    /* Room for the hard shadows and the focus lift. */
+    padding: 0 calc(var(--motiv-space) * 1.5) calc(var(--motiv-space) * 1.5) 0;
+  }
+
+  /* Each digit is a small inked panel; filled ones turn gold, a verified code pops green. */
+  .motiv-comic-otp__box {
+    --_lift: 3px;
+    --_fill: var(--motiv-text-field-bg, var(--motiv-color-surface));
+    --_ink: var(--motiv-text-field-color, var(--motiv-color-text));
+
+    box-sizing: border-box;
+    width: max(24px, calc(var(--motiv-space) * 11));
+    height: max(24px, calc(var(--motiv-space) * 13));
+    margin: 0;
+    padding: 0;
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-xl);
+    font-weight: 400;
+    text-align: center;
+    color: var(--_ink);
+    caret-color: var(--_accent);
+    background: var(--_fill);
+    border: var(--motiv-comic-line) solid
+      var(--motiv-text-field-border-color, var(--motiv-comic-line-color));
+    border-radius: var(--motiv-text-field-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--_lift) var(--_lift) 0 var(--_shadow-color, var(--motiv-comic-line-color));
+    outline: none;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring),
+      background-color 0.16s var(--motiv-ease);
+
+    &:nth-child(even) {
+      rotate: 1.5deg;
+    }
+
+    &:nth-child(odd) {
+      rotate: -1deg;
+    }
+
+    &[data-filled] {
+      --_fill: color-mix(in oklch, var(--motiv-comic-gold) 75%, var(--motiv-comic-paper));
+      --_ink: var(--motiv-comic-ink);
+    }
+
+    &:focus {
+      --_lift: 5px;
+      --_shadow-color: var(--_accent);
+
+      transform: translate(-2px, -2px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      --_lift: 1px;
+
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    [data-status="success"] & {
+      --_fill: var(--motiv-color-secondary);
+      --_ink: var(--motiv-comic-ink);
+    }
+
+    [data-status="error"] & {
+      --_fill: color-mix(in oklch, var(--motiv-color-danger) 80%, var(--motiv-comic-paper));
+      --_ink: var(--motiv-comic-ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-status="success"] .motiv-comic-otp__box {
+      animation: motiv-comic-otp-pop 0.45s var(--motiv-ease-spring) calc(var(--_i) * 60ms) both;
+    }
+
+    [data-status="error"] > .motiv-comic-otp__boxes {
+      animation: motiv-comic-otp-shake 0.42s var(--motiv-ease);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-otp__box {
+      transition: none;
+
+      &:focus {
+        transform: none;
+      }
+    }
+  }
+
+  @keyframes motiv-comic-otp-pop {
+    0% {
+      scale: 1;
+    }
+    40% {
+      scale: 1.15;
+      translate: 0 -3px;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+
+  @keyframes motiv-comic-otp-shake {
+    20% {
+      translate: -6px 0;
+      rotate: -1.5deg;
+    }
+    40% {
+      translate: 5px 0;
+      rotate: 1.5deg;
+    }
+    60% {
+      translate: -3px 0;
+    }
+    80% {
+      translate: 2px 0;
+    }
+  }
+}

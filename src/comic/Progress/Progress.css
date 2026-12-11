@@ -1,0 +1,80 @@
+@layer motiv.components {
+  .motiv-comic-progress {
+    --_accent: var(--motiv-progress-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 1.5);
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-comic-progress__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: calc(var(--motiv-space) * 4);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+  }
+
+  .motiv-comic-progress__value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Game HUD meter: an ink well with a segmented, highlighted fill. */
+  .motiv-comic-progress__track {
+    box-sizing: border-box;
+    height: calc(var(--motiv-space) * 5.5);
+    padding: calc(var(--motiv-space) * 0.75);
+    overflow: hidden;
+    background: var(--motiv-progress-bg, var(--motiv-comic-ink));
+    border: 2px solid var(--motiv-progress-border-color, var(--motiv-comic-line-color));
+    border-radius: 4px 6px 3px 5px;
+    box-shadow: var(--motiv-shadow-sm);
+  }
+
+  .motiv-comic-progress__fill {
+    width: calc(var(--_value) * 1%);
+    height: 100%;
+    background:
+      linear-gradient(
+        to bottom,
+        color-mix(in oklch, var(--motiv-comic-paper) 45%, transparent) 0 30%,
+        transparent 30%
+      ),
+      var(--_accent);
+    mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px);
+    transition: width 0.6s var(--motiv-ease-spring);
+  }
+
+  /* A three-segment block that hops back and forth one segment per step. */
+  .motiv-comic-progress[data-indeterminate] .motiv-comic-progress__fill {
+    width: 36px;
+    transition: none;
+    animation: motiv-comic-progress-hop 1.4s steps(10) infinite alternate;
+  }
+
+  @keyframes motiv-comic-progress-hop {
+    from {
+      margin-left: 0;
+    }
+    to {
+      margin-left: calc(100% - 36px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-progress__fill {
+      transition: none;
+    }
+
+    .motiv-comic-progress[data-indeterminate] .motiv-comic-progress__fill {
+      width: 100%;
+      opacity: 0.4;
+      animation: none;
+    }
+  }
+}

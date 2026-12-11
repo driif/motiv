@@ -2,6 +2,10 @@
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { ActionMenu } from './action-menu';
+import * as C from './comic';
+import * as CA from './comic/action-menu';
+import { DataTable as ComicDataTable } from './comic/data-table';
+import { Markdown as ComicMarkdown, MarkdownEditor as ComicMarkdownEditor } from './comic/markdown';
 import * as D from './drawn';
 import {
   Checkbox,
@@ -760,5 +764,181 @@ describe('drawn and matrix parity components', () => {
     );
     expect(html).toContain(block);
     expect(html).toContain('motiv-data-table');
+  });
+});
+
+describe('comic components', () => {
+  it('renders without a DOM', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <C.Card interactive>
+          <C.CardHeader title="Issue #1" actions={<C.Badge tone="success">New</C.Badge>} />
+          <C.CardBody>
+            <C.Button loading>Go</C.Button>
+          </C.CardBody>
+          <C.CardFooter />
+        </C.Card>
+        <C.IconButtonGroup label="Tools">
+          <C.IconButton icon="✎" label="Edit" />
+        </C.IconButtonGroup>
+        <C.Link href="https://example.com" external>
+          Example
+        </C.Link>
+        <C.Burst aria-label="Half price">-50%</C.Burst>
+      </>,
+    );
+    expect(html).toContain('motiv-comic-btn__spinner');
+    expect(html).toContain('motiv-comic-badge--success');
+    expect(html).toContain('aria-label="Edit"');
+    expect(html).toContain('role="img"');
+    expect(html).not.toContain('motiv-comic-pow');
+  });
+  it('renders comic ThemeToggle, MenuButton, Tooltip, SpeechBubble, ActionMenu and SplitButton', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <C.ThemeToggle onToggle={() => {}} />
+        <C.MenuButton open={false} onToggle={() => {}} />
+        <C.Tooltip content="Note" />
+        <C.SpeechBubble variant="thought">Hmm</C.SpeechBubble>
+        <CA.ActionMenu label="Export" items={[{ label: 'CSV', onSelect() {} }]} />
+        <CA.SplitButton items={[{ label: 'Copy', onSelect() {} }]}>Save</CA.SplitButton>
+      </>,
+    );
+    expect(html).toContain('motiv-comic-theme-toggle');
+    expect(html).not.toContain('aria-pressed');
+    expect(html).toContain('motiv-comic-tip__note');
+    expect(html).toContain('motiv-comic-bubble--thought');
+    expect(html).toContain('motiv-comic-split-button__toggle');
+  });
+
+  it('renders the comic form fields and Caption without a DOM', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <C.TextField label="Name" />
+        <C.Textarea label="Message" />
+        <C.DatePicker label="Due" defaultValue="2026-10-25" />
+        <C.OtpInput label="Code" value="12" onChange={() => {}} />
+        <C.FileUpload upload={async () => {}} />
+        <C.Caption>Meanwhile…</C.Caption>
+      </>,
+    );
+    expect(html).toContain('motiv-comic-text-field__input');
+    expect(html).toContain('motiv-comic-date-picker__clear');
+    expect(html).toContain('motiv-comic-caption--gold');
+  });
+
+  it('renders comic selection controls without a DOM', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <C.Select
+          label="Delivery"
+          options={[{ value: 'w', label: 'Weekly' }]}
+          value="w"
+          onChange={() => {}}
+        />
+        <C.MultiSelect
+          label="Genres"
+          options={[{ value: 'a', label: 'Action' }]}
+          value={['a']}
+          onChange={() => {}}
+        />
+        <C.Checkbox label="News" defaultChecked />
+        <C.RadioGroup
+          name="d"
+          legend="Drink"
+          options={[{ value: 't', label: 'Tea' }]}
+          value="t"
+          onChange={() => {}}
+        />
+        <C.Switch checked onChange={() => {}} label="Sound" />
+        <C.Slider value={40} onChange={() => {}} label="Power" marks={[0, 100]} />
+        <C.SegmentedControl
+          label="Range"
+          options={[
+            { value: 'a', label: 'A', hint: 'Hint A' },
+            { value: 'b', label: 'B' },
+          ]}
+          value="a"
+          onChange={() => {}}
+        />
+        <C.Chips
+          label="Powers"
+          options={[{ value: 'f', label: 'Flight' }]}
+          value={['f']}
+          onChange={() => {}}
+        />
+        <C.Progress value={62} label="Upload" />
+        <C.Stepper label="Lives" value={3} onChange={() => {}} />
+      </>,
+    );
+    expect(html).toContain('motiv-comic-select__trigger');
+    expect(html).toContain('motiv-comic-multi-select__chip');
+    expect(html).toContain('role="switch"');
+    expect(html).toContain('motiv-comic-slider');
+    expect(html).toContain('role="radiogroup"');
+    expect(html).toContain('aria-valuenow="62"');
+  });
+
+  it('renders nav, tabs, command menu, toaster and dialogs without a DOM', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <C.Nav label="Library" items={[{ id: 'a', label: 'Issues', count: 3 }]} value="a" />
+        <C.Tabs
+          label="Chapters"
+          items={[{ value: 'a', label: 'Origin', panel: 'Panel' }]}
+          value="a"
+          onChange={() => {}}
+        />
+        <C.CommandMenu commands={[{ id: 'n', label: 'New', onSelect: () => {} }]} hotkey />
+        <C.Toaster />
+        <C.Dialog open={false} title="Edit" onClose={() => {}} />
+        <C.Confirm open={false} title="Delete?" onConfirm={() => {}} onCancel={() => {}} />
+      </>,
+    );
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain('motiv-comic-tabs__tab');
+    expect(html).toContain('motiv-comic-toast-stack');
+  });
+
+  it('renders accordion, carousel, table, notifications and splitter without a DOM', () => {
+    const columns = [{ id: 'id', label: 'No.', cell: (r: { id: number }) => r.id }];
+    const html = renderToStaticMarkup(
+      <>
+        <C.Accordion items={[{ id: 'a', title: 'Q', content: 'A' }]} defaultOpen={['a']} />
+        <C.Carousel label="Plans" slides={[{ id: 'a', label: 'A', content: 'A' }]} />
+        <C.Table caption="Rows" rows={[{ id: 1 }]} getRowKey={(r) => r.id} columns={columns} />
+        <ComicDataTable
+          caption="Rows"
+          rows={[{ id: 1 }]}
+          getRowKey={(r) => r.id}
+          columns={columns}
+        />
+        <C.NotificationList
+          items={[{ id: 'n', title: 'Hi', time: 'now' }]}
+          onDismiss={() => {}}
+          onDismissAll={() => {}}
+        />
+        <C.Splitter label="Width" value={200} min={100} max={400} onChange={() => {}} />
+      </>,
+    );
+    expect(html).toContain('aria-expanded="true"');
+    expect(html).toContain('aria-roledescription="carousel"');
+    expect(html).toContain('motiv-comic-table');
+    expect(html).toContain('motiv-data-table');
+    expect(html).toContain('motiv-comic-bell');
+    expect(html).toContain('role="separator"');
+  });
+
+  it('renders TradingCard and the markdown subpath without a DOM', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <C.TradingCard front="Front" back="Back" />
+        <ComicMarkdown>{'> Meanwhile'}</ComicMarkdown>
+        <ComicMarkdownEditor defaultValue="# Hi" />
+      </>,
+    );
+    expect(html).toContain('motiv-comic-trading-card__face--back" inert=""');
+    expect(html).toContain('aria-pressed="false"');
+    expect(html).toContain('motiv-comic-textarea__label');
   });
 });

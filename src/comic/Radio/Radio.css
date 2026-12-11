@@ -1,0 +1,170 @@
+@layer motiv.components {
+  .motiv-comic-radio-group {
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 0.5);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .motiv-comic-radio-group__legend {
+    margin-bottom: calc(var(--motiv-space) * 1.5);
+    padding: 0;
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-comic-radio {
+    --_accent: var(--motiv-radio-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    min-height: max(24px, calc(var(--motiv-space) * 11));
+    font-family: var(--motiv-font-body);
+    font-weight: 700;
+    color: var(--motiv-radio-color, var(--motiv-color-text));
+    cursor: pointer;
+  }
+
+  .motiv-comic-radio__dot {
+    --_lift: 3px;
+
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: calc(var(--motiv-space) * 6);
+    height: calc(var(--motiv-space) * 6);
+    background: var(--motiv-radio-bg, var(--motiv-comic-paper));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-radio-border-color, var(--motiv-comic-line-color));
+    border-radius: 50%;
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring),
+      background-color 0.12s var(--motiv-ease);
+
+    /* The ink-ringed dot that springs in when picked. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      box-sizing: border-box;
+      background: var(--_accent);
+      border: 2px solid var(--motiv-comic-line-color);
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.26s var(--motiv-ease-spring);
+    }
+
+    /* A gold starburst that flashes behind the dot when it gets picked. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -90%;
+      z-index: -1;
+      background: var(--motiv-comic-gold);
+      clip-path: polygon(
+        50% 0%,
+        58.7% 23.4%,
+        79.4% 9.5%,
+        72.7% 33.5%,
+        97.6% 34.5%,
+        78% 50%,
+        97.6% 65.5%,
+        72.7% 66.5%,
+        79.4% 90.5%,
+        58.7% 76.6%,
+        50% 100%,
+        41.3% 76.6%,
+        20.6% 90.5%,
+        27.3% 66.5%,
+        2.4% 65.5%,
+        22% 50%,
+        2.4% 34.5%,
+        27.3% 33.5%,
+        20.6% 9.5%,
+        41.3% 23.4%
+      );
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .motiv-comic-radio__input:checked + .motiv-comic-radio__dot {
+    &::after {
+      transform: scale(1);
+    }
+
+    &::before {
+      animation: motiv-comic-radio-spark 0.45s var(--motiv-ease) both;
+    }
+  }
+
+  .motiv-comic-radio__input:focus-visible + .motiv-comic-radio__dot {
+    outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+    outline-offset: 3px;
+  }
+
+  .motiv-comic-radio__input:disabled ~ * {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .motiv-comic-radio:active .motiv-comic-radio__input:not(:disabled) + * {
+    --_lift: 1px;
+
+    transform: translate(2px, 2px);
+  }
+
+  @media (hover: hover) {
+    .motiv-comic-radio:hover .motiv-comic-radio__input:not(:disabled) + * {
+      --_lift: 4px;
+
+      transform: translate(-1px, -1px);
+    }
+
+    .motiv-comic-radio:hover .motiv-comic-radio__input:not(:disabled, :checked) + * {
+      background: color-mix(
+        in oklch,
+        var(--motiv-radio-bg, var(--motiv-comic-paper)),
+        var(--motiv-comic-gold) 45%
+      );
+    }
+  }
+
+  @keyframes motiv-comic-radio-spark {
+    0% {
+      opacity: 1;
+      transform: scale(0.3) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1) rotate(25deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-radio__dot,
+    .motiv-comic-radio__dot::after {
+      transition: none;
+    }
+
+    .motiv-comic-radio__input:checked + .motiv-comic-radio__dot::before {
+      animation: none;
+    }
+
+    .motiv-comic-radio:is(:hover, :active) .motiv-comic-radio__input:not(:disabled) + * {
+      transform: none;
+    }
+  }
+}

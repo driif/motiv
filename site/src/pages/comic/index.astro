@@ -1,0 +1,91 @@
+---
+import { Code } from 'astro:components';
+import Shell from '../../layouts/Shell.astro';
+import issueSource from '../../showcase/ComicIssue.tsx?raw';
+import themeSource from '../../useTheme.ts?raw';
+
+const first = `import '@driif/motiv/comic.css';
+import { Burst, Button, Card, CardFooter, CardHeader } from '@driif/motiv/comic';
+
+export function Launch() {
+  return (
+    <Card>
+      <Burst tone="orange">NEW!</Burst>
+      <CardHeader title="Issue #1" description="Out this Friday." />
+      <CardFooter>
+        <Button bursts={['KA-CHING!']}>Pre-order</Button>
+      </CardFooter>
+    </Card>
+  );
+}`;
+
+const scale = `.app-sidebar {
+  --motiv-font-size: 0.875rem;
+}`;
+
+const density = `<aside class="app-sidebar" data-density="compact">…</aside>`;
+---
+
+<Shell
+  current="comic"
+  title="comic · motiv"
+  description="The comic style of @driif/motiv: React components inked like a comic book, with hard shadows, halftone dots and a burst on every click."
+>
+  <section class="site-hero">
+    <p class="site-kicker">comic</p>
+    <h1 class="site-hero__title">Components that hit like a comic book. POW!</h1>
+    <p class="site-hero__lede">Ink outlines, hand-cut corners, hard shadows, halftone dots and a BAM! wherever you click.</p>
+  </section>
+
+  <section class="site-usecase" id="issue" aria-label="Use case: a release page">
+    <iframe class="site-preview" src="/preview/comic/issue/" title="Release page preview" />
+    <details class="site-source">
+      <summary class="site-source__summary">Source</summary>
+      <Code class="site-code" code={issueSource} lang="tsx" theme="github-dark-default" />
+    </details>
+  </section>
+
+  <section class="site-playground" id="playground">
+    <h2 class="site-playground__title">Playground</h2>
+    <p class="site-playground__text">Change a token and every comic component follows. Paste the CSS into your app.</p>
+    <iframe class="site-preview" src="/preview/comic/playground/" title="Token playground preview" />
+  </section>
+
+  <section class="site-start" id="getting-started">
+    <h2 class="site-start__title">Getting started</h2>
+    <ol class="site-steps">
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Install</h3>
+        <p class="site-steps__text">Peers: React 19, react-dom.</p>
+        <Code class="site-code" code="pnpm add @driif/motiv" lang="sh" theme="github-dark-default" />
+      </li>
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Import the stylesheet</h3>
+        <p class="site-steps__text">Tokens, base and the Bangers and Nunito fonts. Replaces <code class="site-inline">styles.css</code>. Add the <code class="site-inline">motiv-comic-halftone</code> class to any element, such as <code class="site-inline">&lt;body&gt;</code>, for the dotted paper.</p>
+        <Code
+          class="site-code"
+          code="import '@driif/motiv/comic.css';"
+          lang="ts"
+          theme="github-dark-default"
+        />
+      </li>
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Use</h3>
+        <p class="site-steps__text">Named exports, no provider. Same props as the drawn twins; <code class="site-inline">bursts</code> picks the words a click pops.</p>
+        <Code class="site-code" code={first} lang="tsx" theme="github-dark-default" />
+      </li>
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Theme</h3>
+        <p class="site-steps__text">Your app sets <code class="site-inline">data-theme</code> on <code class="site-inline">&lt;html&gt;</code>.</p>
+        <Code class="site-code" code={themeSource} lang="ts" theme="github-dark-default" />
+      </li>
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Text scale and density</h3>
+        <p class="site-steps__text">Text steps and control and row heights follow <code class="site-inline">--motiv-font-size</code> and <code class="site-inline">--motiv-space</code>, also in a scoped element. <code class="site-inline">data-density="compact"</code> makes controls and rows denser. Each component sets its own text size, so labels follow the scope instead of the page font; hit areas stay at least 24px.</p>
+        <Code class="site-code" code={scale} lang="css" theme="github-dark-default" />
+        <Code class="site-code" code={density} lang="html" theme="github-dark-default" />
+      </li>
+    </ol>
+  </section>
+
+</Shell>

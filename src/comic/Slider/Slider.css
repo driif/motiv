@@ -1,0 +1,202 @@
+@layer motiv.components {
+  .motiv-comic-slider {
+    --_accent: var(--motiv-slider-accent, var(--motiv-color-primary));
+    --_thumb: calc(var(--motiv-space) * 6.5);
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 2);
+    width: 100%;
+    max-width: 320px;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-slider-color, var(--motiv-color-text));
+
+    &[data-disabled] {
+      opacity: 0.55;
+    }
+  }
+
+  .motiv-comic-slider__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--motiv-space) * 4);
+    font-weight: 800;
+  }
+
+  /* The readout is a tilted gold sticker. */
+  .motiv-comic-slider__value {
+    padding: 0 calc(var(--motiv-space) * 2);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--motiv-comic-ink);
+    background: var(--motiv-comic-gold);
+    border: 2px solid var(--motiv-comic-line-color);
+    border-radius: var(--motiv-comic-wobble-sm);
+    box-shadow: var(--motiv-shadow-sm);
+    rotate: -3deg;
+  }
+
+  .motiv-comic-slider__track {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Inked rail; the halftoned fill ends under the thumb's centre. */
+  .motiv-comic-slider__bar {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    box-sizing: border-box;
+    height: calc(var(--motiv-space) * 4.5);
+    overflow: hidden;
+    translate: 0 -50%;
+    background: var(--motiv-slider-bg, var(--motiv-comic-paper));
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+    border-radius: 999px 900px 999px 950px;
+    box-shadow: var(--motiv-shadow-sm);
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      left: 0;
+      width: calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * var(--_p) / 100);
+      background:
+        var(--motiv-comic-halftone) 0 0 / calc(var(--motiv-space) * 1.5)
+        calc(var(--motiv-space) * 1.5),
+        var(--_accent);
+      border-right: 2px solid var(--motiv-comic-line-color);
+    }
+  }
+
+  .motiv-comic-slider__input {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: calc(var(--motiv-space) * 9);
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      background: transparent;
+    }
+
+    &::-moz-range-track {
+      background: transparent;
+    }
+
+    &::-webkit-slider-thumb {
+      box-sizing: border-box;
+      width: var(--_thumb);
+      height: var(--_thumb);
+      background: var(--motiv-comic-gold);
+      border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+      border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
+      box-shadow: var(--motiv-shadow-sm);
+      appearance: none;
+      transition:
+        transform 0.16s var(--motiv-ease-spring),
+        box-shadow 0.16s var(--motiv-ease-spring);
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      width: var(--_thumb);
+      height: var(--_thumb);
+      background: var(--motiv-comic-gold);
+      border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+      border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
+      box-shadow: var(--motiv-shadow-sm);
+      transition:
+        transform 0.16s var(--motiv-ease-spring),
+        box-shadow 0.16s var(--motiv-ease-spring);
+    }
+
+    &:hover:not(:disabled)::-webkit-slider-thumb {
+      box-shadow: var(--motiv-shadow-md);
+      transform: translate(-1px, -1px) scale(1.12) rotate(-8deg);
+    }
+
+    &:hover:not(:disabled)::-moz-range-thumb {
+      box-shadow: var(--motiv-shadow-md);
+      transform: translate(-1px, -1px) scale(1.12) rotate(-8deg);
+    }
+
+    &:active:not(:disabled)::-webkit-slider-thumb {
+      box-shadow: none;
+      transform: translate(2px, 2px) scale(0.94);
+    }
+
+    &:active:not(:disabled)::-moz-range-thumb {
+      box-shadow: none;
+      transform: translate(2px, 2px) scale(0.94);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+      border-radius: var(--motiv-comic-wobble-sm);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-comic-slider__marks {
+    position: relative;
+    height: calc(var(--motiv-font-size-xs) * 2);
+
+    & span {
+      position: absolute;
+      top: calc(var(--motiv-space) * 2);
+      left: calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * var(--_p) / 100);
+      translate: -50% 0;
+      font-size: var(--motiv-font-size-xs);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--motiv-color-text-muted);
+
+      /* An inked tick above each label. */
+      &::before {
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        width: 3px;
+        height: calc(var(--motiv-space) * 1.5);
+        translate: -50% 0;
+        background: var(--motiv-slider-color, var(--motiv-color-text));
+        border-radius: 2px;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-slider__input {
+      &::-webkit-slider-thumb {
+        transition: none;
+      }
+
+      &::-moz-range-thumb {
+        transition: none;
+      }
+
+      &:is(:hover, :active):not(:disabled)::-webkit-slider-thumb {
+        transform: none;
+      }
+
+      &:is(:hover, :active):not(:disabled)::-moz-range-thumb {
+        transform: none;
+      }
+    }
+  }
+}

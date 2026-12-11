@@ -1,0 +1,579 @@
+/* Layout for the comic example apps; the components bring their own styles. */
+.cm-app {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.cm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+  border-radius: var(--motiv-comic-wobble-sm);
+  background: var(--motiv-color-surface);
+  box-shadow: var(--motiv-comic-shadow-sm);
+}
+
+.cm-brand {
+  margin: 0 auto 0 0;
+  color: var(--motiv-color-primary);
+  font-family: var(--motiv-font-title);
+  font-size: var(--motiv-font-size-xl);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-shadow: 2px 2px 0 var(--motiv-comic-ink);
+}
+
+.cm-title {
+  margin: 0;
+  font-family: var(--motiv-font-title);
+  font-size: var(--motiv-font-size-xl);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.cm-muted {
+  margin: 0;
+  color: var(--motiv-color-text-muted);
+  font-size: var(--motiv-font-size-sm);
+}
+
+.cm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cm-spread {
+  justify-content: space-between;
+}
+
+/* Dashboard */
+.cm-dash {
+  grid-template-columns: 13rem minmax(0, 1fr);
+  grid-template-areas:
+    "bar bar"
+    "nav main";
+  min-height: 44rem;
+  align-content: start;
+}
+
+.cm-dash > .cm-bar {
+  grid-area: bar;
+}
+
+.cm-dash__nav {
+  grid-area: nav;
+}
+
+.cm-dash__main {
+  grid-area: main;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.cm-dash__search {
+  width: min(100%, 18rem);
+}
+
+.cm-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1rem;
+}
+
+.cm-stat {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+/* Beside the value, clear of the label above it. */
+.cm-stat__burst {
+  --motiv-burst-size: 4rem;
+  position: absolute;
+  inset: 1.25rem -0.75rem auto auto;
+  rotate: 12deg;
+}
+
+.cm-stat__meter {
+  justify-self: stretch;
+}
+
+.cm-stat__value {
+  margin: 0;
+  font-family: var(--motiv-font-title);
+  font-size: calc(var(--motiv-font-size-xl) * 1.25);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.cm-dash__table {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .cm-dash__menu {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .cm-dash {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "bar"
+      "nav"
+      "main";
+  }
+
+  .cm-dash[data-menu="false"] .cm-dash__nav {
+    display: none;
+  }
+
+  .cm-dash > .cm-bar {
+    gap: 0.25rem;
+  }
+
+  .cm-dash__search {
+    order: 1;
+    width: 100%;
+  }
+}
+
+/* Settings */
+.cm-settings {
+  max-width: 52rem;
+  min-height: 52rem;
+  align-content: start;
+}
+
+.cm-form {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 34rem;
+  padding-top: 1.25rem;
+}
+
+.cm-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.cm-group {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cm-group__legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  font-family: var(--motiv-font-title);
+  font-size: var(--motiv-font-size-lg);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.cm-group__nested {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.75rem;
+}
+
+.cm-danger {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: var(--motiv-comic-line) dashed var(--motiv-color-danger);
+  border-radius: var(--motiv-comic-wobble-sm);
+  background: color-mix(in oklch, var(--motiv-color-danger) 8%, transparent);
+}
+
+.cm-settings__footer {
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: var(--motiv-comic-line) solid var(--motiv-color-text);
+}
+
+/* Inbox */
+.cm-inbox {
+  align-content: start;
+}
+
+.cm-inbox__split {
+  display: flex;
+  height: 38rem;
+  overflow: hidden;
+  border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+  border-radius: var(--motiv-comic-wobble-sm);
+  background: var(--motiv-color-surface);
+  box-shadow: var(--motiv-comic-shadow);
+}
+
+.cm-inbox__list {
+  flex: 0 0 var(--_list);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.cm-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  border-bottom: 2px dashed color-mix(in oklch, var(--motiv-color-text) 35%, transparent);
+  border-left: 6px solid transparent;
+}
+
+.cm-message[aria-current="true"] {
+  border-left-color: var(--motiv-color-primary);
+  background-color: color-mix(in oklch, var(--motiv-comic-gold) 30%, var(--motiv-color-surface));
+  background-image: var(--motiv-comic-halftone);
+  background-size: 8px 8px;
+}
+
+.cm-message__open {
+  display: grid;
+  flex: 1;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cm-message__open:focus-visible {
+  outline: 3px solid var(--motiv-comic-focus);
+  outline-offset: -3px;
+}
+
+.cm-message__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: var(--motiv-font-size-sm);
+}
+
+.cm-message__from,
+.cm-message__subject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cm-message[data-unread="true"] .cm-message__from,
+.cm-message[data-unread="true"] .cm-message__subject {
+  font-weight: 800;
+}
+
+.cm-inbox__pane {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 1.25rem 1.5rem;
+  overflow: auto;
+}
+
+.cm-inbox__empty {
+  margin: auto;
+}
+
+.cm-compose {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 47.99rem) {
+  .cm-inbox__split {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .cm-inbox__list {
+    flex: none;
+    max-height: 22rem;
+    border-bottom: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+  }
+
+  .cm-inbox__splitter {
+    display: none;
+  }
+
+  .cm-inbox__pane {
+    padding: 1rem;
+  }
+}
+
+/* Overview */
+.cm-ov {
+  gap: 2.5rem;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.cm-ov__hero {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+  border-radius: var(--motiv-comic-wobble-lg);
+  background-color: color-mix(in oklch, var(--motiv-comic-gold) 35%, var(--motiv-color-surface));
+  background-image:
+    repeating-conic-gradient(
+      from 0deg at 85% 30%,
+      color-mix(in oklch, var(--motiv-color-surface) 60%, transparent) 0deg 4deg,
+      transparent 4deg 12deg
+    ),
+    var(--motiv-comic-halftone);
+  background-size:
+    auto,
+    8px 8px;
+  box-shadow: var(--motiv-comic-shadow-lg);
+}
+
+.cm-ov__new {
+  --motiv-burst-size: clamp(5rem, 14vw, 8rem);
+  position: absolute;
+  inset: -0.75rem 1rem auto auto;
+  rotate: 14deg;
+}
+
+.cm-ov__title {
+  margin: 0;
+  color: var(--motiv-color-primary);
+  font-family: var(--motiv-font-title);
+  font-size: clamp(4rem, 16vw, 8rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 0.9;
+  -webkit-text-stroke: 3px var(--motiv-comic-ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--motiv-comic-ink);
+}
+
+.cm-ov__tagline {
+  max-width: 34rem;
+  margin: 0;
+  font-size: var(--motiv-font-size-lg);
+  font-weight: 700;
+}
+
+.cm-ov__stats,
+.cm-ov__grid,
+.cm-ov__tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-ov__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  justify-self: stretch;
+}
+
+.cm-ov__stats > li {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cm-ov__note {
+  flex-basis: 100%;
+}
+
+.cm-ov__section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+/* Get started moves focus to the section only so the next Tab starts there; it needs no ring. */
+.cm-ov__section:focus {
+  outline: none;
+}
+
+.cm-ov__caption {
+  justify-self: start;
+  rotate: -1.5deg;
+}
+
+.cm-ov__heading {
+  margin: 0;
+  font-family: var(--motiv-font-title);
+  font-size: calc(var(--motiv-font-size-xl) * 1.5);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.cm-ov__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.cm-ov__style,
+.cm-ov__group,
+.cm-ov__step {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.cm-ov__style[data-current] {
+  background-image: var(--motiv-comic-halftone);
+  background-size: 8px 8px;
+}
+
+.cm-ov__style .cm-title {
+  text-transform: capitalize;
+}
+
+.cm-ov__code {
+  font:
+    0.85em / 1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+.cm-ov__pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 2px solid var(--motiv-comic-line-color);
+  border-radius: var(--motiv-comic-wobble-sm);
+  background: var(--motiv-comic-ink);
+  color: var(--motiv-comic-paper);
+  font:
+    0.8rem / 1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+.cm-ov__stack {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.cm-ov__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cm-ov__tags > li {
+  padding: 0.1rem 0.5rem;
+  border: 2px solid var(--motiv-comic-line-color);
+  border-radius: var(--motiv-comic-wobble-sm);
+  background: var(--motiv-color-bg);
+  font-size: var(--motiv-font-size-sm);
+  font-weight: 700;
+}
+
+.cm-ov__play {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem;
+}
+
+.cm-ov__controls {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cm-ov__stage {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  border: 2px dashed var(--motiv-comic-line-color);
+  border-radius: var(--motiv-comic-wobble);
+  background-image: var(--motiv-comic-halftone);
+  background-size: 8px 8px;
+}
+
+.cm-ov__step {
+  position: relative;
+  padding-top: 2.75rem;
+}
+
+.cm-ov__number {
+  --motiv-burst-size: 3.5rem;
+  position: absolute;
+  inset: -1.25rem auto auto -0.75rem;
+}
+
+.cm-ov__faq {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.cm-ov__ask {
+  justify-self: start;
+  rotate: -2deg;
+}
+
+.cm-ov__cta {
+  text-align: center;
+  background-image: var(--motiv-comic-halftone);
+  background-size: 8px 8px;
+}
+
+.cm-ov__cta-head {
+  justify-content: center;
+}
+
+@media (min-width: 48rem) {
+  .cm-ov__faq {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* The tables fill their panel; the extra width spreads over the fixed columns. */
+.cm-ov__table {
+  width: auto;
+}
+
+.cm-ov__table > table {
+  min-width: 100%;
+}

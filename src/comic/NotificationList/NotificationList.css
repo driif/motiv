@@ -1,0 +1,297 @@
+@layer motiv.components {
+  /* An inked bell tile with a hard shadow; the count is a red sticker slapped on its corner. */
+  .motiv-comic-bell {
+    --_bg: var(--motiv-icon-button-bg, var(--motiv-color-surface));
+    --_lift: 3px;
+
+    font-size: var(--motiv-font-size);
+    position: relative;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    width: max(24px, var(--motiv-field-height));
+    height: max(24px, var(--motiv-field-height));
+    padding: 0;
+    color: var(--motiv-icon-button-color, var(--motiv-color-text));
+    background: var(--_bg);
+    border: var(--motiv-comic-line) solid
+      var(--motiv-icon-button-border-color, var(--motiv-comic-line-color));
+    border-radius: var(--motiv-icon-button-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring);
+
+    &:is(:hover, :focus-visible):not(:disabled) {
+      --_lift: 5px;
+
+      background: var(
+        --motiv-icon-button-bg-hover,
+        color-mix(in oklch, var(--_bg), var(--motiv-comic-gold) 55%)
+      );
+      transform: translate(-2px, -2px);
+    }
+
+    &:active:not(:disabled) {
+      --_lift: 0px;
+
+      transform: translate(3px, 3px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-comic-bell__icon {
+    display: grid;
+    width: var(--motiv-icon-size);
+    height: var(--motiv-icon-size);
+    transform-origin: 50% 15%;
+
+    & > svg {
+      width: 100%;
+      height: 100%;
+      stroke-width: 2.25;
+    }
+  }
+
+  .motiv-comic-bell:is(:hover, :focus-visible):not(:disabled) .motiv-comic-bell__icon {
+    animation: motiv-comic-bell-ring 0.6s var(--motiv-ease-spring);
+  }
+
+  .motiv-comic-bell__badge {
+    position: absolute;
+    top: -11px;
+    right: -13px;
+    box-sizing: border-box;
+    min-width: 22px;
+    padding: 0 calc(var(--motiv-space) * 1.25);
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--motiv-comic-ink);
+    background: var(--motiv-color-danger);
+    border: 2px solid var(--motiv-comic-line-color);
+    border-radius: 999px 900px 999px 950px;
+    box-shadow: var(--motiv-shadow-sm);
+    rotate: 8deg;
+    visibility: hidden;
+
+    &[data-on="true"] {
+      visibility: visible;
+    }
+  }
+
+  /* A comic panel popping out under the bell. */
+  .motiv-comic-notification-list {
+    --_accent: var(--motiv-menu-accent, var(--motiv-color-primary));
+    --_ink: var(--motiv-menu-border-color, var(--motiv-comic-line-color));
+
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: calc(var(--motiv-space) * 68);
+    max-width: min(calc(var(--motiv-space) * 96), calc(100vw - var(--motiv-space) * 4));
+    max-height: min(
+      calc(var(--motiv-space) * 120),
+      calc(var(--_space, 100vh) - var(--motiv-space) * 3)
+    );
+    margin: calc(var(--motiv-space) * 2) 0;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    color: var(--motiv-menu-color, var(--motiv-color-text));
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-sm);
+    line-height: calc(var(--motiv-line-height) / 1.5 * 1.45);
+    background: var(--motiv-menu-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid var(--_ink);
+    border-radius: var(--motiv-menu-radius, var(--motiv-comic-wobble));
+    box-shadow: var(--motiv-comic-shadow);
+    opacity: 1;
+    transform: none;
+    transform-origin: top right;
+    transition:
+      opacity 0.18s var(--motiv-ease),
+      transform 0.3s var(--motiv-ease-spring);
+
+    &:popover-open {
+      display: grid;
+    }
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.85) rotate(-2deg);
+    }
+  }
+
+  /* Caption strip across the top of the panel. */
+  .motiv-comic-notification-list__heading {
+    margin: 0;
+    padding: calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 4);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    color: var(--motiv-comic-ink);
+    background-color: var(--motiv-comic-gold);
+    background-image: var(--motiv-comic-halftone);
+    background-size: calc(var(--motiv-space) * 2.25) calc(var(--motiv-space) * 2.25);
+    border-bottom: var(--motiv-comic-line) solid var(--_ink);
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: -6px;
+    }
+  }
+
+  .motiv-comic-notification-list__items {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A tone tab on the left edge; dashed ink rules between items. */
+  .motiv-comic-notification-list__item {
+    --_tone: var(--_accent);
+
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--motiv-space) * 2);
+    padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 3)
+      calc(var(--motiv-space) * 5);
+    background:
+      linear-gradient(var(--_tone) 0 0) left calc(var(--motiv-space) * 2) top
+      calc(var(--motiv-space) * 3) / 6px calc(100% - var(--motiv-space) * 6) no-repeat;
+
+    & + & {
+      border-top: 2px dashed color-mix(in oklch, var(--motiv-color-text) 30%, transparent);
+    }
+
+    &[data-tone="success"] {
+      --_tone: var(--motiv-color-success);
+    }
+
+    &[data-tone="warning"] {
+      --_tone: var(--motiv-color-warning);
+    }
+
+    &[data-tone="danger"] {
+      --_tone: var(--motiv-color-danger);
+    }
+  }
+
+  .motiv-comic-notification-list__body {
+    display: grid;
+    flex: 1;
+    gap: calc(var(--motiv-space) / 2);
+    min-width: 0;
+  }
+
+  .motiv-comic-notification-list__title {
+    justify-self: start;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 800;
+    text-align: left;
+    text-decoration: none;
+    background: none;
+    border: 0;
+
+    &:is(a, button) {
+      cursor: pointer;
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  .motiv-comic-notification-list__text {
+    margin: 0;
+  }
+
+  .motiv-comic-notification-list__time,
+  .motiv-comic-notification-list__empty {
+    color: var(--motiv-color-text-muted);
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 700;
+  }
+
+  .motiv-comic-notification-list__empty {
+    margin: 0;
+    padding: calc(var(--motiv-space) * 5) calc(var(--motiv-space) * 4);
+    font-size: inherit;
+    text-align: center;
+  }
+
+  .motiv-comic-notification-list__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 3);
+    border-top: var(--motiv-comic-line) solid var(--_ink);
+  }
+
+  @media (hover: hover) {
+    .motiv-comic-notification-list__item:hover {
+      background-color: var(--motiv-menu-bg-hover, var(--motiv-color-primary-subtle));
+    }
+
+    .motiv-comic-notification-list__title:is(a, button):hover {
+      text-decoration: underline var(--motiv-comic-line) var(--_accent);
+      text-underline-offset: 3px;
+    }
+  }
+
+  @keyframes motiv-comic-bell-ring {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    20% {
+      rotate: 18deg;
+    }
+    40% {
+      rotate: -14deg;
+    }
+    60% {
+      rotate: 8deg;
+    }
+    80% {
+      rotate: -4deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-bell,
+    .motiv-comic-notification-list {
+      transition: none;
+    }
+
+    .motiv-comic-bell:is(:hover, :focus-visible, :active):not(:disabled) {
+      transform: none;
+
+      & .motiv-comic-bell__icon {
+        animation: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+@layer motiv.components {
+  /* An orange marker line under the label; on hover a gold highlighter swipes across, and the
+     text turns ink so it reads on the gold in both themes. */
+  .motiv-comic-link {
+    --_line: var(--motiv-color-primary);
+    --_marker: var(--motiv-link-bg-hover, var(--motiv-comic-gold));
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--motiv-space);
+    padding: 0 calc(var(--motiv-space) * 0.75);
+    color: var(--motiv-link-color, var(--motiv-color-text));
+    font-weight: 800;
+    text-decoration: none;
+    background:
+      linear-gradient(var(--_line), var(--_line)) 0 100% / 100% var(--motiv-comic-line) no-repeat,
+      linear-gradient(var(--_marker), var(--_marker)) 0 0 / 0% 100% no-repeat;
+    border-radius: 2px 6px 3px 5px;
+    transition:
+      background-size 0.25s var(--motiv-ease),
+      color 0.25s var(--motiv-ease);
+
+    /* Invisible 44px-tall hit area that keeps the link inline in prose. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto;
+      height: max(100%, calc(var(--motiv-space) * 11));
+      transform: translateY(-50%);
+    }
+
+    &:is(:hover, :focus-visible) {
+      color: var(--motiv-comic-ink);
+      background-size:
+        100% var(--motiv-comic-line),
+        100% 100%;
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .motiv-comic-link__arrow {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s var(--motiv-ease-spring);
+  }
+
+  .motiv-comic-link:is(:hover, :focus-visible) .motiv-comic-link__arrow {
+    transform: translateX(3px) rotate(-10deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-link,
+    .motiv-comic-link__arrow {
+      transition: none;
+    }
+  }
+}

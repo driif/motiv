@@ -1,0 +1,145 @@
+@layer motiv.components {
+  .motiv-comic-trading-card {
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 4);
+    perspective: 1200px;
+  }
+
+  .motiv-comic-trading-card__card {
+    --_mx: 50%;
+    --_my: 50%;
+    --_tx: 0deg;
+    --_ty: 0deg;
+    --_flip: 0deg;
+
+    display: grid;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--_tx)) rotateY(calc(var(--_ty) + var(--_flip)));
+    transition: transform 0.6s var(--motiv-ease-spring);
+  }
+
+  .motiv-comic-trading-card--flipped .motiv-comic-trading-card__card {
+    --_flip: 180deg;
+  }
+
+  .motiv-comic-trading-card__face {
+    grid-area: 1 / 1;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 3);
+    min-width: 0;
+    padding: calc(var(--motiv-space) * 5);
+    color: var(--motiv-color-text);
+    background: var(--motiv-trading-card-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+    border-radius: var(--motiv-trading-card-radius, var(--motiv-comic-wobble));
+    box-shadow:
+      inset 0 0 0 calc(var(--motiv-space) * 1.5)
+      color-mix(in oklch, var(--motiv-comic-gold) 45%, transparent),
+      var(--motiv-comic-shadow);
+    overflow: hidden;
+    backface-visibility: hidden;
+
+    /* Foil: a highlight that follows the pointer over a sweep of the palette. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          circle at var(--_mx) var(--_my),
+          color-mix(in oklch, var(--motiv-comic-paper) 60%, transparent),
+          transparent 40%
+        ),
+        linear-gradient(
+          115deg,
+          transparent 20%,
+          color-mix(in oklch, var(--motiv-color-primary) 22%, transparent) 35%,
+          color-mix(in oklch, var(--motiv-comic-gold) 28%, transparent) 45%,
+          color-mix(in oklch, var(--motiv-color-secondary) 24%, transparent) 58%,
+          transparent 80%
+        );
+      background-size:
+        100% 100%,
+        250% 250%;
+      background-position:
+        0 0,
+        var(--_mx) var(--_my);
+      mix-blend-mode: overlay;
+      opacity: 0;
+      transition: opacity 0.3s var(--motiv-ease);
+    }
+  }
+
+  /* The back: ink on orange with a gold ray burst behind it. */
+  .motiv-comic-trading-card__face--back {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--motiv-color-on-primary);
+    background-color: var(--motiv-trading-card-back-bg, var(--motiv-color-primary));
+    background-image: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      color-mix(in oklch, var(--motiv-comic-gold) 55%, transparent) 0 9deg,
+      transparent 9deg 18deg
+    );
+    transform: rotateY(180deg);
+  }
+
+  .motiv-comic-trading-card__flip {
+    justify-self: end;
+    box-sizing: border-box;
+    min-height: var(--motiv-control-height);
+    padding: 0 calc(var(--motiv-space) * 3);
+    color: var(--motiv-comic-ink);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    background: var(--motiv-comic-paper);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
+    border-radius: var(--motiv-comic-wobble-sm);
+    box-shadow: var(--motiv-comic-shadow-sm);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring);
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-comic-trading-card:hover .motiv-comic-trading-card__face::after {
+      opacity: 1;
+    }
+
+    .motiv-comic-trading-card__flip:hover {
+      background: var(--motiv-comic-gold);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--motiv-comic-line-color);
+    }
+  }
+
+  .motiv-comic-trading-card__flip:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-trading-card__card,
+    .motiv-comic-trading-card__flip {
+      transition: none;
+    }
+
+    .motiv-comic-trading-card__flip:is(:hover, :active) {
+      transform: none;
+    }
+  }
+}

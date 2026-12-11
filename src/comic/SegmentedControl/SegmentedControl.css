@@ -1,0 +1,124 @@
+@layer motiv.components {
+  .motiv-comic-segmented {
+    --_accent: var(--motiv-segmented-control-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 2);
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-comic-segmented__track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--_count), minmax(0, 1fr));
+    box-sizing: border-box;
+    min-height: var(--motiv-field-height);
+    padding: var(--motiv-space);
+    background: var(--motiv-segmented-control-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-segmented-control-border-color, var(--motiv-comic-line-color));
+    border-radius: var(--motiv-segmented-control-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--motiv-comic-shadow-sm);
+  }
+
+  /* A sticker slapped onto the checked option; the spring overshoots a little as it lands. */
+  .motiv-comic-segmented__marker {
+    position: absolute;
+    top: var(--motiv-space);
+    bottom: var(--motiv-space);
+    left: var(--motiv-space);
+    box-sizing: border-box;
+    width: calc((100% - var(--motiv-space) * 2) / var(--_count));
+    background: var(--_accent);
+    border: 2px solid var(--motiv-comic-line-color);
+    border-radius: var(--motiv-comic-wobble-sm);
+    box-shadow: var(--motiv-shadow-sm);
+    translate: calc(var(--_index) * 100%) 0;
+    rotate: -1.5deg;
+    transition: translate 0.32s var(--motiv-ease-spring);
+    pointer-events: none;
+  }
+
+  .motiv-comic-segmented__option {
+    position: relative;
+    min-width: 0;
+    padding: 0 calc(var(--motiv-space) * 2);
+    overflow: hidden;
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--motiv-segmented-control-color, var(--motiv-color-text));
+    background: transparent;
+    border: 0;
+    border-radius: var(--motiv-comic-wobble-sm);
+    cursor: pointer;
+    transition: transform 0.16s var(--motiv-ease-spring);
+
+    &:hover:not([aria-checked="true"]) {
+      background: var(--motiv-comic-hatch);
+      transform: rotate(-2deg);
+    }
+
+    &:active {
+      transform: translate(1px, 1px) scale(0.96);
+    }
+
+    &[aria-checked="true"] {
+      color: var(--motiv-comic-ink);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 2px;
+      z-index: 1;
+    }
+  }
+
+  /* Hints stack in one cell; the active one pops in like a caption. */
+  .motiv-comic-segmented__hints {
+    display: grid;
+  }
+
+  .motiv-comic-segmented__hint {
+    grid-area: 1 / 1;
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--motiv-color-text-muted);
+    opacity: 0;
+    translate: 0 calc(var(--motiv-space) * -1.5);
+    transition:
+      opacity 0.15s var(--motiv-ease),
+      translate 0.3s var(--motiv-ease-spring);
+
+    &[data-active="true"] {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-segmented__marker,
+    .motiv-comic-segmented__option,
+    .motiv-comic-segmented__hint {
+      transition: none;
+    }
+
+    .motiv-comic-segmented__option {
+      &:hover:not([aria-checked="true"]),
+      &:active {
+        transform: none;
+      }
+    }
+
+    .motiv-comic-segmented__hint {
+      translate: 0;
+    }
+  }
+}

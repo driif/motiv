@@ -20,6 +20,17 @@ const checks = [
     droppedModules: /node_modules\/(?:micromark[^/]*|hast-util-[^/]+|parse5|@tanstack)\//,
   },
   {
+    input: 'dist/comic/index.js',
+    kept: 'motiv-comic-btn',
+    dropped: ['motiv-markdown', 'motiv-data-table', 'motiv-comic-action-menu', '@radix-ui'],
+    droppedModules: /node_modules\/(?:micromark[^/]*|hast-util-[^/]+|parse5|@tanstack)\//,
+  },
+  {
+    input: 'test/fixtures/treeshake-comic-badge.js',
+    kept: 'motiv-comic-badge',
+    dropped: ['motiv-status-badge', 'motiv-comic-btn', 'motiv-comic-pow', 'motiv-comic-card'],
+  },
+  {
     input: 'test/fixtures/treeshake-drawn-action-menu.js',
     kept: 'motiv-sketch-action-menu__item',
     dropped: ['motiv-action-menu__', 'motiv-matrix-action-menu', 'motiv-sketch-split-button'],

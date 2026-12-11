@@ -3,7 +3,7 @@ import { Code } from 'astro:components';
 import { dropDefaultColor } from '../shiki.mjs';
 
 interface Props {
-  style: 'drawn' | 'matrix' | 'kinetic';
+  style: 'drawn' | 'matrix' | 'kinetic' | 'comic';
   section: { id: string; title: string; demo: string; blurb: string };
   // Pages with several variants title each one; a single section shares the page heading.
   titled: boolean;
