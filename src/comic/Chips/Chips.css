@@ -58,7 +58,7 @@
     }
 
     &[aria-pressed="true"] {
-      color: var(--motiv-comic-ink);
+      color: var(--motiv-color-on-secondary);
       background: var(--_accent);
       rotate: -2deg;
     }

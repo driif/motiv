@@ -76,7 +76,7 @@ export function Button({
   );
 }
 
-// Internal: a Button without bursts, for the controls other components build in (menu toggles).
+// Internal: a Button without bursts, for menu toggles other components build in.
 export function QuietButton(props: BaseButtonProps) {
   return <Button {...props} bursts={[]} />;
 }

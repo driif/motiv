@@ -46,7 +46,8 @@ matrix does.
 - `Button` (and `IconButton`): on click, an onomatopoeia burst pops at the pointer (gold/orange/green
   starburst with Bangers lettering, scale-in then fade, `aria-hidden`), cycling through
   `bursts` (prop, default `['POW!', 'BAM!', 'BOOM!', 'ZAP!', 'WHAM!']`; `[]` turns it off). Rendered
-  by React state inside the button, no document-level listeners, no `Math.random` in render; skipped
+  from React state through a portal into the nearest `dialog`/`[popover]` or `body`, fixed at the
+  pointer so no ancestor clips it; no document-level listeners, no `Math.random` in render; skipped
   under reduced motion.
 - `Card`: an inked comic panel; hover lift when interactive.
 - `Tooltip`: a speech bubble. `Toast`: a caption box that slams in. `Dialog`/`Confirm`: a big panel,

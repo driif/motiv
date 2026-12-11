@@ -1500,7 +1500,7 @@ export const catalog = {
       symbols: ['SplitButton'],
       demo: 'SplitButton',
       blurb:
-        'A main comic button and a chevron half behind an inked divider, each lifting on its own; the chevron flips while the menu of alternatives is open. Import it from @driif/motiv/comic/action-menu.',
+        'A main comic button that bursts on click and a quiet chevron half behind an inked divider, each lifting on its own; the chevron flips while the menu of alternatives is open. Import it from @driif/motiv/comic/action-menu.',
     },
     {
       id: 'text-field',

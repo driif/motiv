@@ -1,10 +1,11 @@
+import type { ButtonProps } from '../../components/Button';
 import {
   SplitButtonBase,
   type SplitButtonClassNames,
   type SplitButtonProps,
 } from '../../components/SplitButton/SplitButton';
 import { actionMenuClassNames } from '../ActionMenu/ActionMenu';
-import { QuietButton } from '../Button/Button';
+import { Button } from '../Button/Button';
 
 const splitButtonClassNames: SplitButtonClassNames = {
   root: 'motiv-comic-split-button',
@@ -12,11 +13,18 @@ const splitButtonClassNames: SplitButtonClassNames = {
   toggle: 'motiv-comic-split-button__toggle',
 };
 
+// The main half bursts like any comic Button; the menu toggle stays quiet.
+function SplitPart(props: ButtonProps) {
+  return (
+    <Button {...props} bursts={props.className === splitButtonClassNames.toggle ? [] : undefined} />
+  );
+}
+
 export function SplitButton(props: SplitButtonProps) {
   return (
     <SplitButtonBase
       {...props}
-      Button={QuietButton}
+      Button={SplitPart}
       classNames={splitButtonClassNames}
       menuClassNames={actionMenuClassNames}
     />
