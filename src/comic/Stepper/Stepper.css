@@ -1,0 +1,105 @@
+@layer motiv.components {
+  .motiv-comic-stepper {
+    --_line: var(--motiv-stepper-border-color, var(--motiv-comic-ink));
+
+    font-size: var(--motiv-font-size);
+    display: inline-flex;
+    align-items: stretch;
+    width: fit-content;
+    overflow: hidden;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-stepper-color, var(--motiv-color-text));
+    background: var(--motiv-stepper-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid var(--_line);
+    border-radius: var(--motiv-stepper-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--motiv-comic-shadow-sm);
+  }
+
+  .motiv-comic-stepper__button {
+    display: grid;
+    place-items: center;
+    min-width: var(--motiv-field-height);
+    min-height: var(--motiv-field-height);
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: background-color var(--motiv-duration) var(--motiv-ease);
+
+    & svg {
+      width: var(--motiv-icon-size);
+      height: var(--motiv-icon-size);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      transition: transform 0.16s var(--motiv-ease-spring);
+    }
+
+    &:hover {
+      color: var(--motiv-comic-ink);
+      background: var(--motiv-stepper-bg-hover, var(--motiv-comic-gold));
+
+      & svg {
+        transform: scale(1.2) rotate(-8deg);
+      }
+    }
+
+    &:active {
+      color: var(--motiv-comic-ink);
+      background: var(--motiv-color-primary);
+
+      & svg {
+        transform: scale(0.85);
+      }
+    }
+  }
+
+  .motiv-comic-stepper__value {
+    display: grid;
+    place-items: center;
+    min-width: 3ch;
+    padding: 0 calc(var(--motiv-space) * 3);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-xl);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    border-inline: var(--motiv-comic-line) solid var(--_line);
+  }
+
+  .motiv-comic-stepper__digits {
+    animation: motiv-comic-stepper-pop 0.3s var(--motiv-ease-spring);
+  }
+
+  /* Clipped by the frame, so the ring sits inside the cell. */
+  .motiv-comic-stepper__button:focus-visible,
+  .motiv-comic-stepper__value:focus-visible {
+    outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+    outline-offset: -5px;
+  }
+
+  @keyframes motiv-comic-stepper-pop {
+    from {
+      scale: 0.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-stepper__button {
+      &,
+      & svg {
+        transition: none;
+      }
+
+      &:is(:hover, :active) svg {
+        transform: none;
+      }
+    }
+
+    .motiv-comic-stepper__digits {
+      animation: none;
+    }
+  }
+}

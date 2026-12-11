@@ -5,12 +5,12 @@ import { Meta } from '@storybook/addon-docs/blocks';
 # Parity
 
 Every style is meant to cover the same set of component categories. An app should find a button, a
-card or a slider whichever entry it imports: `@driif/motiv` (kinetic), `@driif/motiv/drawn` or
-`@driif/motiv/matrix`. New parity components use the generic category name in every entry
-(`Slider` from all three, same props). Signature-effect components such as `InkSplatterButton`,
+card or a slider whichever entry it imports: `@driif/motiv` (kinetic), `@driif/motiv/drawn`,
+`@driif/motiv/matrix` or `@driif/motiv/comic`. New parity components use the generic category name
+in every entry (`Slider` from all four, same props). Signature-effect components such as `InkSplatterButton`,
 `GlitchThemeToggle` or `MagneticButton` stay style-specific.
 
-All three styles already share the component tokens (see Docs/Theming), so an override like
+All styles share the component tokens (see Docs/Theming), so an override like
 `--motiv-button-border-color` reaches every button.
 
 ## Matrix
@@ -32,64 +32,70 @@ is `FilterChips` under the generic name; drawn and matrix `Chips`, `OtpInput`, `
 matrix `SegmentedControl` take the kinetic props, and kinetic `Link` takes the drawn props. Drawn
 and matrix `IconButton`, `ThemeToggle`, `Checkbox`, `Badge`, `Dialog`, `NotificationList` and
 `Splitter` take the kinetic props too (`dark` on `ThemeToggle` is optional and follows the root
-`data-theme`). Drawn and matrix also export the kinetic `putFile` helper, and the kinetic `toast` and `dismissToast`: all
-three entries share one queue, so a toast fired from any entry shows in whichever `Toaster` is
+`data-theme`). Drawn, matrix and comic also export the kinetic `putFile` helper, and the kinetic `toast` and
+`dismissToast`: all four entries share one queue, so a toast fired from any entry shows in whichever `Toaster` is
 mounted.
 
 Heavy components sit behind subpaths in every style, with the kinetic props: `ActionMenu` and
 `SplitButton` from `/action-menu`, `DataTable` from `/data-table`, and `Markdown` and
 `MarkdownEditor` from `/markdown`. Kinetic imports them from `@driif/motiv/action-menu` and so on,
-drawn from `@driif/motiv/drawn/action-menu`, matrix from `@driif/motiv/matrix/action-menu`.
+drawn from `@driif/motiv/drawn/action-menu`, matrix from `@driif/motiv/matrix/action-menu`, comic
+from `@driif/motiv/comic/action-menu`.
 
-| Category | Kinetic | Drawn | Matrix |
-|---|---|---|---|
-| Button | `Button` | `Button` | `Button` |
-| IconButton | `IconButton` | `IconButton` | `IconButton` |
-| Card | `Card` | `Card` | `Card` |
-| TextField | `TextField`, `FloatingField` ² | `TextField` | `TextField` |
-| Textarea | `Textarea` | `Textarea` | `Textarea` |
-| Select | `Select` | `Select` | `Select` (`TerminalSelect`) |
-| Checkbox | `Checkbox` (`SpringCheckbox`) | `Checkbox` | `Checkbox` |
-| Radio | `Radio` | `Radio` | `Radio` |
-| Switch | `Switch` (`LiquidSwitch`) | `Switch` | `Switch` |
-| Slider | `Slider` (`MomentumSlider`), `FrequencySlider` ² | `Slider` | `Slider` |
-| Tabs | `Tabs` (`ElasticTabs`) | `Tabs` | `Tabs` (`HudTabs`) |
-| SegmentedControl | `SegmentedControl` | `SegmentedControl` | `SegmentedControl` |
-| Progress | `Progress`, `ProgressRing` ², `StepProgress` ² | `Progress` | `Progress` |
-| Link | `Link` | `Link` | `Link` |
-| Tooltip | `Tooltip` | `Tooltip` | `Tooltip` |
-| Accordion | `Accordion` | `Accordion` | `Accordion` |
-| Nav | `Nav` (`GlideNav`), `DrillStack` ² | `Nav` | `Nav` (`ChevronNav`) |
-| ThemeToggle | `ThemeToggle` | `ThemeToggle` | `ThemeToggle` (`GlitchThemeToggle`) |
-| MenuButton | `MenuButton` | `MenuButton` | `MenuButton` (`SignalBurger`) |
-| Stepper | `Stepper` | `Stepper` | `Stepper` |
-| Carousel | `Carousel` | `Carousel` | `Carousel` |
-| Chips | `Chips` (`FilterChips`) | `Chips` | `Chips` |
-| OtpInput | `OtpInput` | `OtpInput` | `OtpInput` |
-| CommandMenu | `CommandMenu` | `CommandMenu` | `CommandMenu` |
-| MultiSelect | `MultiSelect` | `MultiSelect` | `MultiSelect` |
-| DatePicker | `DatePicker` | `DatePicker` | `DatePicker` |
-| FileUpload | `FileUpload` | `FileUpload` | `FileUpload` |
-| Confirm | `Confirm` | `Confirm` | `Confirm` |
-| Toast | `Toaster`, `toast`, `dismissToast` | `Toaster`, `toast`, `dismissToast` | `Toaster`, `toast`, `dismissToast` |
-| Table | `Table`, `TableColumnsMenu`, `DataTable` ³ | `Table`, `TableColumnsMenu`, `DataTable` ³ | `Table`, `TableColumnsMenu`, `DataTable` ³ |
-| Badge | `Badge` | `Badge` | `Badge` |
-| Dialog | `Dialog` | `Dialog` | `Dialog` |
-| NotificationList | `NotificationList` | `NotificationList` | `NotificationList` |
-| Splitter | `Splitter` | `Splitter` | `Splitter` |
-| ActionMenu | `ActionMenu` ³ | `ActionMenu` ³ | `ActionMenu` ³ |
-| SplitButton | `SplitButton` ³ | `SplitButton` ³ | `SplitButton` ³ |
-| Markdown | `Markdown` ³ | `Markdown` ³ | `Markdown` ³ |
-| MarkdownEditor | `MarkdownEditor` ³ | `MarkdownEditor` ³ | `MarkdownEditor` ³ |
+Comic components take the matrix component's props under the generic name, without a flavored
+sibling: comic `Nav` takes the `GlideNav` props, `Tabs`, `Select` and `Tooltip` the drawn props,
+and `ThemeToggle` and `MenuButton` the kinetic props (`dark` follows the root `data-theme` when
+left out). Comic `Button` and `IconButton` add `bursts`, the words a click pops.
+
+| Category | Kinetic | Drawn | Matrix | Comic |
+|---|---|---|---|---|
+| Button | `Button` | `Button` | `Button` | `Button` |
+| IconButton | `IconButton` | `IconButton` | `IconButton` | `IconButton` |
+| Card | `Card` | `Card` | `Card` | `Card` |
+| TextField | `TextField`, `FloatingField` ² | `TextField` | `TextField` | `TextField` |
+| Textarea | `Textarea` | `Textarea` | `Textarea` | `Textarea` |
+| Select | `Select` | `Select` | `Select` (`TerminalSelect`) | `Select` |
+| Checkbox | `Checkbox` (`SpringCheckbox`) | `Checkbox` | `Checkbox` | `Checkbox` |
+| Radio | `Radio` | `Radio` | `Radio` | `Radio` |
+| Switch | `Switch` (`LiquidSwitch`) | `Switch` | `Switch` | `Switch` |
+| Slider | `Slider` (`MomentumSlider`), `FrequencySlider` ² | `Slider` | `Slider` | `Slider` |
+| Tabs | `Tabs` (`ElasticTabs`) | `Tabs` | `Tabs` (`HudTabs`) | `Tabs` |
+| SegmentedControl | `SegmentedControl` | `SegmentedControl` | `SegmentedControl` | `SegmentedControl` |
+| Progress | `Progress`, `ProgressRing` ², `StepProgress` ² | `Progress` | `Progress` | `Progress` |
+| Link | `Link` | `Link` | `Link` | `Link` |
+| Tooltip | `Tooltip` | `Tooltip` | `Tooltip` | `Tooltip` |
+| Accordion | `Accordion` | `Accordion` | `Accordion` | `Accordion` |
+| Nav | `Nav` (`GlideNav`), `DrillStack` ² | `Nav` | `Nav` (`ChevronNav`) | `Nav` |
+| ThemeToggle | `ThemeToggle` | `ThemeToggle` | `ThemeToggle` (`GlitchThemeToggle`) | `ThemeToggle` |
+| MenuButton | `MenuButton` | `MenuButton` | `MenuButton` (`SignalBurger`) | `MenuButton` |
+| Stepper | `Stepper` | `Stepper` | `Stepper` | `Stepper` |
+| Carousel | `Carousel` | `Carousel` | `Carousel` | `Carousel` |
+| Chips | `Chips` (`FilterChips`) | `Chips` | `Chips` | `Chips` |
+| OtpInput | `OtpInput` | `OtpInput` | `OtpInput` | `OtpInput` |
+| CommandMenu | `CommandMenu` | `CommandMenu` | `CommandMenu` | `CommandMenu` |
+| MultiSelect | `MultiSelect` | `MultiSelect` | `MultiSelect` | `MultiSelect` |
+| DatePicker | `DatePicker` | `DatePicker` | `DatePicker` | `DatePicker` |
+| FileUpload | `FileUpload` | `FileUpload` | `FileUpload` | `FileUpload` |
+| Confirm | `Confirm` | `Confirm` | `Confirm` | `Confirm` |
+| Toast | `Toaster`, `toast`, `dismissToast` | `Toaster`, `toast`, `dismissToast` | `Toaster`, `toast`, `dismissToast` | `Toaster`, `toast`, `dismissToast` |
+| Table | `Table`, `TableColumnsMenu`, `DataTable` ³ | `Table`, `TableColumnsMenu`, `DataTable` ³ | `Table`, `TableColumnsMenu`, `DataTable` ³ | `Table`, `TableColumnsMenu`, `DataTable` ³ |
+| Badge | `Badge` | `Badge` | `Badge` | `Badge` |
+| Dialog | `Dialog` | `Dialog` | `Dialog` | `Dialog` |
+| NotificationList | `NotificationList` | `NotificationList` | `NotificationList` | `NotificationList` |
+| Splitter | `Splitter` | `Splitter` | `Splitter` | `Splitter` |
+| ActionMenu | `ActionMenu` ³ | `ActionMenu` ³ | `ActionMenu` ³ | `ActionMenu` ³ |
+| SplitButton | `SplitButton` ³ | `SplitButton` ³ | `SplitButton` ³ | `SplitButton` ³ |
+| Markdown | `Markdown` ³ | `Markdown` ³ | `Markdown` ³ | `Markdown` ³ |
+| MarkdownEditor | `MarkdownEditor` ³ | `MarkdownEditor` ³ | `MarkdownEditor` ³ | `MarkdownEditor` ³ |
 
 ³ from the style's subpath: `/action-menu`, `/data-table` or `/markdown`.
 
 Style-specific, outside the categories: kinetic `MagneticButton`, `MorphSubmitButton`,
 `LikeButton`, `BellButton`, `MuteToggle`, `BadgeButton`, `CopyField`,
 `ExpandingSearch`, `RadialMenu`, `Odometer`, `SlipCard`; drawn `InkSplatterButton`, `HoldToConfirmButton`,
-`OrbitalThemeToggle`, `NavItem`; matrix `ScanButton`, `DecodeSecretField`.
+`OrbitalThemeToggle`, `NavItem`; matrix `ScanButton`, `DecodeSecretField`; comic `Burst`,
+`SpeechBubble`, `Caption`, `TradingCard`.
 
 ## Status
 
-Parity is complete: every category has its generic name in all three styles, so there is no
-backlog.
+Every style covers every category.

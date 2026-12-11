@@ -1,0 +1,145 @@
+@layer motiv.components {
+  .motiv-comic-switch {
+    --_accent: var(--motiv-switch-accent, var(--motiv-color-secondary));
+
+    font-size: var(--motiv-font-size);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 3);
+    min-height: max(24px, calc(var(--motiv-space) * 11));
+    font-family: var(--motiv-font-body);
+    font-weight: 700;
+    color: var(--motiv-switch-color, var(--motiv-color-text));
+  }
+
+  .motiv-comic-switch__track {
+    --_lift: 3px;
+
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: calc(var(--motiv-space) * 16);
+    min-height: calc(var(--motiv-space) * 8);
+    padding: 0;
+    color: var(--motiv-switch-color, var(--motiv-color-text));
+    background-color: var(
+      --motiv-switch-bg,
+      color-mix(in oklch, var(--motiv-color-surface), var(--motiv-color-text) 10%)
+    );
+    background-image: var(--motiv-comic-halftone);
+    background-size: calc(var(--motiv-space) * 2.25) calc(var(--motiv-space) * 2.25);
+    border: var(--motiv-comic-line) solid var(--motiv-switch-border-color, var(--motiv-comic-ink));
+    border-radius: var(--motiv-switch-radius, 999px 940px 999px 960px);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring),
+      background-color 0.16s var(--motiv-ease);
+
+    &[aria-checked="true"] {
+      color: var(--motiv-comic-ink);
+      background-color: var(--_accent);
+    }
+
+    &:active:not(:disabled) {
+      --_lift: 1px;
+
+      transform: translate(2px, 2px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      --_lift: 2px;
+
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  /* ON / OFF lettering on the side the knob leaves free. */
+  .motiv-comic-switch__state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline: calc(var(--motiv-space) * 1.75);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-sm);
+    letter-spacing: 0.06em;
+    line-height: 1;
+
+    &::before {
+      content: "OFF";
+    }
+
+    [aria-checked="true"] > & {
+      justify-content: flex-start;
+
+      &::before {
+        content: "ON";
+      }
+    }
+  }
+
+  .motiv-comic-switch__label {
+    cursor: pointer;
+
+    :disabled + & {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-comic-switch__knob {
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    box-sizing: border-box;
+    width: calc(var(--motiv-space) * 5);
+    height: calc(var(--motiv-space) * 5);
+    background: var(--motiv-comic-paper);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border-radius: 50%;
+    translate: 0 -50%;
+    transition:
+      translate 0.3s var(--motiv-ease-spring),
+      scale 0.16s var(--motiv-ease-spring);
+
+    [aria-checked="true"] > & {
+      translate: calc(var(--motiv-space) * 11 - var(--motiv-comic-line) * 2 - 6px) -50%;
+    }
+
+    :active:not(:disabled) > & {
+      scale: 1.2 0.85;
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-comic-switch__track:hover:not(:disabled, :active) {
+      --_lift: 4px;
+
+      transform: translate(-1px, -1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-switch__track,
+    .motiv-comic-switch__knob {
+      transition: none;
+    }
+
+    .motiv-comic-switch__track:is(:hover, :active):not(:disabled) {
+      transform: none;
+    }
+
+    .motiv-comic-switch__track:active > .motiv-comic-switch__knob {
+      scale: none;
+    }
+  }
+}

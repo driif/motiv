@@ -21,6 +21,12 @@ const entries = {
     '@driif/motiv/matrix/markdown': '../dist/matrix/markdown/index.js',
     '@driif/motiv/matrix/data-table': '../dist/matrix/data-table/index.js',
   },
+  comic: {
+    '@driif/motiv/comic': '../dist/comic/index.js',
+    '@driif/motiv/comic/action-menu': '../dist/comic/action-menu/index.js',
+    '@driif/motiv/comic/markdown': '../dist/comic/markdown/index.js',
+    '@driif/motiv/comic/data-table': '../dist/comic/data-table/index.js',
+  },
 };
 
 const problems = [];

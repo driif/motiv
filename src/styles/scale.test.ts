@@ -2,12 +2,21 @@
 import { describe, expect, it } from 'vitest';
 
 const componentCss = import.meta.glob<string>(
-  '../{components,drawn,matrix,markdown,data-table}/**/*.css',
+  '../{components,drawn,matrix,comic,markdown,data-table}/**/*.css',
   { query: '?raw', import: 'default', eager: true },
 );
 
 // Literal sizes that do not size text, a control or a row, keyed by file and declaration.
 const allowed: Record<string, string> = {
+  'comic/Button/Button.css height: 1.15em': 'icon, follows its text in em',
+  'comic/Carousel/Carousel.css min-height: 152px': 'slide area',
+  'comic/Chips/Chips.css height: 1.1em': 'check box, follows its text in em',
+  'comic/Chips/Chips.css height: 0.85em': 'check icon, follows its text in em',
+  'comic/Button/Button.css height: 1em': 'spinner, follows its text in em',
+  'comic/Link/Link.css height: 1.1em': 'icon, follows its text in em',
+  'comic/MenuButton/MenuButton.css height: 3px': 'stroke',
+  'comic/SpeechBubble/SpeechBubble.css height: 20px': 'illustration',
+  'comic/SpeechBubble/SpeechBubble.css height: 12px': 'illustration',
   'components/Accordion/Accordion.css height: 18px': 'icon',
   'components/Button/Button.css height: 1.15em': 'icon, follows its text in em',
   'components/Button/Button.css height: 1em': 'spinner, follows its text in em',

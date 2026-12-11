@@ -1,0 +1,133 @@
+@layer motiv.components {
+  /* A stack of retro game dialogue boxes: double inked frame, a pointer that turns, a blinking ▼. */
+  .motiv-comic-accordion {
+    --_accent: var(--motiv-accordion-accent, var(--motiv-color-primary));
+    --_ink: var(--motiv-accordion-border-color, var(--motiv-comic-ink));
+    --_bg: var(--motiv-accordion-bg, var(--motiv-color-surface));
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 4);
+    width: 100%;
+    color: var(--motiv-accordion-color, var(--motiv-color-text));
+    font-family: var(--motiv-font-body);
+  }
+
+  .motiv-comic-accordion__item {
+    padding: var(--motiv-space);
+    background: var(--_bg);
+    border: var(--motiv-comic-line) solid var(--_ink);
+    border-radius: var(--motiv-accordion-radius, 6px);
+    box-shadow:
+      inset 0 0 0 calc(var(--motiv-space) / 2) var(--_bg),
+      inset 0 0 0 var(--motiv-space) var(--_ink),
+      var(--motiv-comic-shadow-sm);
+  }
+
+  .motiv-comic-accordion__heading {
+    margin: 0;
+    font: inherit;
+    font-size: var(--motiv-font-size);
+  }
+
+  .motiv-comic-accordion__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--motiv-space) * 4);
+    width: 100%;
+    min-height: calc(var(--motiv-space) * 14);
+    padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 4);
+    font: inherit;
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 800;
+    line-height: 1.25;
+    color: inherit;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--motiv-accordion-bg-hover, var(--motiv-color-primary-subtle));
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: -4px;
+    }
+  }
+
+  /* The pointer: an accent triangle inked by drop-shadows, turning down when open. */
+  .motiv-comic-accordion__glyph {
+    flex-shrink: 0;
+    width: calc(var(--motiv-space) * 3);
+    aspect-ratio: 1 / 1.15;
+    filter: drop-shadow(1.5px 0 0 var(--motiv-comic-ink))
+      drop-shadow(-1.5px 0 0 var(--motiv-comic-ink)) drop-shadow(0 1.5px 0 var(--motiv-comic-ink))
+      drop-shadow(0 -1.5px 0 var(--motiv-comic-ink));
+    transition: rotate 0.28s var(--motiv-ease-spring);
+
+    &::before {
+      content: "";
+      display: block;
+      height: 100%;
+      background: var(--_accent);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+
+    [aria-expanded="true"] > & {
+      rotate: 90deg;
+    }
+  }
+
+  .motiv-comic-accordion__panel {
+    position: relative;
+    padding: 0 calc(var(--motiv-space) * 10) calc(var(--motiv-space) * 4)
+      calc(var(--motiv-space) * 4);
+    font-size: var(--motiv-font-size);
+    font-weight: 600;
+    line-height: calc(var(--motiv-line-height) / 1.5 * 1.6);
+
+    /* "More text" marker in the bottom corner. */
+    &::after {
+      content: "";
+      position: absolute;
+      right: calc(var(--motiv-space) * 4);
+      bottom: calc(var(--motiv-space) * 3);
+      width: calc(var(--motiv-space) * 3);
+      aspect-ratio: 1.3;
+      background: var(--_accent);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .motiv-comic-accordion__panel {
+      animation: motiv-comic-accordion-in 0.32s var(--motiv-ease-spring);
+
+      &::after {
+        animation: motiv-comic-accordion-blink 1.1s steps(1) infinite;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-accordion__glyph {
+      transition: none;
+    }
+  }
+
+  @keyframes motiv-comic-accordion-in {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+
+  @keyframes motiv-comic-accordion-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}

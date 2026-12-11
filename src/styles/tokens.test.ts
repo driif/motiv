@@ -2,11 +2,14 @@
 import { describe, expect, it } from 'vitest';
 import tokens from './tokens.css?raw';
 
-const componentCss = import.meta.glob<string>('../{components,drawn,matrix,markdown}/**/*.css', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
+const componentCss = import.meta.glob<string>(
+  '../{components,drawn,matrix,comic,markdown}/**/*.css',
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  },
+);
 
 describe('text scale and density tokens', () => {
   it('re-declares the derived steps and heights on every motiv element', () => {

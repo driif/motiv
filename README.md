@@ -15,7 +15,8 @@ pnpm add @driif/motiv
 motiv comes in styles that share one component API. **kinetic** is the default: the root
 exports with `styles.css`. **drawn** is the hand-drawn style under `@driif/motiv/drawn` (see
 [Drawn style](#drawn-style)). **matrix** is the phosphor-green terminal style under
-`@driif/motiv/matrix` (see [Matrix style](#matrix-style)).
+`@driif/motiv/matrix` (see [Matrix style](#matrix-style)). **comic** is the inked comic book style
+under `@driif/motiv/comic` (see [Comic style](#comic-style)).
 
 Import the stylesheet once, at the app's entry or base layout:
 
@@ -425,9 +426,9 @@ style; the default stays `square`.
 
 ## Style subpaths
 
-Drawn and matrix also ship `Badge`, `Dialog`, `NotificationList` and `Splitter` from their main
-entry, and the heavy components from their own subpaths, with the kinetic props and styles already
-in `drawn.css` and `matrix.css`:
+Drawn, matrix and comic also ship `Badge`, `Dialog`, `NotificationList` and `Splitter` from their
+main entry, and the heavy components from their own subpaths, with the kinetic props and styles
+already in `drawn.css`, `matrix.css` and `comic.css`:
 
 ```tsx
 import { ActionMenu, SplitButton } from '@driif/motiv/drawn/action-menu';
@@ -435,8 +436,9 @@ import { DataTable } from '@driif/motiv/drawn/data-table';
 import { Markdown, MarkdownEditor } from '@driif/motiv/drawn/markdown';
 ```
 
-Matrix uses `@driif/motiv/matrix/action-menu`, `/matrix/data-table` and `/matrix/markdown`. The
-main `drawn` and `matrix` entries never load Radix, TanStack Virtual or the Markdown parser.
+Matrix uses `@driif/motiv/matrix/action-menu`, `/matrix/data-table` and `/matrix/markdown`, comic
+the same under `/comic`. The main `drawn`, `matrix` and `comic` entries never load Radix, TanStack
+Virtual or the Markdown parser.
 
 ## Matrix style
 
@@ -461,6 +463,34 @@ options take `value`, `label`, `hint` and an optional `code` shown in the trigge
 `ChevronNav` reports `onChange(id, event)`, so a router can `preventDefault()` on `href` items.
 `GlitchThemeToggle` (`dark`, `onToggle`) and `SignalBurger` (`open`, `onToggle`) are controlled.
 Every visible string is a prop with an English default.
+
+## Comic style
+
+`@driif/motiv/comic` is an inked comic book style: 3px ink outlines, hand-cut corners, hard offset
+shadows, halftone dots, orange and green with gold bursts, Bangers lettering and Nunito text. It
+covers every category under the generic names with the same props as the matrix components
+(`Button`, `TextField`, `Select`, `Tabs`, `Toaster`, `Table` and the rest; see Docs/Parity), plus
+four comic-only pieces: `Burst` (starburst lettering), `SpeechBubble` (`tail`: `left` · `right` ·
+`bottom`, `variant`: `speech` · `thought`), `Caption` (a narration box, `tone`: `gold` · `orange` ·
+`green`) and `TradingCard` (`front`, `back`, `flipLabel`: tilts toward the pointer and flips over).
+Its stylesheet is self-contained (tokens, base, comic components and
+the bundled Bangers and Nunito fonts), so a comic app imports it **instead of** `styles.css`:
+
+```tsx
+import '@driif/motiv/comic.css';
+import { Burst, Button } from '@driif/motiv/comic';
+
+<Button bursts={['KA-CHING!']}>Buy now</Button>;
+<Burst tone="orange" aria-label="Half price">-50%</Burst>;
+```
+
+A click on `Button` or `IconButton` pops a burst at the pointer, cycling through `bursts` (default
+`['POW!', 'BAM!', 'BOOM!', 'ZAP!', 'WHAM!']`); `bursts={[]}` turns it off, and reduced motion skips
+it. The burst is hidden from screen readers. `Burst` takes `tone` (`gold` · `orange` · `green`) and
+is decorative unless it gets an `aria-label`; `--motiv-burst-size` sets its size. The
+`motiv-comic-halftone` class adds the halftone dots to any element, such as `<body>`. Heavy
+components come from `@driif/motiv/comic/action-menu` (`ActionMenu`, `SplitButton`),
+`/comic/data-table` (`DataTable`) and `/comic/markdown` (`Markdown`, `MarkdownEditor`).
 
 ## Theming
 

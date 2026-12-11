@@ -1,0 +1,10 @@
+@layer motiv.components {
+  /* Loaded after the shared MarkdownEditor.css: the preview is an inked panel beside the Textarea. */
+  .motiv-markdown-editor__preview > .motiv-markdown {
+    padding: calc(var(--motiv-space) * 4);
+    background: var(--motiv-textarea-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid var(--motiv-textarea-border-color, var(--motiv-comic-ink));
+    border-radius: var(--motiv-textarea-radius, var(--motiv-comic-wobble));
+    box-shadow: var(--motiv-comic-shadow-sm);
+  }
+}

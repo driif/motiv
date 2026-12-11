@@ -1,0 +1,127 @@
+@layer motiv.components {
+  .motiv-comic-tip {
+    --_gap: 12px;
+
+    font-size: var(--motiv-font-size);
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  /* A gold sticker with an inked "i". */
+  .motiv-comic-tip__trigger {
+    display: inline-grid;
+    place-items: center;
+    width: calc(var(--motiv-space) * 6);
+    height: calc(var(--motiv-space) * 6);
+    padding: 0;
+    color: var(--motiv-comic-ink);
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 900;
+    line-height: 1;
+    background: var(--motiv-comic-gold);
+    border: 2px solid var(--motiv-comic-ink);
+    border-radius: 50%;
+    box-shadow: 2px 2px 0 var(--motiv-comic-ink);
+    cursor: help;
+    transition: transform 0.2s var(--motiv-ease-spring);
+
+    &:hover {
+      transform: rotate(-12deg) scale(1.12);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  /* A speech bubble over the trigger. */
+  .motiv-comic-tip__note {
+    --_bg: var(--motiv-tooltip-bg, var(--motiv-comic-paper));
+    --_border: var(--motiv-tooltip-border-color, var(--motiv-comic-ink));
+
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + var(--_gap));
+    z-index: 5;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 18rem;
+    padding: calc(var(--motiv-space) * 2.5) calc(var(--motiv-space) * 4);
+    color: var(--motiv-tooltip-color, var(--motiv-comic-ink));
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 700;
+    line-height: var(--motiv-line-height);
+    text-align: center;
+    background: var(--_bg);
+    border: var(--motiv-comic-line) solid var(--_border);
+    border-radius: var(--motiv-tooltip-radius, var(--motiv-comic-wobble));
+    filter: drop-shadow(3px 3px 0 var(--motiv-comic-ink));
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% 0;
+    scale: 0.4;
+    rotate: -8deg;
+    transform-origin: 50% calc(100% + var(--_gap));
+    transition:
+      opacity 0.14s var(--motiv-ease),
+      scale 0.28s var(--motiv-ease-spring),
+      rotate 0.28s var(--motiv-ease-spring),
+      visibility 0s 0.28s;
+
+    /* The tail: an ink triangle with a smaller fill one on top that erases the bubble's edge.
+       The ink one reaches the trigger, so the pointer can travel onto the note. */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: calc(100% - 1px);
+      left: 50%;
+      border: 0 solid transparent;
+      translate: -50% 0;
+    }
+
+    &::before {
+      border-width: calc(var(--_gap) + 5px) 8px 0;
+      border-top-color: var(--_border);
+    }
+
+    &::after {
+      border-width: calc(var(--_gap) - 2px) 5px 0;
+      border-top-color: var(--_bg);
+    }
+  }
+
+  .motiv-comic-tip:is(:hover, [data-focus-visible], [data-open]):not([data-dismissed])
+    .motiv-comic-tip__note {
+    opacity: 1;
+    visibility: visible;
+    scale: 1;
+    rotate: -1.5deg;
+    transition:
+      opacity 0.14s var(--motiv-ease),
+      scale 0.28s var(--motiv-ease-spring),
+      rotate 0.28s var(--motiv-ease-spring),
+      visibility 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-tip__trigger {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+    }
+
+    .motiv-comic-tip__note,
+    .motiv-comic-tip:is(:hover, [data-focus-visible], [data-open]):not([data-dismissed])
+      .motiv-comic-tip__note {
+      scale: 1;
+      transition: none;
+    }
+  }
+}

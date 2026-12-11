@@ -1,0 +1,95 @@
+@layer motiv.components {
+  .motiv-comic-file-upload {
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 4);
+    width: 100%;
+    min-width: 0;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .motiv-comic-file-upload__picker {
+    justify-self: start;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .motiv-comic-file-upload__input:focus-visible + .motiv-comic-file-upload__picker {
+    outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+    outline-offset: 3px;
+  }
+
+  .motiv-comic-file-upload__list {
+    display: grid;
+    gap: calc(var(--motiv-space) * 3);
+    margin: 0;
+    padding: 0 calc(var(--motiv-space) * 1.5) calc(var(--motiv-space) * 1.5) 0;
+    list-style: none;
+  }
+
+  /* Each file is a small inked panel. */
+  .motiv-comic-file-upload__row {
+    display: grid;
+    gap: calc(var(--motiv-space) * 2);
+    min-width: 0;
+    padding: calc(var(--motiv-space) * 3);
+    font-weight: 700;
+    background: var(--motiv-color-surface);
+    border: var(--motiv-comic-line) solid
+      color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%);
+    border-radius: var(--motiv-comic-wobble-sm);
+    box-shadow: var(--motiv-comic-shadow-sm);
+
+    &:nth-child(even) {
+      border-radius: 5px 12px 4px 10px / 11px 5px 12px 4px;
+    }
+  }
+
+  .motiv-comic-file-upload__progress {
+    min-width: 0;
+  }
+
+  .motiv-comic-file-upload__details,
+  .motiv-comic-file-upload__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--motiv-space) * 2);
+  }
+
+  .motiv-comic-file-upload__details {
+    justify-content: space-between;
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--motiv-color-text-muted);
+  }
+
+  /* Ink text behind a red "!" sticker: red text on paper would miss AA. */
+  .motiv-comic-file-upload__error {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--motiv-space) * 2);
+    margin: 0;
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 700;
+
+    &::before {
+      content: "!" / "";
+      flex-shrink: 0;
+      display: inline-grid;
+      place-items: center;
+      width: 1.5em;
+      aspect-ratio: 1;
+      font-family: var(--motiv-font-title);
+      font-weight: 400;
+      color: var(--motiv-comic-ink);
+      background: var(--motiv-color-danger);
+      border: 2px solid var(--motiv-comic-ink);
+      border-radius: 50% 44% 52% 46%;
+      rotate: -8deg;
+    }
+  }
+}

@@ -1,0 +1,216 @@
+@layer motiv.components {
+  .motiv-comic-command-menu {
+    --_accent: var(--motiv-menu-accent, var(--motiv-comic-gold));
+    --_border: var(--motiv-menu-border-color, var(--motiv-comic-ink));
+
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size);
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--motiv-space) * 85);
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-comic-command-menu__launcher {
+    --_lift: 3px;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    width: 100%;
+    min-height: var(--motiv-field-height);
+    padding: 0 calc(var(--motiv-space) * 3.5);
+    font: inherit;
+    font-weight: 700;
+    text-align: start;
+    color: var(--motiv-menu-color, var(--motiv-color-text-muted));
+    background: var(--motiv-menu-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid var(--_border);
+    border-radius: var(--motiv-menu-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring);
+
+    &:hover {
+      --_lift: 5px;
+
+      transform: translate(-2px, -2px);
+    }
+
+    /* Open, the launcher stays pressed in under its menu. */
+    [data-open="true"] > & {
+      --_lift: 1px;
+
+      transform: translate(2px, 2px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .motiv-comic-command-menu__search {
+    flex-shrink: 0;
+    width: var(--motiv-icon-size);
+    height: var(--motiv-icon-size);
+    fill: none;
+    stroke: var(--motiv-color-text);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+
+  .motiv-comic-command-menu__placeholder {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* A paper keycap: ink lettering on light paper in both themes. */
+  .motiv-comic-command-menu__kbd {
+    flex-shrink: 0;
+    padding: 0 calc(var(--motiv-space) * 1.5);
+    font: inherit;
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: var(--motiv-comic-ink);
+    background: var(--motiv-comic-paper);
+    border: 2px solid var(--motiv-comic-ink);
+    border-radius: 5px 3px 6px 3px;
+    box-shadow: 2px 2px 0 var(--motiv-comic-ink);
+  }
+
+  .motiv-comic-command-menu__menu {
+    position: absolute;
+    top: calc(100% + var(--motiv-space) * 3);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    box-sizing: border-box;
+    display: grid;
+    gap: calc(var(--motiv-space) * 0.5);
+    padding: calc(var(--motiv-space) * 2);
+    visibility: hidden;
+    background: var(--motiv-menu-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid var(--_border);
+    border-radius: var(--motiv-menu-radius, var(--motiv-comic-wobble));
+    box-shadow: var(--motiv-comic-shadow);
+    opacity: 0;
+    transform-origin: 12% 0;
+
+    [data-open="true"] > & {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .motiv-comic-command-menu__item {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: calc(var(--motiv-space) * 2);
+    width: 100%;
+    min-height: calc(var(--motiv-row-height) * 11 / 7);
+    padding: calc(var(--motiv-space) * 1.5) calc(var(--motiv-space) * 2.5);
+    font: inherit;
+    font-weight: 800;
+    text-align: start;
+    color: var(--motiv-menu-color, var(--motiv-color-text));
+    background: transparent;
+    border: 0;
+    border-radius: var(--motiv-comic-wobble-sm);
+    cursor: pointer;
+
+    &::before {
+      content: "▶" / "";
+      width: 1ch;
+      font-size: var(--motiv-font-size-xs);
+      visibility: hidden;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--motiv-comic-ink);
+      background: var(--motiv-menu-bg-hover, var(--_accent));
+      outline: none;
+
+      &::before {
+        visibility: visible;
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 var(--motiv-comic-line) var(--motiv-comic-ink);
+    }
+  }
+
+  .motiv-comic-command-menu__label {
+    flex: 1;
+  }
+
+  .motiv-comic-command-menu__item[aria-disabled="true"] {
+    color: var(--motiv-color-text-muted);
+    cursor: not-allowed;
+
+    &:is(:hover, :focus-visible) {
+      color: var(--motiv-color-text-muted);
+      background: var(--motiv-comic-hatch);
+    }
+  }
+
+  /* Its own line under the label and shortcut. */
+  .motiv-comic-command-menu__reason {
+    order: 1;
+    flex-basis: 100%;
+    padding-inline-start: calc(1ch + var(--motiv-space) * 2);
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  .motiv-comic-command-menu--sm > .motiv-comic-command-menu__launcher {
+    --_lift: 2px;
+
+    gap: calc(var(--motiv-space) * 2);
+    min-height: var(--motiv-control-height);
+    padding: 0 calc(var(--motiv-space) * 2.5);
+    font-size: var(--motiv-font-size-sm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .motiv-comic-command-menu__menu {
+      transform: translateY(calc(var(--motiv-space) * -2)) scale(0.92) rotate(-1deg);
+      transition:
+        transform 0.24s var(--motiv-ease-spring),
+        opacity 0.12s var(--motiv-ease),
+        visibility 0s 0.24s;
+
+      [data-open="true"] > & {
+        transform: none;
+        transition:
+          transform 0.24s var(--motiv-ease-spring),
+          opacity 0.12s var(--motiv-ease),
+          visibility 0s;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-command-menu__launcher {
+      transition: none;
+
+      &:hover,
+      [data-open="true"] > & {
+        transform: none;
+      }
+    }
+  }
+}

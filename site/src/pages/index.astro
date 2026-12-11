@@ -8,6 +8,7 @@ const pitches = {
   kinetic: 'The default. Quiet, minimal, soft springs.',
   drawn: 'Lightweight components, drawn by hand.',
   matrix: 'Phosphor terminal for consoles and dashboards.',
+  comic: 'Inked panels, hard shadows and a POW! on every click.',
 };
 // Every page of every style once; links open the first style that has it, and a script sends them
 // to the style the visitor last opened when that style has the page too.
@@ -20,7 +21,7 @@ const stylesOf = (slug: string) =>
 
 <Shell
   title="motiv · UI/UX components"
-  description="@driif/motiv: React components with plain, themeable CSS, in three styles: kinetic, drawn and matrix."
+  description="@driif/motiv: React components with plain, themeable CSS, in four styles: kinetic, drawn, matrix and comic."
 >
   <section class="site-hero">
     <h1 class="site-hero__title">motiv — UI/UX components</h1>
@@ -118,7 +119,7 @@ const stylesOf = (slug: string) =>
           link.href = `/${style}/${link.dataset.slug}/`;
         }
       }
-      if (['kinetic', 'drawn', 'matrix'].includes(style)) {
+      if (['kinetic', 'drawn', 'matrix', 'comic'].includes(style)) {
         for (const link of document.querySelectorAll<HTMLAnchorElement>('.site-examples__link')) {
           link.href = `/${style}/examples/${link.dataset.example}/`;
         }

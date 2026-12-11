@@ -1,0 +1,172 @@
+@layer motiv.components {
+  .motiv-comic-checkbox {
+    --_accent: var(--motiv-checkbox-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    min-height: max(24px, calc(var(--motiv-space) * 11));
+    font-family: var(--motiv-font-body);
+    font-weight: 700;
+    color: var(--motiv-checkbox-color, var(--motiv-color-text));
+    cursor: pointer;
+  }
+
+  .motiv-comic-checkbox__box {
+    --_lift: 3px;
+
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: calc(var(--motiv-space) * 6);
+    height: calc(var(--motiv-space) * 6);
+    background: var(--motiv-comic-paper);
+    border: var(--motiv-comic-line) solid var(--motiv-checkbox-border-color, var(--motiv-comic-ink));
+    border-radius: var(--motiv-checkbox-radius, 7px 3px 8px 4px / 4px 8px 3px 7px);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring),
+      background-color 0.12s var(--motiv-ease);
+
+    & > svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      fill: none;
+      stroke: var(--motiv-comic-ink);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* A gold starburst that flashes behind the box when it gets ticked. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -90%;
+      z-index: -1;
+      background: var(--motiv-comic-gold);
+      clip-path: polygon(
+        50% 0%,
+        58.7% 23.4%,
+        79.4% 9.5%,
+        72.7% 33.5%,
+        97.6% 34.5%,
+        78% 50%,
+        97.6% 65.5%,
+        72.7% 66.5%,
+        79.4% 90.5%,
+        58.7% 76.6%,
+        50% 100%,
+        41.3% 76.6%,
+        20.6% 90.5%,
+        27.3% 66.5%,
+        2.4% 65.5%,
+        22% 50%,
+        2.4% 34.5%,
+        27.3% 33.5%,
+        20.6% 9.5%,
+        41.3% 23.4%
+      );
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .motiv-comic-checkbox__tick,
+  .motiv-comic-checkbox__dash {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.2s var(--motiv-ease);
+  }
+
+  .motiv-comic-checkbox__input:is(:checked, :indeterminate) + .motiv-comic-checkbox__box {
+    background: var(--_accent);
+    animation: motiv-comic-checkbox-stamp 0.32s var(--motiv-ease-spring);
+
+    &::before {
+      animation: motiv-comic-checkbox-spark 0.45s var(--motiv-ease) both;
+    }
+  }
+
+  .motiv-comic-checkbox__input:checked:not(:indeterminate) + * .motiv-comic-checkbox__tick,
+  .motiv-comic-checkbox__input:indeterminate + * .motiv-comic-checkbox__dash {
+    stroke-dashoffset: 0;
+  }
+
+  .motiv-comic-checkbox__input:focus-visible + .motiv-comic-checkbox__box {
+    outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+    outline-offset: 3px;
+  }
+
+  .motiv-comic-checkbox__input:disabled ~ * {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .motiv-comic-checkbox:active .motiv-comic-checkbox__input:not(:disabled) + * {
+    --_lift: 1px;
+
+    transform: translate(2px, 2px);
+  }
+
+  @media (hover: hover) {
+    .motiv-comic-checkbox:hover .motiv-comic-checkbox__input:not(:disabled) + * {
+      --_lift: 4px;
+
+      transform: translate(-1px, -1px);
+    }
+
+    .motiv-comic-checkbox:hover
+      .motiv-comic-checkbox__input:not(:disabled, :checked, :indeterminate)
+      + * {
+      background: color-mix(in oklch, var(--motiv-comic-paper), var(--motiv-comic-gold) 45%);
+    }
+  }
+
+  @keyframes motiv-comic-checkbox-stamp {
+    0% {
+      transform: scale(0.7) rotate(-8deg);
+    }
+    60% {
+      transform: scale(1.12) rotate(3deg);
+    }
+  }
+
+  @keyframes motiv-comic-checkbox-spark {
+    0% {
+      opacity: 1;
+      transform: scale(0.3) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1) rotate(25deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-checkbox__box,
+    .motiv-comic-checkbox__tick,
+    .motiv-comic-checkbox__dash {
+      transition: none;
+    }
+
+    .motiv-comic-checkbox__input:is(:checked, :indeterminate) + .motiv-comic-checkbox__box {
+      animation: none;
+
+      &::before {
+        animation: none;
+      }
+    }
+
+    .motiv-comic-checkbox:is(:hover, :active) .motiv-comic-checkbox__input:not(:disabled) + * {
+      transform: none;
+    }
+  }
+}

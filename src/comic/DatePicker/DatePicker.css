@@ -1,0 +1,75 @@
+@layer motiv.components {
+  .motiv-comic-date-picker__control {
+    position: relative;
+  }
+
+  /* Room at the end for the clear sticker, next to the native calendar button. */
+  .motiv-comic-date-picker__input {
+    padding-inline-end: calc(var(--motiv-space) * 11);
+
+    /* iOS Safari centers the date value. */
+    &::-webkit-date-and-time-value {
+      text-align: start;
+    }
+
+    &::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+    }
+  }
+
+  /* A small round ink sticker that turns gold and spins a little on hover. */
+  .motiv-comic-date-picker__clear {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(var(--motiv-space) * 1.5);
+    display: grid;
+    place-items: center;
+    width: max(24px, calc(var(--motiv-space) * 7));
+    height: max(24px, calc(var(--motiv-space) * 7));
+    margin-block: auto;
+    padding: 0;
+    color: var(--motiv-comic-ink);
+    background: var(--motiv-comic-paper);
+    border: 2px solid var(--motiv-comic-ink);
+    border-radius: 50% 46% 52% 44%;
+    box-shadow: var(--motiv-shadow-sm);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      background-color 0.16s var(--motiv-ease);
+
+    & > svg {
+      width: 60%;
+      height: 60%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    &:is(:hover, :focus-visible) {
+      background: var(--motiv-comic-gold);
+      transform: rotate(-12deg) scale(1.08);
+    }
+
+    &:active {
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-date-picker__clear {
+      transition: none;
+
+      &:is(:hover, :focus-visible, :active) {
+        transform: none;
+      }
+    }
+  }
+}

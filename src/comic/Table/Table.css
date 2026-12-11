@@ -1,0 +1,183 @@
+@layer motiv.components {
+  /* An inked grid: ink header strip with gold Bangers lettering, dashed rules, tinted stripes. */
+  .motiv-comic-table {
+    --_ink: var(--motiv-table-border-color, var(--motiv-comic-ink));
+    --_bg: var(--motiv-table-bg, var(--motiv-color-surface));
+    --_rule: color-mix(in oklch, var(--motiv-color-text) 30%, transparent);
+
+    width: fit-content;
+    max-width: 100%;
+    overflow: auto;
+    color: var(--motiv-table-color, var(--motiv-color-text));
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-sm);
+    background: var(--_bg);
+    border: var(--motiv-comic-line) solid var(--_ink);
+    border-radius: var(--motiv-table-radius, var(--motiv-comic-wobble-sm));
+    box-shadow: var(--motiv-comic-shadow);
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  .motiv-comic-table__table {
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .motiv-comic-table__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .motiv-comic-table__header,
+  .motiv-comic-table__cell {
+    padding: calc(var(--motiv-space) * 2.5) calc(var(--motiv-space) * 4);
+    text-align: start;
+  }
+
+  .motiv-comic-table__header {
+    position: relative;
+    padding-block: calc(var(--motiv-space) * 2);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.05em;
+    color: var(--motiv-comic-gold);
+    background: var(--motiv-comic-ink);
+
+    &:not(:last-child) {
+      border-inline-end: 2px solid
+        color-mix(in oklch, var(--motiv-comic-gold) 35%, var(--motiv-comic-ink));
+    }
+  }
+
+  .motiv-comic-table__cell {
+    border-bottom: 2px dashed var(--_rule);
+  }
+
+  .motiv-comic-table__row:nth-child(even) {
+    background: color-mix(in oklch, var(--motiv-comic-gold) 12%, transparent);
+  }
+
+  .motiv-comic-table__label,
+  .motiv-comic-table__cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .motiv-comic-table__label {
+    display: block;
+  }
+
+  .motiv-comic-table__row:last-child .motiv-comic-table__cell {
+    border-bottom: 0;
+  }
+
+  /* The hit area straddles the column border and sits above the next header cell. */
+  .motiv-comic-table__resize {
+    position: absolute;
+    top: 0;
+    right: calc(var(--motiv-space) * -3);
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    width: calc(var(--motiv-space) * 6);
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+
+    &::after {
+      content: "";
+      width: 4px;
+      background: var(--motiv-color-primary);
+      opacity: 0;
+      transition: opacity var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-gold);
+      outline-offset: -3px;
+    }
+
+    &:focus-visible::after {
+      opacity: 1;
+    }
+
+    .motiv-comic-table__header:last-child > & {
+      right: 0;
+      justify-content: flex-end;
+    }
+  }
+
+  .motiv-comic-table__resize--dragging::after {
+    opacity: 1;
+  }
+
+  .motiv-comic-table-menu {
+    font-size: var(--motiv-font-size);
+    display: inline-flex;
+  }
+
+  .motiv-comic-table-menu__panel {
+    position: fixed;
+    inset: auto;
+    min-width: calc(var(--motiv-space) * 48);
+    max-width: calc(var(--motiv-space) * 80);
+    max-height: min(
+      calc(var(--motiv-space) * 80),
+      calc(var(--_space, 100vh) - var(--motiv-space) * 4)
+    );
+    margin: calc(var(--motiv-space) * 2.5) 0;
+    padding: calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    color: var(--motiv-table-color, var(--motiv-color-text));
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-sm);
+    background: var(--motiv-table-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid var(--motiv-table-border-color, var(--motiv-comic-ink));
+    border-radius: var(--motiv-table-radius, var(--motiv-comic-wobble));
+    box-shadow: var(--motiv-comic-shadow);
+    opacity: 1;
+    transform: none;
+    transform-origin: top;
+    transition:
+      opacity 0.18s var(--motiv-ease),
+      transform 0.3s var(--motiv-ease-spring);
+
+    &:popover-open {
+      display: grid;
+    }
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.9) rotate(-1.5deg);
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-comic-table__row:hover {
+      background: color-mix(in oklch, var(--motiv-color-primary) 22%, transparent);
+    }
+
+    .motiv-comic-table__header:hover > .motiv-comic-table__resize::after {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-table__resize::after,
+    .motiv-comic-table-menu__panel {
+      transition: none;
+    }
+  }
+}

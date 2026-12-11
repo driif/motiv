@@ -1,0 +1,33 @@
+@layer motiv.components {
+  /* A narration box from the corner of a panel: a tilted inked strip with ink lettering. */
+  .motiv-comic-caption {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: calc(var(--motiv-space) * 1.25) calc(var(--motiv-space) * 3);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--motiv-comic-ink);
+    background: var(--_tone);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    box-shadow: var(--motiv-comic-shadow-sm);
+    rotate: -1.5deg;
+  }
+
+  .motiv-comic-caption--gold {
+    --_tone: var(--motiv-comic-gold);
+  }
+
+  .motiv-comic-caption--orange {
+    --_tone: var(--motiv-color-primary);
+  }
+
+  .motiv-comic-caption--green {
+    --_tone: var(--motiv-color-secondary);
+  }
+}

@@ -1,0 +1,202 @@
+@layer motiv.tokens, motiv.base, motiv.components;
+
+@import "./tokens.css";
+@import "./base.css";
+@import "../comic/Burst/Burst.css";
+@import "../comic/Button/Button.css";
+@import "../comic/IconButton/IconButton.css";
+@import "../comic/Link/Link.css";
+@import "../comic/Card/Card.css";
+@import "../comic/Badge/Badge.css";
+@import "../comic/TextField/TextField.css";
+@import "../comic/DatePicker/DatePicker.css";
+@import "../comic/Textarea/Textarea.css";
+@import "../comic/OtpInput/OtpInput.css";
+@import "../comic/Checkbox/Checkbox.css";
+@import "../comic/Chips/Chips.css";
+@import "../comic/Radio/Radio.css";
+@import "../comic/Progress/Progress.css";
+@import "../comic/FileUpload/FileUpload.css";
+@import "../comic/ThemeToggle/ThemeToggle.css";
+@import "../comic/Select/Select.css";
+@import "../comic/MultiSelect/MultiSelect.css";
+@import "../comic/MenuButton/MenuButton.css";
+@import "../comic/Tabs/Tabs.css";
+@import "../comic/SegmentedControl/SegmentedControl.css";
+@import "../comic/Nav/Nav.css";
+@import "../comic/Switch/Switch.css";
+@import "../comic/Slider/Slider.css";
+@import "../comic/Tooltip/Tooltip.css";
+@import "../comic/CommandMenu/CommandMenu.css";
+@import "../comic/Accordion/Accordion.css";
+@import "../comic/Stepper/Stepper.css";
+@import "../comic/Carousel/Carousel.css";
+@import "../comic/Toast/Toast.css";
+@import "../comic/Dialog/Dialog.css";
+@import "../comic/Confirm/Confirm.css";
+@import "../comic/Table/Table.css";
+@import "../data-table/DataTable/DataTable.css";
+@import "../comic/ActionMenu/ActionMenu.css";
+@import "../comic/SplitButton/SplitButton.css";
+@import "../comic/NotificationList/NotificationList.css";
+@import "../comic/Splitter/Splitter.css";
+@import "../comic/SpeechBubble/SpeechBubble.css";
+@import "../comic/Caption/Caption.css";
+@import "../comic/TradingCard/TradingCard.css";
+@import "../markdown/Markdown/Markdown.css";
+@import "../comic/markdown/Markdown/Markdown.css";
+@import "../markdown/MarkdownEditor/MarkdownEditor.css";
+@import "../comic/markdown/MarkdownEditor/MarkdownEditor.css";
+
+@layer motiv.tokens {
+  /* tokens.css carries the kinetic palette; comic is an inked comic book page. */
+  :root {
+    --motiv-radius: 0.625rem;
+    --motiv-font-body: "Nunito", ui-rounded, system-ui, sans-serif;
+    --motiv-font-title: "Bangers", "Impact", "Arial Narrow", sans-serif;
+    --motiv-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --motiv-comic-line: 3px;
+    --motiv-comic-wobble-sm: 10px 4px 12px 5px / 5px 11px 4px 12px;
+    --motiv-comic-wobble: 6px 18px 10px 22px / 20px 8px 18px 6px;
+    --motiv-comic-wobble-lg: 4px 28px 14px 32px / 30px 10px 26px 8px;
+  }
+
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+    --motiv-shadow-color: rgb(27 20 24);
+    --motiv-color-primary: #ff6a1f;
+    --motiv-color-on-primary: #1b1418;
+    --motiv-color-secondary: #2fbf71;
+    --motiv-color-on-secondary: #1b1418;
+    --motiv-color-danger: #f0524a;
+    --motiv-color-on-danger: #1b1418;
+    --motiv-color-primary-hover-mix: white;
+    --motiv-color-danger-hover-mix: white;
+    --motiv-color-success: #34c472;
+    --motiv-color-warning: #f6a300;
+    --motiv-color-bg: #f4ecdc;
+    --motiv-color-surface: #fffaf0;
+    --motiv-color-text: #1b1418;
+    --motiv-color-border: #8a7a70;
+    --motiv-comic-ink: #1b1418;
+    --motiv-comic-paper: #fffdf7;
+    --motiv-comic-gold: #ffc93d;
+    --motiv-comic-dot: rgb(27 20 24 / 0.14);
+    --motiv-comic-focus: #b8400d;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --motiv-shadow-color: rgb(0 0 0);
+    --motiv-color-primary: #ff7a33;
+    --motiv-color-on-primary: #1b1418;
+    --motiv-color-secondary: #3fd17f;
+    --motiv-color-on-secondary: #1b1418;
+    --motiv-color-danger: #ff6b5e;
+    --motiv-color-on-danger: #1b1418;
+    --motiv-color-primary-hover-mix: white;
+    --motiv-color-danger-hover-mix: white;
+    --motiv-color-success: #3fd17f;
+    --motiv-color-warning: #ffb020;
+    --motiv-color-bg: #1d1715;
+    --motiv-color-surface: #2e2522;
+    --motiv-color-text: #f8ecd8;
+    --motiv-color-border: #7a6a62;
+    --motiv-comic-ink: #0a0706;
+    --motiv-comic-paper: #fff6e6;
+    --motiv-comic-gold: #ffc23d;
+    --motiv-comic-dot: rgb(253 241 220 / 0.08);
+    --motiv-comic-focus: #ffc23d;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --motiv-shadow-color: rgb(0 0 0);
+      --motiv-color-primary: #ff7a33;
+      --motiv-color-on-primary: #1b1418;
+      --motiv-color-secondary: #3fd17f;
+      --motiv-color-on-secondary: #1b1418;
+      --motiv-color-danger: #ff6b5e;
+      --motiv-color-on-danger: #1b1418;
+      --motiv-color-primary-hover-mix: white;
+      --motiv-color-danger-hover-mix: white;
+      --motiv-color-success: #3fd17f;
+      --motiv-color-warning: #ffb020;
+      --motiv-color-bg: #1d1715;
+      --motiv-color-surface: #2e2522;
+      --motiv-color-text: #f8ecd8;
+      --motiv-color-border: #7a6a62;
+      --motiv-comic-ink: #0a0706;
+      --motiv-comic-paper: #fff6e6;
+      --motiv-comic-gold: #ffc23d;
+      --motiv-comic-dot: rgb(253 241 220 / 0.08);
+      --motiv-comic-focus: #ffc23d;
+    }
+  }
+
+  /* Re-declared on every [data-theme] element, like the derived tokens in tokens.css,
+     so a themed subtree inks its shadows and dots in its own colours. */
+  :where(:root, [data-theme]) {
+    --motiv-shadow-sm: 2px 2px 0 var(--motiv-comic-ink);
+    --motiv-shadow-md: 4px 4px 0 var(--motiv-comic-ink);
+    --motiv-shadow-lg: 8px 8px 0 var(--motiv-comic-ink);
+    --motiv-focus-ring: 0 0 0 3px var(--motiv-color-bg), 0 0 0 6px var(--motiv-comic-focus);
+    --motiv-comic-shadow-sm: 3px 3px 0 var(--motiv-comic-ink);
+    --motiv-comic-shadow: 6px 6px 0 var(--motiv-comic-ink);
+    --motiv-comic-shadow-lg: 10px 10px 0 var(--motiv-comic-ink);
+    --motiv-comic-halftone: radial-gradient(
+      circle at center,
+      var(--motiv-comic-dot) 1.3px,
+      transparent 1.6px
+    );
+    --motiv-comic-hatch: repeating-linear-gradient(
+      -45deg,
+      transparent 0 6px,
+      color-mix(in oklch, var(--motiv-comic-ink) 22%, transparent) 6px 7.5px
+    );
+  }
+}
+
+@layer motiv.base {
+  /* The urls are relative to this file, which build-css publishes as dist/comic.css next to dist/fonts. */
+  @font-face {
+    font-family: "Bangers";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./fonts/bangers-latin-400.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "Nunito";
+    font-style: normal;
+    font-weight: 200 1000;
+    font-display: swap;
+    src: url("./fonts/nunito-latin-wght.woff2") format("woff2");
+  }
+
+  /* Bangers has a single weight; a bold heading would be faux-bolded. */
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  .motiv-comic-halftone {
+    background-image: var(--motiv-comic-halftone);
+    background-size: calc(var(--motiv-space) * 2.25) calc(var(--motiv-space) * 2.25);
+  }
+
+  .motiv-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}

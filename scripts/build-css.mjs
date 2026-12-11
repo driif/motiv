@@ -14,6 +14,7 @@ const files = [
   ['src/styles/base.css', 'dist/base.css'],
   ['src/styles/drawn.css', 'dist/drawn.css'],
   ['src/styles/matrix.css', 'dist/matrix.css'],
+  ['src/styles/comic.css', 'dist/comic.css'],
 ];
 
 mkdirSync('dist', { recursive: true });

@@ -1,0 +1,101 @@
+@layer motiv.components {
+  .motiv-comic-textarea {
+    --_accent: var(--motiv-textarea-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 1.5);
+    width: 100%;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-comic-textarea__label {
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  /* Same inked box as TextField: the outline mixes ink with the text colour for 3:1 in dark. */
+  .motiv-comic-textarea__input {
+    --_lift: 3px;
+    --_pad: calc(var(--motiv-space) * 2.5);
+    --_line-color: var(
+      --motiv-textarea-border-color,
+      color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%)
+    );
+
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-height: calc(var(--_max-rows) * 1lh + var(--_pad) * 2 + var(--motiv-comic-line) * 2);
+    margin: 0;
+    padding: var(--_pad) calc(var(--motiv-space) * 3.5);
+    overflow-y: auto;
+    font: inherit;
+    font-weight: 600;
+    line-height: var(--motiv-line-height);
+    color: var(--motiv-textarea-color, var(--motiv-color-text));
+    caret-color: var(--_accent);
+    background: var(--motiv-textarea-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid var(--_line-color);
+    border-radius: var(--motiv-textarea-radius, var(--motiv-comic-wobble-sm));
+    box-shadow:
+      inset 3px 3px 0 color-mix(in oklch, var(--motiv-comic-ink) 10%, transparent),
+      var(--_lift) var(--_lift) 0 var(--_shadow-color, var(--motiv-comic-ink));
+    outline: none;
+    resize: none;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring);
+
+    &::placeholder {
+      color: var(--motiv-color-text-muted);
+    }
+
+    &:hover:not(:disabled, :focus) {
+      --_lift: 4px;
+    }
+
+    &:focus {
+      --_lift: 5px;
+      --_shadow-color: var(--_accent);
+
+      transform: translate(-1px, -1px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &:user-invalid {
+      --_line-color: var(--motiv-color-danger);
+      --_shadow-color: var(--motiv-color-danger);
+    }
+
+    &:disabled {
+      --_lift: 1px;
+
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-comic-textarea__hint {
+    margin: 0;
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 600;
+    color: var(--motiv-color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-textarea__input {
+      transition: none;
+
+      &:focus {
+        transform: none;
+      }
+    }
+  }
+}

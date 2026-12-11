@@ -1,16 +1,17 @@
 ---
+import comicCss from '@driif/motiv/comic.css?url';
 import drawnCss from '@driif/motiv/drawn.css?url';
 import matrixCss from '@driif/motiv/matrix.css?url';
 import kineticCss from '@driif/motiv/styles.css?url';
 
 interface Props {
   title: string;
-  style?: 'kinetic' | 'matrix' | 'drawn';
+  style?: 'kinetic' | 'matrix' | 'drawn' | 'comic';
   showcase?: boolean;
 }
 
 const { title, style = 'kinetic', showcase = false } = Astro.props;
-const css = { kinetic: kineticCss, matrix: matrixCss, drawn: drawnCss }[style];
+const css = { kinetic: kineticCss, matrix: matrixCss, drawn: drawnCss, comic: comicCss }[style];
 ---
 
 <!doctype html>
@@ -249,6 +250,47 @@ const css = { kinetic: kineticCss, matrix: matrixCss, drawn: drawnCss }[style];
         .site-app[data-menu="false"] .site-app__nav {
           display: none;
         }
+      }
+
+      .site-issue {
+        display: grid;
+        gap: 2rem;
+        padding: 0.5rem 1rem 1.5rem 0.5rem;
+      }
+
+      .site-issue__cover {
+        max-width: 44rem;
+      }
+
+      .site-issue__burst {
+        position: absolute;
+        top: -1.5rem;
+        right: -1rem;
+        --motiv-burst-size: 6.5rem;
+      }
+
+      .site-issue__tag {
+        align-self: flex-start;
+      }
+
+      .site-issue__actions {
+        justify-content: flex-start;
+      }
+
+      .site-issue__strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .site-issue__bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
       }
 
       .site-console {

@@ -9,6 +9,7 @@ const pages = {
   'kinetic/index.html': 56_000,
   'drawn/index.html': 82_000,
   'matrix/index.html': 83_000,
+  'comic/index.html': 73_500,
 };
 // Every generated component page, /<style>/<slug>/; the largest measured 49_259 (kinetic table),
 // raised from 48_500 for the sidebar's Examples group.
@@ -16,7 +17,8 @@ const componentPage = 52_000;
 // Example app pages, /<style>/examples/<id>/, carry a whole app's highlighted source; the largest
 // measured 90_818 (kinetic dashboard).
 const examplePage = 105_000;
-const totalCss = 550_000;
+// Raised from 550_000 for comic.css, the fourth style's stylesheet (measured 627_485).
+const totalCss = 720_000;
 const largestJs = 245_000;
 
 const dist = new URL('../site/dist/', import.meta.url);

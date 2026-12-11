@@ -1,0 +1,45 @@
+@layer motiv.components {
+  /* A sticker: a solid tone with ink lettering, outline and a hard shadow in both themes. */
+  .motiv-comic-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* letter-spacing also trails the last letter; take it off the end padding to centre the text */
+    padding: calc(var(--motiv-space) * 0.25) calc(var(--motiv-space) * 2.5);
+    padding-inline-end: calc(var(--motiv-space) * 2.5 - 0.05em);
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 900;
+    line-height: calc(var(--motiv-line-height) / 1.5 * 1.4);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--motiv-badge-color, var(--motiv-comic-ink));
+    background: var(--motiv-badge-bg, var(--_tone));
+    border: 2px solid var(--motiv-badge-border-color, var(--motiv-comic-ink));
+    border-radius: var(--motiv-badge-radius, 999px 900px 999px 950px);
+    box-shadow: var(--motiv-shadow-sm);
+  }
+
+  .motiv-comic-badge--neutral {
+    --_tone: var(--motiv-comic-paper);
+  }
+
+  .motiv-comic-badge--success {
+    --_tone: var(--motiv-color-success);
+  }
+
+  .motiv-comic-badge--warning {
+    --_tone: var(--motiv-color-warning);
+  }
+
+  .motiv-comic-badge--danger {
+    --_tone: var(--motiv-color-danger);
+  }
+
+  .motiv-comic-badge--md {
+    padding: calc(var(--motiv-space) * 0.75) calc(var(--motiv-space) * 3.5);
+    padding-inline-end: calc(var(--motiv-space) * 3.5 - 0.05em);
+    font-size: var(--motiv-font-size-sm);
+  }
+}

@@ -1,0 +1,116 @@
+@layer motiv.components {
+  .motiv-comic-text-field {
+    --_accent: var(--motiv-text-field-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 1.5);
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-comic-text-field__label {
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  /* The box is the input itself. Its outline mixes ink with the text colour: ink on paper, a
+     lighter line on the dark page, so the field edge keeps 3:1 in both themes. */
+  .motiv-comic-text-field__input {
+    --_lift: 3px;
+
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--motiv-field-height);
+    margin: 0;
+    padding: 0 calc(var(--motiv-space) * 3.5);
+    font: inherit;
+    font-weight: 700;
+    color: var(--motiv-text-field-color, var(--motiv-color-text));
+    caret-color: var(--_accent);
+    background: var(--motiv-text-field-bg, var(--motiv-color-surface));
+    border: var(--motiv-comic-line) solid
+      var(
+        --motiv-text-field-border-color,
+        color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%)
+      );
+    border-radius: var(--motiv-text-field-radius, var(--motiv-comic-wobble-sm));
+    box-shadow:
+      inset 3px 3px 0 color-mix(in oklch, var(--motiv-comic-ink) 10%, transparent),
+      var(--_lift) var(--_lift) 0 var(--_shadow-color, var(--motiv-comic-ink));
+    outline: none;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring);
+
+    &:hover:not(:disabled, :focus) {
+      --_lift: 4px;
+    }
+
+    /* Focus lifts the box onto an accent shadow. */
+    &:focus {
+      --_lift: 5px;
+      --_shadow-color: var(--_accent);
+
+      transform: translate(-1px, -1px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      --_lift: 1px;
+
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  /* The native colour well becomes an inked swatch filling the box. */
+  .motiv-comic-text-field__input[type="color"] {
+    padding: calc(var(--motiv-space) * 1.25);
+    cursor: pointer;
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    &::-webkit-color-swatch {
+      border: 2px solid var(--motiv-comic-ink);
+      border-radius: 3px 7px 4px 6px;
+    }
+
+    &::-moz-color-swatch {
+      border: 2px solid var(--motiv-comic-ink);
+      border-radius: 3px 7px 4px 6px;
+    }
+  }
+
+  .motiv-comic-text-field--hidden .motiv-comic-text-field__input {
+    --_lift: 2px;
+
+    min-height: var(--motiv-row-height);
+    padding: 0 calc(var(--motiv-space) * 2);
+  }
+
+  .motiv-comic-text-field__hint {
+    margin: 0;
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 600;
+    color: var(--motiv-color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-text-field__input {
+      transition: none;
+
+      &:focus {
+        transform: none;
+      }
+    }
+  }
+}

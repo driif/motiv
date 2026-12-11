@@ -1,0 +1,141 @@
+@layer motiv.components {
+  .motiv-comic-bubble {
+    --_bg: var(--motiv-comic-paper);
+    --_ink: var(--motiv-comic-ink);
+    --_x: 22%;
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-block;
+    max-width: 100%;
+    margin-block-end: calc(var(--motiv-space) * 6);
+    padding: calc(var(--motiv-space) * 4) calc(var(--motiv-space) * 6);
+    color: var(--_ink);
+    font-family: var(--motiv-font-body);
+    font-weight: 700;
+    line-height: var(--motiv-line-height);
+    text-align: center;
+    background: var(--_bg);
+    border: var(--motiv-comic-line) solid var(--_ink);
+    border-radius: 48% 52% 50% 46% / 58% 54% 46% 42%;
+    filter: drop-shadow(3px 3px 0 var(--_ink));
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+    }
+  }
+
+  .motiv-comic-bubble--tail-bottom {
+    --_x: 50%;
+  }
+
+  /* Speech tail: an ink triangle with a smaller paper one on top, which also erases the edge. */
+  .motiv-comic-bubble--speech {
+    &::before,
+    &::after {
+      left: var(--_x);
+      border: 0 solid transparent;
+      transform-origin: top left;
+    }
+
+    &::before {
+      top: calc(100% - 1px);
+      border-width: 24px 6px 0 18px;
+      border-top-color: var(--_ink);
+      rotate: 12deg;
+    }
+
+    &::after {
+      top: calc(100% - 4px);
+      margin-inline-start: 4px;
+      border-width: 19px 4px 0 13px;
+      border-top-color: var(--_bg);
+      rotate: 12deg;
+    }
+  }
+
+  /* Thought trail: two shrinking puffs. */
+  .motiv-comic-bubble--thought {
+    margin-block-end: calc(var(--motiv-space) * 10);
+    border-radius: 50%;
+
+    &::before,
+    &::after {
+      background: var(--_bg);
+      border: var(--motiv-comic-line) solid var(--_ink);
+      border-radius: 50%;
+    }
+
+    &::before {
+      top: calc(100% + 4px);
+      left: var(--_x);
+      width: 20px;
+      height: 20px;
+    }
+
+    &::after {
+      top: calc(100% + 26px);
+      left: calc(var(--_x) - 14px);
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  /* Mirrored: measured from the right edge, leaning the other way. */
+  .motiv-comic-bubble--speech.motiv-comic-bubble--tail-right {
+    &::before,
+    &::after {
+      left: auto;
+      right: var(--_x);
+      rotate: -12deg;
+      transform-origin: top right;
+    }
+
+    &::before {
+      border-width: 24px 18px 0 6px;
+    }
+
+    &::after {
+      margin-inline: 0 4px;
+      border-width: 19px 13px 0 4px;
+    }
+  }
+
+  .motiv-comic-bubble--speech.motiv-comic-bubble--tail-bottom {
+    &::before,
+    &::after {
+      rotate: 0deg;
+      translate: -50% 0;
+      border-left-width: 10px;
+      border-right-width: 10px;
+    }
+
+    &::after {
+      margin-inline-start: 0;
+      border-left-width: 6px;
+      border-right-width: 6px;
+    }
+  }
+
+  .motiv-comic-bubble--thought.motiv-comic-bubble--tail-right {
+    &::before {
+      left: calc(100% - var(--_x) - 20px);
+    }
+
+    &::after {
+      left: calc(100% - var(--_x));
+    }
+  }
+
+  .motiv-comic-bubble--thought.motiv-comic-bubble--tail-bottom {
+    &::before {
+      left: calc(var(--_x) - 10px);
+    }
+
+    &::after {
+      left: calc(var(--_x) - 6px);
+    }
+  }
+}

@@ -1,0 +1,96 @@
+@layer motiv.components {
+  /* An inked gutter line with a grip tab in the middle that turns gold on hover and orange in a drag. */
+  .motiv-comic-splitter {
+    --_line: var(--motiv-comic-line);
+    --_hit: max(calc(var(--motiv-font-size) * 1.5), calc(var(--motiv-space) * 6));
+    --_gutter: calc((var(--_hit) - var(--_line)) / 2);
+    --_grip: var(--motiv-color-surface);
+    /* Text colour, not ink: the line must read on the dark surface too (ink in light). */
+    --_ink: var(--motiv-color-text);
+
+    position: relative;
+    flex: 0 0 var(--_line);
+    align-self: stretch;
+    background: var(--_ink);
+    touch-action: none;
+    user-select: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      box-sizing: border-box;
+      width: var(--_grip-w);
+      height: var(--_grip-h);
+      background-color: var(--_grip);
+      background-image: var(--motiv-comic-hatch);
+      border: 2px solid var(--_ink);
+      border-radius: 999px 900px 999px 950px;
+      box-shadow: 2px 2px 0 var(--_ink);
+      translate: -50% -50%;
+      transition:
+        scale 0.2s var(--motiv-ease-spring),
+        background-color var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &[data-dragging] {
+      --_grip: var(--motiv-color-primary);
+
+      &::after {
+        scale: 1.2;
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .motiv-comic-splitter--vertical {
+    --_grip-w: calc(var(--motiv-space) * 3);
+    --_grip-h: calc(var(--motiv-space) * 10);
+
+    width: var(--_line);
+    min-height: var(--_hit);
+    margin-inline: var(--_gutter);
+    cursor: col-resize;
+
+    &::before {
+      inset-inline: calc(-1 * var(--_gutter));
+    }
+  }
+
+  .motiv-comic-splitter--horizontal {
+    --_grip-w: calc(var(--motiv-space) * 10);
+    --_grip-h: calc(var(--motiv-space) * 3);
+
+    height: var(--_line);
+    min-width: var(--_hit);
+    margin-block: var(--_gutter);
+    cursor: row-resize;
+
+    &::before {
+      inset-block: calc(-1 * var(--_gutter));
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-comic-splitter:hover:not([data-dragging]) {
+      --_grip: var(--motiv-comic-gold);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-splitter::after {
+      transition: none;
+    }
+  }
+}

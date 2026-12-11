@@ -1,4 +1,4 @@
-export const styles = /** @type {const} */ (['kinetic', 'drawn', 'matrix']);
+export const styles = /** @type {const} */ (['kinetic', 'drawn', 'matrix', 'comic']);
 
 // Use-case groups, in sidebar order. Every category and style-specific section names one.
 export const groups = [
@@ -1415,6 +1415,404 @@ export const catalog = {
       demo: 'MarkdownEditor',
       blurb:
         'A terminal Textarea with a live Markdown preview in a phosphor box; follows form reset. Import from @driif/motiv/matrix/markdown.',
+    },
+  ],
+  comic: [
+    {
+      id: 'button',
+      category: 'Button',
+      title: 'Button',
+      symbols: ['Button', 'buttonClassName'],
+      demo: 'Button',
+      blurb:
+        'Inked buttons with a hard shadow: hover lifts them and boils the hatching, a press sinks them, and every click pops a POW!, BAM! or BOOM! where you clicked. bursts sets the words, [] turns them off; reduced motion skips them. Same props as the drawn Button; links borrow the look. Medium is --motiv-field-height, the height of Select and TextField, and small is --motiv-control-height.',
+    },
+    {
+      id: 'icon-button',
+      category: 'IconButton',
+      title: 'IconButton & IconButtonGroup',
+      symbols: ['IconButton', 'IconButtonGroup'],
+      demo: 'IconButton',
+      blurb:
+        'Icon-only buttons named by their label: inked tiles that tilt and turn gold on hover and burst on click, with the same bursts prop as Button. Size sm and xs (row height) shrink the tile; IconButtonGroup frames several in one panel; shape="round" makes it circular.',
+    },
+    {
+      id: 'link',
+      category: 'Link',
+      title: 'Link',
+      symbols: ['Link'],
+      demo: 'Link',
+      blurb:
+        'Bold text over an orange marker line; hover swipes a gold highlighter across. External links open in a new tab and say so.',
+    },
+    {
+      id: 'card',
+      category: 'Card',
+      title: 'Card',
+      symbols: ['Card', 'CardHeader', 'CardBody', 'CardFooter'],
+      demo: 'Card',
+      blurb:
+        'An inked comic panel with hand-cut corners and a hard shadow. Subtle panels get halftone dots, interactive ones lift and tilt on hover. Use titleAs for the right heading level, including h1. Header actions wrap under the heading in a narrow card.',
+    },
+    {
+      id: 'badge',
+      category: 'Badge',
+      title: 'Badge',
+      symbols: ['Badge'],
+      demo: 'Badge',
+      blurb:
+        'A status sticker: a solid tone with ink lettering and outline. Tone neutral, success, warning or danger; size sm or md.',
+    },
+    {
+      id: 'burst',
+      category: null,
+      group: 'Feedback',
+      title: 'Burst',
+      symbols: ['Burst'],
+      demo: 'Burst',
+      blurb:
+        'Starburst lettering for a POW! moment, a price tag or a NEW sticker. Tone gold, orange or green; --motiv-burst-size sets the size. Decorative and hidden from screen readers unless you give it an aria-label.',
+    },
+    {
+      id: 'theme-toggle',
+      category: 'ThemeToggle',
+      title: 'ThemeToggle',
+      symbols: ['ThemeToggle'],
+      demo: 'ThemeToggle',
+      blurb:
+        'An inked sticker button on halftone dots: the gold sun spins away and the paper moon springs in. It reports clicks; your app sets data-theme. Leave out dark and it follows data-theme on the root, with the icon picked by CSS before hydration, so a server-rendered page needs no pre-paint script.',
+    },
+    {
+      id: 'action-menu',
+      category: 'ActionMenu',
+      title: 'ActionMenu',
+      entry: '@driif/motiv/comic/action-menu',
+      symbols: ['ActionMenu'],
+      demo: 'ActionMenu',
+      blurb:
+        'A comic Button that opens an inked panel of actions; the highlighted row pops off the page as an orange sticker. Icons, disabled reasons, submenus, a custom trigger and controlled open. Import it from @driif/motiv/comic/action-menu.',
+    },
+    {
+      id: 'split-button',
+      category: 'SplitButton',
+      title: 'SplitButton',
+      entry: '@driif/motiv/comic/action-menu',
+      symbols: ['SplitButton'],
+      demo: 'SplitButton',
+      blurb:
+        'A main comic button and a chevron half behind an inked divider, each lifting and going POW on its own; the chevron flips while the menu of alternatives is open. Import it from @driif/motiv/comic/action-menu.',
+    },
+    {
+      id: 'text-field',
+      category: 'TextField',
+      title: 'TextField',
+      symbols: ['TextField'],
+      demo: 'TextField',
+      blurb:
+        'A labelled, inked input box with a hard shadow. On focus it lifts onto an orange shadow and shows the comic focus ring. The hint stays below the box. The box is --motiv-field-height tall. labelPosition="hidden" keeps the label for screen readers and shrinks the box to row height. The label always sits above, so float and above look the same. type="color" fills the box with an inked swatch.',
+    },
+    {
+      id: 'textarea',
+      category: 'Textarea',
+      title: 'Textarea',
+      symbols: ['Textarea'],
+      demo: 'Textarea',
+      blurb:
+        'A multi-line box in the same inked style as TextField. It grows up to maxRows, then scrolls. On focus it lifts onto an orange shadow; an invalid entry turns its outline red.',
+    },
+    {
+      id: 'date-picker',
+      category: 'DatePicker',
+      title: 'DatePicker',
+      symbols: ['DatePicker'],
+      demo: 'DatePicker',
+      blurb:
+        'A native date or date-and-time field in the inked TextField box. A round ink sticker clears it and turns gold on hover. Values stay native strings.',
+    },
+    {
+      id: 'otp-input',
+      category: 'OtpInput',
+      title: 'OtpInput',
+      symbols: ['OtpInput'],
+      demo: 'OtpInput',
+      blurb:
+        'One-time-code digits as small tilted comic panels in Bangers lettering. Filled cells turn gold, and a paste fills them all. A correct code pops the cells green one after another; a wrong one turns them red and shakes the row.',
+    },
+    {
+      id: 'file-upload',
+      category: 'FileUpload',
+      title: 'FileUpload',
+      symbols: ['FileUpload', 'putFile'],
+      demo: 'FileUpload',
+      blurb:
+        'An outline comic button picks files. Each file becomes a small inked panel with a HUD progress meter and cancel, retry and remove actions, which burst on click. Errors show behind a red "!" sticker. Same props and putFile helper as the kinetic FileUpload.',
+    },
+    {
+      id: 'select',
+      category: 'Select',
+      title: 'Select',
+      symbols: ['Select'],
+      demo: 'Select',
+      blurb:
+        'A listbox with codes, hints and typeahead in an inked field with a gold arrow tab. The picked option is filled orange. The popover springs open and escapes clipped containers. Use clearable to add a clear option. Same props as the drawn and matrix Select.',
+    },
+    {
+      id: 'multi-select',
+      category: 'MultiSelect',
+      title: 'MultiSelect',
+      symbols: ['MultiSelect'],
+      demo: 'MultiSelect',
+      blurb:
+        'Search labels and hints and tick several options. Each pick lands as a crooked paper sticker inside the field, with its own remove cross. The panel stays open while you pick and closes when focus leaves. Same props as the kinetic MultiSelect.',
+    },
+    {
+      id: 'checkbox',
+      category: 'Checkbox',
+      title: 'Checkbox',
+      symbols: ['Checkbox'],
+      demo: 'Checkbox',
+      blurb:
+        'A native checkbox in an inked box with a hard shadow. Ticking it stamps the box orange and flashes a gold starburst. An indeterminate input shows a dash.',
+    },
+    {
+      id: 'radio',
+      category: 'Radio',
+      title: 'Radio & RadioGroup',
+      symbols: ['Radio', 'RadioGroup'],
+      demo: 'Radio',
+      blurb:
+        'One choice out of a few. The orange dot springs in with a gold starburst. RadioGroup wraps the fieldset and a lettered legend for you.',
+    },
+    {
+      id: 'switch',
+      category: 'Switch',
+      title: 'Switch',
+      symbols: ['Switch'],
+      demo: 'Switch',
+      blurb:
+        'An on/off switch: an inked pill with ON/OFF lettering that turns green as its paper knob springs across. Screen readers hear the switch state.',
+    },
+    {
+      id: 'slider',
+      category: 'Slider',
+      title: 'Slider',
+      symbols: ['Slider'],
+      demo: 'Slider',
+      blurb:
+        'A native range on an inked rail with a halftone orange fill and a chunky gold thumb that tilts on hover and squashes on grab. The value sits in a tilted sticker. Same props as the drawn and matrix Slider.',
+    },
+    {
+      id: 'segmented-control',
+      category: 'SegmentedControl',
+      title: 'SegmentedControl',
+      symbols: ['SegmentedControl'],
+      demo: 'SegmentedControl',
+      blurb:
+        'Two to four views in an inked strip. An orange sticker springs onto the choice, and its hint pops in below like a caption.',
+    },
+    {
+      id: 'chips',
+      category: 'Chips',
+      title: 'Chips',
+      symbols: ['Chips'],
+      demo: 'Chips',
+      blurb:
+        'Toggle chips for filtering a list. Each one is a sticker that lifts on hover and is slapped down green and tilted, with a check, when picked. A summary line and an underlined Clear sit below.',
+    },
+    {
+      id: 'nav',
+      category: 'Nav',
+      title: 'Nav',
+      symbols: ['Nav'],
+      demo: 'Nav',
+      blurb:
+        'Sidebar navigation with the GlideNav props. The current page is an orange sticker slapped on the list, hover draws a dashed gold outline, and counts sit on ink tags. Items with href render as links and need no onChange; attributes adds e.g. data-astro-prefetch.',
+    },
+    {
+      id: 'tabs',
+      category: 'Tabs',
+      title: 'Tabs',
+      symbols: ['Tabs'],
+      demo: 'Tabs',
+      blurb:
+        'Inked sticker tabs standing on an ink rule, with the drawn Tabs props: each item carries its own panel. The selected tab turns orange and slaps down with a tilt; arrow keys, Home and End move between tabs. With fill it stretches to a sized parent and scrolls the open panel.',
+    },
+    {
+      id: 'menu-button',
+      category: 'MenuButton',
+      title: 'MenuButton',
+      symbols: ['MenuButton'],
+      demo: 'MenuButton',
+      blurb:
+        'Three hand-inked bars that boil on hover and spring into a cross; open, the button sits pressed into its shadow. You own the menu it opens.',
+    },
+    {
+      id: 'stepper',
+      category: 'Stepper',
+      title: 'Stepper',
+      symbols: ['Stepper'],
+      demo: 'Stepper',
+      blurb:
+        'A big lettered number in an inked frame between hand-drawn minus and plus. Every new value pops in and pushing past a limit shakes it. Arrow keys, Home and End work too. Same props as the kinetic Stepper.',
+    },
+    {
+      id: 'command-menu',
+      category: 'CommandMenu',
+      title: 'CommandMenu',
+      symbols: ['CommandMenu'],
+      demo: 'CommandMenu',
+      blurb:
+        'An inked search launcher that pops open a comic panel of commands; the active one turns gold with a ▶ marker and shortcuts sit on paper keycaps. Arrow keys move, Escape closes, ⌘K / Ctrl K if you ask for it. Pass open and onOpenChange to control it; every controlled opening focuses the first command. A disabled command stays visible with its disabledReason but does not run; size="sm" makes a compact launcher.',
+    },
+    {
+      id: 'toast',
+      category: 'Toast',
+      title: 'Toast',
+      symbols: ['Toaster', 'toast', 'dismissToast'],
+      demo: 'Toast',
+      blurb:
+        'Caption boxes that slam in from the edge, tilted, with a tone sticker (✓, i, !), Bangers titles and a gold Undo action. toast() from any entry shows here; same props as the kinetic Toaster.',
+    },
+    {
+      id: 'confirm',
+      category: 'Confirm',
+      title: 'Confirm',
+      symbols: ['Confirm'],
+      demo: 'Confirm',
+      blurb:
+        'A big inked panel that pops over a backdrop of action lines; the danger action arms once the slug is typed and goes BAM! when clicked. Same props as the kinetic Confirm.',
+    },
+    {
+      id: 'dialog',
+      category: 'Dialog',
+      title: 'Dialog',
+      symbols: ['Dialog'],
+      demo: 'Dialog',
+      blurb:
+        'Modal for free content: a big inked panel with a halftone title strip that pops over a backdrop of action lines. Escape, the close button or a backdrop click call onClose, and focus returns to the opener.',
+    },
+    {
+      id: 'notification-list',
+      category: 'NotificationList',
+      title: 'NotificationList',
+      symbols: ['NotificationList'],
+      demo: 'NotificationList',
+      blurb:
+        'An inked bell tile that rings on hover. Its red count sticker pops when the count rises. It opens a comic panel with a gold caption strip and tone tabs on each item. Dismiss one or all, and focus moves to the next one.',
+    },
+    {
+      id: 'progress',
+      category: 'Progress',
+      title: 'Progress',
+      symbols: ['Progress'],
+      demo: 'Progress',
+      blurb:
+        'A game HUD meter: an ink well with a segmented, highlighted fill that springs to the value. Without a value a block hops back and forth. Recolour it with --motiv-progress-accent (HP green, XP gold).',
+    },
+    {
+      id: 'tooltip',
+      category: 'Tooltip',
+      title: 'Tooltip',
+      symbols: ['Tooltip'],
+      demo: 'Tooltip',
+      blurb:
+        'A gold "i" sticker whose note pops up as a speech bubble, tail pointing at it, on hover, focus or click; Escape puts it away. Same props as the drawn Tooltip.',
+    },
+    {
+      id: 'table',
+      category: 'Table',
+      title: 'Table & TableColumnsMenu',
+      symbols: ['Table', 'TableColumnsMenu'],
+      demo: 'Table',
+      blurb:
+        'An inked grid with a sticky ink header lettered in gold Bangers, dashed rules, gold stripes and resizable columns. TableColumnsMenu toggles columns from a comic panel, and its size sets its trigger button. Same props as the kinetic Table.',
+    },
+    {
+      id: 'data-table',
+      category: 'Table',
+      title: 'DataTable',
+      entry: '@driif/motiv/comic/data-table',
+      symbols: ['DataTable'],
+      demo: 'DataTable',
+      blurb:
+        'The inked comic Table for long lists: it mounts only the rows in view and keeps a focused row. Same columns as Table; import from @driif/motiv/comic/data-table.',
+    },
+    {
+      id: 'accordion',
+      category: 'Accordion',
+      title: 'Accordion',
+      symbols: ['Accordion'],
+      demo: 'Accordion',
+      blurb:
+        'Retro game dialogue boxes with a double inked frame. A pointer turns when a box opens and a ▼ blinks in its corner. One open at a time, or several with multiple. Same props as the kinetic Accordion.',
+    },
+    {
+      id: 'carousel',
+      category: 'Carousel',
+      title: 'Carousel',
+      symbols: ['Carousel'],
+      demo: 'Carousel',
+      blurb:
+        'Slides in a halftone comic panel that swing in on a spring. Round inked arrows go ZIP! on click, with inked dots and a 1/3 counter. Swipe, arrow keys, arrows or dots move it. Same props as the kinetic Carousel.',
+    },
+    {
+      id: 'splitter',
+      category: 'Splitter',
+      title: 'Splitter',
+      symbols: ['Splitter'],
+      demo: 'Splitter',
+      blurb:
+        'An inked gutter line with a hatched grip tab for resizing panes with pointer and keyboard. The grip turns gold on hover and orange while dragged. It previews while you drag, commits on release, and Escape cancels.',
+    },
+    {
+      id: 'markdown',
+      category: 'Markdown',
+      title: 'Markdown',
+      entry: '@driif/motiv/comic/markdown',
+      symbols: ['Markdown'],
+      demo: 'Markdown',
+      blurb:
+        'Safe CommonMark prose in comic lettering: Bangers headings with orange underlines, quotes as caption boxes, code in inked panels with an orange shadow. Import from @driif/motiv/comic/markdown.',
+    },
+    {
+      id: 'markdown-editor',
+      category: 'MarkdownEditor',
+      title: 'MarkdownEditor',
+      entry: '@driif/motiv/comic/markdown',
+      symbols: ['MarkdownEditor'],
+      demo: 'MarkdownEditor',
+      blurb:
+        'A comic Textarea with a live Markdown preview in an inked panel; follows form reset. Import from @driif/motiv/comic/markdown.',
+    },
+    {
+      id: 'speech-bubble',
+      category: null,
+      group: 'Data & layout',
+      title: 'SpeechBubble',
+      symbols: ['SpeechBubble'],
+      demo: 'SpeechBubble',
+      blurb:
+        'Ink-outlined lettering on paper with a hard shadow. tail sends the tail from the bottom edge towards a speaker below-left, below-right or straight below; variant="thought" trails puffs instead.',
+    },
+    {
+      id: 'caption',
+      category: null,
+      group: 'Data & layout',
+      title: 'Caption',
+      symbols: ['Caption'],
+      demo: 'Caption',
+      blurb:
+        'A narration caption box, like the corner of a comic panel: a slightly tilted strip with an ink outline, a hard shadow and Bangers lettering. tone is gold (default), orange or green, always with ink text. It renders a <p> and fits its content.',
+    },
+    {
+      id: 'trading-card',
+      category: null,
+      group: 'Data & layout',
+      title: 'TradingCard',
+      symbols: ['TradingCard'],
+      demo: 'TradingCard',
+      blurb:
+        'A collectible card with front and back faces. It tilts toward a mouse pointer with a foil shine, and a flip toggle (flipLabel) turns it over to an orange back with gold rays. The hidden face is inert. Under reduced motion there is no tilt and the flip has no animation.',
     },
   ],
 };

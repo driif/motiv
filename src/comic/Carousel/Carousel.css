@@ -1,0 +1,136 @@
+@layer motiv.components {
+  .motiv-comic-carousel {
+    --_accent: var(--motiv-carousel-accent, var(--motiv-color-primary));
+    --_ink: var(--motiv-carousel-border-color, var(--motiv-comic-ink));
+
+    font-size: var(--motiv-font-size);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 4);
+    width: 100%;
+    max-width: 360px;
+    color: var(--motiv-carousel-color, var(--motiv-color-text));
+    font-family: var(--motiv-font-body);
+    touch-action: pan-y;
+  }
+
+  /* One inked comic panel with halftone dots; slides swing in on a spring. */
+  .motiv-comic-carousel__view {
+    overflow: hidden;
+    background-color: var(--motiv-carousel-bg, var(--motiv-color-surface));
+    background-image: var(--motiv-comic-halftone);
+    background-size: calc(var(--motiv-space) * 2.25) calc(var(--motiv-space) * 2.25);
+    border: var(--motiv-comic-line) solid var(--_ink);
+    border-radius: var(--motiv-carousel-radius, var(--motiv-comic-wobble));
+    box-shadow: var(--motiv-comic-shadow);
+  }
+
+  .motiv-comic-carousel__track {
+    display: flex;
+    translate: calc(var(--_index) * -100%) 0;
+  }
+
+  .motiv-comic-carousel__slide {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--motiv-space);
+    box-sizing: border-box;
+    min-height: 152px;
+    padding: calc(var(--motiv-space) * 5) calc(var(--motiv-space) * 6);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 700;
+    visibility: hidden;
+    user-select: none;
+
+    &[data-current="true"] {
+      visibility: visible;
+    }
+  }
+
+  .motiv-comic-carousel__controls {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 3);
+  }
+
+  .motiv-comic-carousel__arrow svg {
+    stroke-width: 3.5;
+  }
+
+  .motiv-comic-carousel__dots {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* A 24px hit area around an inked dot; the current one fills with the accent and grows. */
+  .motiv-comic-carousel__dot {
+    display: grid;
+    place-items: center;
+    width: max(24px, calc(var(--motiv-space) * 7));
+    height: max(24px, calc(var(--motiv-space) * 11));
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      box-sizing: border-box;
+      width: calc(var(--motiv-space) * 3.5);
+      aspect-ratio: 1;
+      background: var(--motiv-comic-paper);
+      border: 2px solid var(--_ink);
+      border-radius: 50%;
+      transition:
+        scale 0.25s var(--motiv-ease-spring),
+        background-color var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &:hover::before {
+      background: var(--motiv-carousel-bg-hover, var(--motiv-comic-gold));
+    }
+
+    &[aria-current="true"]::before {
+      background: var(--_accent);
+      scale: 1.45;
+      box-shadow: 1.5px 1.5px 0 var(--_ink);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: -2px;
+      border-radius: var(--motiv-comic-wobble-sm);
+    }
+  }
+
+  .motiv-comic-carousel__count {
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .motiv-comic-carousel__track {
+      transition: translate 0.55s var(--motiv-ease-spring);
+    }
+
+    .motiv-comic-carousel__slide {
+      transition: visibility 0s 0.55s;
+
+      &[data-current="true"] {
+        transition: visibility 0s;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-carousel__dot::before {
+      transition: none;
+    }
+  }
+}

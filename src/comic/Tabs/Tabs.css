@@ -1,0 +1,120 @@
+@layer motiv.components {
+  .motiv-comic-tabs {
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 4);
+    width: 100%;
+    color: var(--motiv-color-text);
+  }
+
+  /* Sticker tabs standing on an inked rule; mixed with the text colour so it reads on dark pages. */
+  .motiv-comic-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: calc(var(--motiv-space) * 2);
+    padding: calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 1.5)
+      calc(var(--motiv-space) * 2.5);
+    border-bottom: var(--motiv-comic-line) solid
+      var(
+        --motiv-tabs-border-color,
+        color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%)
+      );
+  }
+
+  .motiv-comic-tabs__tab {
+    --_lift: 2px;
+
+    box-sizing: border-box;
+    min-height: var(--motiv-field-height);
+    padding: 0 calc(var(--motiv-space) * 4);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    color: var(--motiv-tabs-color, var(--motiv-color-text));
+    background: var(--motiv-color-surface);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border-radius: var(--motiv-comic-wobble-sm);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    cursor: pointer;
+    transition:
+      transform 0.16s var(--motiv-ease-spring),
+      box-shadow 0.16s var(--motiv-ease-spring),
+      background-color var(--motiv-duration) var(--motiv-ease);
+
+    &:hover {
+      --_lift: 4px;
+
+      background: color-mix(in oklch, var(--motiv-color-surface), var(--motiv-comic-gold) 45%);
+      transform: translate(-1px, -2px) rotate(-1deg);
+    }
+
+    &[aria-selected="true"] {
+      --_lift: 4px;
+
+      color: var(--motiv-color-on-primary);
+      background: var(--motiv-tabs-accent, var(--motiv-color-primary));
+      transform: translateY(-2px) rotate(-2deg);
+      animation: motiv-comic-tabs-pop 0.36s var(--motiv-ease-spring);
+    }
+
+    &:active {
+      --_lift: 0px;
+
+      transform: translate(2px, 2px);
+    }
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .motiv-comic-tabs__panel {
+    border-radius: var(--motiv-comic-wobble-sm);
+
+    &:focus-visible {
+      outline: var(--motiv-comic-line) solid var(--motiv-comic-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .motiv-comic-tabs--fill {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+
+    & .motiv-comic-tabs__list {
+      flex: none;
+    }
+
+    & .motiv-comic-tabs__panel {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+    }
+  }
+
+  /* The newly selected sticker slaps down: overshoots, then settles at its tilt. */
+  @keyframes motiv-comic-tabs-pop {
+    from {
+      transform: translateY(-6px) scale(1.18) rotate(4deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-comic-tabs__tab {
+      transition: none;
+
+      &:is(:hover, :active, [aria-selected="true"]) {
+        transform: none;
+        animation: none;
+      }
+    }
+  }
+}

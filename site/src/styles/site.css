@@ -9,6 +9,22 @@
   src: url("/fonts/caveat-latin-400.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Bangers";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bangers-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/nunito-latin-wght.woff2") format("woff2");
+}
+
 *,
 ::before,
 ::after {
@@ -168,6 +184,38 @@
   --motiv-color-surface: #0b170e;
   --motiv-color-text: #c9f7d3;
   --motiv-color-border: #3d7d4c;
+}
+
+/* Comic paper with halftone dots; primary is a deeper orange here because the page sets it as
+   text (kickers, links), where the comic.css orange would miss AA. */
+.site-page[data-style="comic"] {
+  --site-title-font: "Bangers", "Impact", "Arial Narrow", sans-serif;
+  --site-title-weight: 400;
+  --site-comic-ink: #1b1418;
+  --site-comic-dot: rgb(27 20 24 / 0.12);
+  --motiv-color-primary: #b8400d;
+  --motiv-color-bg: #f4ecdc;
+  --motiv-color-surface: #fffaf0;
+  --motiv-color-text: #1b1418;
+  --motiv-color-border: #8a7a70;
+
+  font-family: "Nunito", ui-rounded, system-ui, sans-serif;
+  background-image: radial-gradient(
+    circle at center,
+    var(--site-comic-dot) 1.3px,
+    transparent 1.6px
+  );
+  background-size: 9px 9px;
+}
+
+[data-theme="dark"] .site-page[data-style="comic"] {
+  --site-comic-ink: #0a0706;
+  --site-comic-dot: rgb(253 241 220 / 0.07);
+  --motiv-color-primary: #ff7a33;
+  --motiv-color-bg: #1d1715;
+  --motiv-color-surface: #2e2522;
+  --motiv-color-text: #f8ecd8;
+  --motiv-color-border: #7a6a62;
 }
 
 .site-top__mark:focus-visible,
@@ -341,6 +389,17 @@
 [data-style="matrix"] .site-hero__title {
   letter-spacing: -0.04em;
   text-transform: uppercase;
+}
+
+[data-style="comic"] .site-hero__title {
+  font-size: clamp(3rem, 8vw, 5.25rem);
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  text-shadow: 4px 4px 0 #ff6a1f;
+}
+
+[data-style="comic"] .site-kicker {
+  color: var(--motiv-color-primary);
 }
 
 .site-hero__lede {
@@ -549,7 +608,8 @@
 }
 
 [data-style="drawn"] .site-nav__title,
-[data-style="matrix"] .site-nav__title {
+[data-style="matrix"] .site-nav__title,
+[data-style="comic"] .site-nav__title {
   color: var(--motiv-color-primary);
 }
 
@@ -637,6 +697,13 @@
   text-transform: uppercase;
 }
 
+[data-style="comic"] .site-doc__title {
+  font-size: clamp(3rem, 7vw, 4.25rem);
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  text-shadow: 4px 4px 0 #ff6a1f;
+}
+
 .site-doc__meta {
   display: flex;
   flex-wrap: wrap;
@@ -692,6 +759,12 @@
 [data-style="drawn"] .site-view__panel,
 [data-style="matrix"] .site-view__panel {
   border-style: dashed;
+}
+
+[data-style="comic"] .site-view__panel {
+  border: 3px solid var(--site-comic-ink);
+  border-radius: 6px 18px 10px 22px / 20px 8px 18px 6px;
+  box-shadow: 6px 6px 0 var(--site-comic-ink);
 }
 
 .site-view__bar {
@@ -864,7 +937,7 @@
 
 .site-choose {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1.25rem;
   margin: 0;
   padding: 0;
@@ -875,6 +948,14 @@
   font-family: "Caveat", "Segoe Print", cursive;
   font-size: 1.9rem;
   font-weight: 400;
+  line-height: 1;
+}
+
+.site-choose__card[data-style="comic"] .motiv-card__title {
+  font-family: "Bangers", "Impact", "Arial Narrow", sans-serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
   line-height: 1;
 }
 
