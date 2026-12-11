@@ -14,7 +14,8 @@
     background-color: var(--motiv-card-bg, var(--_bg));
     background-image: var(--_dots, none);
     background-size: calc(var(--motiv-space) * 2.25) calc(var(--motiv-space) * 2.25);
-    border: var(--motiv-comic-line) solid var(--motiv-card-border-color, var(--motiv-comic-ink));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-card-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-card-radius, var(--motiv-comic-wobble));
     box-shadow: var(--motiv-card-shadow, var(--_shadow));
   }

@@ -14,7 +14,7 @@
     text-transform: uppercase;
     color: var(--motiv-comic-ink);
     background: var(--_tone);
-    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
     box-shadow: var(--motiv-comic-shadow-sm);
     rotate: -1.5deg;
   }

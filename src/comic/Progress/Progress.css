@@ -31,7 +31,7 @@
     padding: calc(var(--motiv-space) * 0.75);
     overflow: hidden;
     background: var(--motiv-progress-bg, var(--motiv-comic-ink));
-    border: 2px solid var(--motiv-progress-border-color, var(--motiv-comic-ink));
+    border: 2px solid var(--motiv-progress-border-color, var(--motiv-comic-line-color));
     border-radius: 4px 6px 3px 5px;
     box-shadow: var(--motiv-shadow-sm);
   }

@@ -325,3 +325,157 @@
     padding: 1rem;
   }
 }
+
+/* Overview */
+.ex-over {
+  align-content: start;
+}
+
+.ex-over__main,
+.ex-over__foot {
+  gap: 3rem;
+  width: min(100%, 64rem);
+  margin-inline: auto;
+}
+
+.ex-over__hero {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding-block: clamp(1.5rem, 6vw, 4rem) 0;
+  text-align: center;
+}
+
+.ex-over__title {
+  margin: 0;
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: clamp(4.5rem, 16vw, 8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  transform: rotate(-2deg);
+}
+
+.ex-over__tagline {
+  max-width: 32rem;
+  margin: 0;
+  font-size: var(--motiv-font-size-lg);
+  text-wrap: balance;
+}
+
+.ex-over__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.ex-over__stats,
+.ex-over__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ex-over__stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  margin-top: 1rem;
+}
+
+.ex-over__styles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.ex-over__stats p {
+  margin: 0;
+  color: var(--motiv-color-text-muted);
+  font-size: var(--motiv-font-size-sm);
+}
+
+.ex-over__stats .ex-over__figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  color: var(--motiv-color-text);
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.ex-over__section {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+}
+
+/* Get started moves focus to the section only so the next Tab starts there; it needs no ring. */
+.ex-over__section:focus {
+  outline: none;
+}
+
+.ex-over__section > * {
+  min-width: 0;
+}
+
+.ex-over__section h2 {
+  margin: 0;
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ex-over__style p,
+.ex-over__section .motiv-card p {
+  margin: 0;
+}
+
+.ex-over__style .motiv-card__body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ex-over__code {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  overflow-x: auto;
+  border: 1px dashed var(--motiv-color-border);
+  border-radius: var(--motiv-radius-sm);
+  background: var(--motiv-color-bg);
+  font-size: var(--motiv-font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ex-over__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ex-over__play {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: end;
+  gap: 1.25rem 1.5rem;
+}
+
+.ex-over__number {
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--motiv-color-primary);
+}
+
+.ex-over__cta {
+  text-align: center;
+}
+
+.ex-over__cta .motiv-card__footer {
+  justify-content: center;
+}

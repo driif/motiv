@@ -44,9 +44,10 @@
     width: calc(var(--motiv-space) * 6);
     height: calc(var(--motiv-space) * 6);
     background: var(--motiv-radio-bg, var(--motiv-comic-paper));
-    border: var(--motiv-comic-line) solid var(--motiv-radio-border-color, var(--motiv-comic-ink));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-radio-border-color, var(--motiv-comic-line-color));
     border-radius: 50%;
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     transition:
       transform 0.16s var(--motiv-ease-spring),
       box-shadow 0.16s var(--motiv-ease-spring),
@@ -59,7 +60,7 @@
       inset: 2px;
       box-sizing: border-box;
       background: var(--_accent);
-      border: 2px solid var(--motiv-comic-ink);
+      border: 2px solid var(--motiv-comic-line-color);
       border-radius: 50%;
       transform: scale(0);
       transition: transform 0.26s var(--motiv-ease-spring);

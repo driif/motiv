@@ -1,8 +1,8 @@
 @layer motiv.components {
-  /* A stack of retro game dialogue boxes: double inked frame, a pointer that turns, a blinking ▼. */
+  /* A stack of retro game dialogue boxes: double inked frame, a turning pointer, a ▼ that blinks on open. */
   .motiv-comic-accordion {
     --_accent: var(--motiv-accordion-accent, var(--motiv-color-primary));
-    --_ink: var(--motiv-accordion-border-color, var(--motiv-comic-ink));
+    --_ink: var(--motiv-accordion-border-color, var(--motiv-comic-line-color));
     --_bg: var(--motiv-accordion-bg, var(--motiv-color-surface));
 
     font-size: var(--motiv-font-size);
@@ -63,9 +63,10 @@
     flex-shrink: 0;
     width: calc(var(--motiv-space) * 3);
     aspect-ratio: 1 / 1.15;
-    filter: drop-shadow(1.5px 0 0 var(--motiv-comic-ink))
-      drop-shadow(-1.5px 0 0 var(--motiv-comic-ink)) drop-shadow(0 1.5px 0 var(--motiv-comic-ink))
-      drop-shadow(0 -1.5px 0 var(--motiv-comic-ink));
+    filter: drop-shadow(1.5px 0 0 var(--motiv-comic-line-color))
+      drop-shadow(-1.5px 0 0 var(--motiv-comic-line-color))
+      drop-shadow(0 1.5px 0 var(--motiv-comic-line-color))
+      drop-shadow(0 -1.5px 0 var(--motiv-comic-line-color));
     transition: rotate 0.28s var(--motiv-ease-spring);
 
     &::before {
@@ -107,7 +108,7 @@
       animation: motiv-comic-accordion-in 0.32s var(--motiv-ease-spring);
 
       &::after {
-        animation: motiv-comic-accordion-blink 1.1s steps(1) infinite;
+        animation: motiv-comic-accordion-blink 1.1s steps(1) 3;
       }
     }
   }

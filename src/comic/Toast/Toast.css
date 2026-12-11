@@ -43,7 +43,8 @@
     gap: calc(var(--motiv-space) * 3);
     padding: calc(var(--motiv-space) * 3);
     background: var(--motiv-toast-bg, var(--motiv-color-surface));
-    border: var(--motiv-comic-line) solid var(--motiv-toast-border-color, var(--motiv-comic-ink));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-toast-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-toast-radius, var(--motiv-comic-wobble));
     box-shadow: var(--motiv-comic-shadow-sm);
     rotate: -0.8deg;
@@ -91,9 +92,9 @@
     line-height: 1;
     color: var(--motiv-comic-ink);
     background: var(--_tone);
-    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
     border-radius: 50% 46% 52% 44% / 46% 52% 44% 50%;
-    box-shadow: 2px 2px 0 var(--motiv-comic-ink);
+    box-shadow: 2px 2px 0 var(--motiv-comic-line-color);
     rotate: -8deg;
 
     &::before {
@@ -137,9 +138,9 @@
     text-align: start;
     color: var(--motiv-comic-ink);
     background: var(--motiv-comic-gold);
-    border: 2px solid var(--motiv-comic-ink);
+    border: 2px solid var(--motiv-comic-line-color);
     border-radius: var(--motiv-comic-wobble-sm);
-    box-shadow: 2px 2px 0 var(--motiv-comic-ink);
+    box-shadow: 2px 2px 0 var(--motiv-comic-line-color);
     cursor: pointer;
   }
 
@@ -187,7 +188,7 @@
     .motiv-comic-toast__dismiss:hover:not(:active) {
       color: var(--motiv-comic-ink);
       background: var(--motiv-comic-gold);
-      border-color: var(--motiv-comic-ink);
+      border-color: var(--motiv-comic-line-color);
     }
   }
 

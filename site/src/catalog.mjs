@@ -1471,7 +1471,7 @@ export const catalog = {
       symbols: ['Burst'],
       demo: 'Burst',
       blurb:
-        'Starburst lettering for a POW! moment, a price tag or a NEW sticker. Tone gold, orange or green; --motiv-burst-size sets the size. Decorative and hidden from screen readers unless you give it an aria-label.',
+        'Starburst lettering for a POW! moment, a price tag or a NEW sticker. Tone gold, orange or green, sized by the --motiv-burst-size token. Decorative and hidden from screen readers unless you give it an aria-label.',
     },
     {
       id: 'theme-toggle',
@@ -1500,7 +1500,7 @@ export const catalog = {
       symbols: ['SplitButton'],
       demo: 'SplitButton',
       blurb:
-        'A main comic button and a chevron half behind an inked divider, each lifting and going POW on its own; the chevron flips while the menu of alternatives is open. Import it from @driif/motiv/comic/action-menu.',
+        'A main comic button and a chevron half behind an inked divider, each lifting on its own; the chevron flips while the menu of alternatives is open. Import it from @driif/motiv/comic/action-menu.',
     },
     {
       id: 'text-field',
@@ -1545,7 +1545,7 @@ export const catalog = {
       symbols: ['FileUpload', 'putFile'],
       demo: 'FileUpload',
       blurb:
-        'An outline comic button picks files. Each file becomes a small inked panel with a HUD progress meter and cancel, retry and remove actions, which burst on click. Errors show behind a red "!" sticker. Same props and putFile helper as the kinetic FileUpload.',
+        'An outline comic button picks files. Each file becomes a small inked panel with a HUD progress meter and cancel, retry and remove actions. Errors show behind a red "!" sticker. Same props and putFile helper as the kinetic FileUpload.',
     },
     {
       id: 'select',
@@ -1744,7 +1744,7 @@ export const catalog = {
       symbols: ['Accordion'],
       demo: 'Accordion',
       blurb:
-        'Retro game dialogue boxes with a double inked frame. A pointer turns when a box opens and a ▼ blinks in its corner. One open at a time, or several with multiple. Same props as the kinetic Accordion.',
+        'Retro game dialogue boxes with a double inked frame. A pointer turns when a box opens and a ▼ blinks three times in its corner. One open at a time, or several with multiple. Same props as the kinetic Accordion.',
     },
     {
       id: 'carousel',
@@ -1812,7 +1812,7 @@ export const catalog = {
       symbols: ['TradingCard'],
       demo: 'TradingCard',
       blurb:
-        'A collectible card with front and back faces. It tilts toward a mouse pointer with a foil shine, and a flip toggle (flipLabel) turns it over to an orange back with gold rays. The hidden face is inert. Under reduced motion there is no tilt and the flip has no animation.',
+        'A collectible card with front and back faces. It tilts toward a mouse pointer with a foil shine, and a flip toggle (flipLabel, unique when several cards share a page) turns it over to an orange back with gold rays. The hidden face is inert. Under reduced motion there is no tilt and the flip has no animation.',
     },
   ],
 };

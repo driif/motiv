@@ -1,7 +1,7 @@
 @layer motiv.components {
   .motiv-comic-carousel {
     --_accent: var(--motiv-carousel-accent, var(--motiv-color-primary));
-    --_ink: var(--motiv-carousel-border-color, var(--motiv-comic-ink));
+    --_ink: var(--motiv-carousel-border-color, var(--motiv-comic-line-color));
 
     font-size: var(--motiv-font-size);
     display: flex;

@@ -16,7 +16,7 @@
     white-space: nowrap;
     color: var(--motiv-badge-color, var(--motiv-comic-ink));
     background: var(--motiv-badge-bg, var(--_tone));
-    border: 2px solid var(--motiv-badge-border-color, var(--motiv-comic-ink));
+    border: 2px solid var(--motiv-badge-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-badge-radius, 999px 900px 999px 950px);
     box-shadow: var(--motiv-shadow-sm);
   }

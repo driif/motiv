@@ -1,6 +1,6 @@
 @layer motiv.components {
   .motiv-comic-btn {
-    --_ink: var(--motiv-comic-ink);
+    --_ink: var(--motiv-comic-line-color);
     --_bg: var(--motiv-button-bg, var(--motiv-color-primary));
     --_text: var(--motiv-button-color, var(--motiv-color-on-primary));
     --_border: var(--motiv-button-border-color, var(--_ink));
@@ -54,8 +54,12 @@
 
       &::before {
         opacity: 1;
-        animation: motiv-comic-btn-boil 0.36s steps(1) infinite;
       }
+    }
+
+    /* Boil on hover only: a focused button would jitter for as long as it keeps focus. */
+    &:hover:not(:disabled, [aria-disabled="true"])::before {
+      animation: motiv-comic-btn-boil 0.36s steps(1) infinite;
     }
 
     &:active:not(:disabled, [aria-disabled="true"]) {
@@ -79,11 +83,6 @@
 
     &[aria-busy="true"] {
       cursor: progress;
-    }
-
-    /* The click burst overflows the button, so it rises above its neighbours while it plays. */
-    &[data-pow] {
-      z-index: 1;
     }
   }
 

@@ -16,14 +16,11 @@
     letter-spacing: 0.02em;
   }
 
-  /* Same inked box as TextField: the outline mixes ink with the text colour for 3:1 in dark. */
+  /* Same inked box as TextField, outlined in the line colour. */
   .motiv-comic-textarea__input {
     --_lift: 3px;
     --_pad: calc(var(--motiv-space) * 2.5);
-    --_line-color: var(
-      --motiv-textarea-border-color,
-      color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%)
-    );
+    --_line-color: var(--motiv-textarea-border-color, var(--motiv-comic-line-color));
 
     box-sizing: border-box;
     width: 100%;
@@ -42,7 +39,7 @@
     border-radius: var(--motiv-textarea-radius, var(--motiv-comic-wobble-sm));
     box-shadow:
       inset 3px 3px 0 color-mix(in oklch, var(--motiv-comic-ink) 10%, transparent),
-      var(--_lift) var(--_lift) 0 var(--_shadow-color, var(--motiv-comic-ink));
+      var(--_lift) var(--_lift) 0 var(--_shadow-color, var(--motiv-comic-line-color));
     outline: none;
     resize: none;
     transition:

@@ -16,7 +16,8 @@
     font-family: var(--motiv-font-body);
     color: var(--motiv-menu-color, var(--motiv-color-text));
     background: var(--motiv-menu-bg, var(--motiv-color-surface));
-    border: var(--motiv-comic-line) solid var(--motiv-menu-border-color, var(--motiv-comic-ink));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-menu-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-menu-radius, var(--motiv-comic-wobble));
     box-shadow: var(--motiv-comic-shadow);
     transform-origin: var(--radix-dropdown-menu-content-transform-origin);
@@ -51,8 +52,8 @@
     &[data-state="open"] {
       color: var(--motiv-color-on-primary);
       background: var(--motiv-menu-bg-hover, var(--_accent));
-      border-color: var(--motiv-comic-ink);
-      box-shadow: 2px 2px 0 var(--motiv-comic-ink);
+      border-color: var(--motiv-comic-line-color);
+      box-shadow: 2px 2px 0 var(--motiv-comic-line-color);
       translate: -1px -1px;
     }
 

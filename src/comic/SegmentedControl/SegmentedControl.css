@@ -19,7 +19,7 @@
     padding: var(--motiv-space);
     background: var(--motiv-segmented-control-bg, var(--motiv-color-surface));
     border: var(--motiv-comic-line) solid
-      var(--motiv-segmented-control-border-color, var(--motiv-comic-ink));
+      var(--motiv-segmented-control-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-segmented-control-radius, var(--motiv-comic-wobble-sm));
     box-shadow: var(--motiv-comic-shadow-sm);
   }
@@ -33,7 +33,7 @@
     box-sizing: border-box;
     width: calc((100% - var(--motiv-space) * 2) / var(--_count));
     background: var(--_accent);
-    border: 2px solid var(--motiv-comic-ink);
+    border: 2px solid var(--motiv-comic-line-color);
     border-radius: var(--motiv-comic-wobble-sm);
     box-shadow: var(--motiv-shadow-sm);
     translate: calc(var(--_index) * 100%) 0;

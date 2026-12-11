@@ -21,7 +21,7 @@ export function TableColumnsMenu({
 
   return (
     <div {...props} className={cx('motiv-comic-table-menu', className)}>
-      <Button {...triggerProps} variant="outline" size={size}>
+      <Button {...triggerProps} variant="outline" size={size} bursts={[]}>
         {label}
       </Button>
       <fieldset {...panelProps} aria-label={label} className="motiv-comic-table-menu__panel">

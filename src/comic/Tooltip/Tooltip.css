@@ -21,9 +21,9 @@
     font-weight: 900;
     line-height: 1;
     background: var(--motiv-comic-gold);
-    border: 2px solid var(--motiv-comic-ink);
+    border: 2px solid var(--motiv-comic-line-color);
     border-radius: 50%;
-    box-shadow: 2px 2px 0 var(--motiv-comic-ink);
+    box-shadow: 2px 2px 0 var(--motiv-comic-line-color);
     cursor: help;
     transition: transform 0.2s var(--motiv-ease-spring);
 
@@ -40,7 +40,7 @@
   /* A speech bubble over the trigger. */
   .motiv-comic-tip__note {
     --_bg: var(--motiv-tooltip-bg, var(--motiv-comic-paper));
-    --_border: var(--motiv-tooltip-border-color, var(--motiv-comic-ink));
+    --_border: var(--motiv-tooltip-border-color, var(--motiv-comic-line-color));
 
     position: absolute;
     left: 50%;
@@ -59,7 +59,7 @@
     background: var(--_bg);
     border: var(--motiv-comic-line) solid var(--_border);
     border-radius: var(--motiv-tooltip-radius, var(--motiv-comic-wobble));
-    filter: drop-shadow(3px 3px 0 var(--motiv-comic-ink));
+    filter: drop-shadow(3px 3px 0 var(--motiv-comic-line-color));
     opacity: 0;
     visibility: hidden;
     translate: -50% 0;

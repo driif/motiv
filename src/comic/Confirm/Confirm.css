@@ -12,7 +12,8 @@
     overflow-wrap: anywhere;
     color: var(--motiv-confirm-color, var(--motiv-color-text));
     background: var(--motiv-confirm-bg, var(--motiv-color-surface));
-    border: var(--motiv-comic-line) solid var(--motiv-confirm-border-color, var(--motiv-comic-ink));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-confirm-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-confirm-radius, var(--motiv-comic-wobble-lg));
     box-shadow: var(--motiv-comic-shadow-lg);
     font-family: var(--motiv-font-body);

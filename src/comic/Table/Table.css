@@ -1,7 +1,7 @@
 @layer motiv.components {
   /* An inked grid: ink header strip with gold Bangers lettering, dashed rules, tinted stripes. */
   .motiv-comic-table {
-    --_ink: var(--motiv-table-border-color, var(--motiv-comic-ink));
+    --_ink: var(--motiv-table-border-color, var(--motiv-comic-line-color));
     --_bg: var(--motiv-table-bg, var(--motiv-color-surface));
     --_rule: color-mix(in oklch, var(--motiv-color-text) 30%, transparent);
 
@@ -53,7 +53,7 @@
 
     &:not(:last-child) {
       border-inline-end: 2px solid
-        color-mix(in oklch, var(--motiv-comic-gold) 35%, var(--motiv-comic-ink));
+        color-mix(in oklch, var(--motiv-comic-gold) 35%, var(--motiv-comic-line-color));
     }
   }
 
@@ -144,7 +144,8 @@
     font-family: var(--motiv-font-body);
     font-size: var(--motiv-font-size-sm);
     background: var(--motiv-table-bg, var(--motiv-color-surface));
-    border: var(--motiv-comic-line) solid var(--motiv-table-border-color, var(--motiv-comic-ink));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-table-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-table-radius, var(--motiv-comic-wobble));
     box-shadow: var(--motiv-comic-shadow);
     opacity: 1;

@@ -30,7 +30,7 @@
     padding: 0;
     color: var(--motiv-comic-ink);
     background: var(--motiv-comic-paper);
-    border: 2px solid var(--motiv-comic-ink);
+    border: 2px solid var(--motiv-comic-line-color);
     border-radius: 50% 46% 52% 44%;
     box-shadow: var(--motiv-shadow-sm);
     cursor: pointer;

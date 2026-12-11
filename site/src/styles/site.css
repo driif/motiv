@@ -209,7 +209,7 @@
 }
 
 [data-theme="dark"] .site-page[data-style="comic"] {
-  --site-comic-ink: #0a0706;
+  --site-comic-ink: #8a7f76;
   --site-comic-dot: rgb(253 241 220 / 0.07);
   --motiv-color-primary: #ff7a33;
   --motiv-color-bg: #1d1715;
@@ -860,6 +860,24 @@
 .site-gallery__link:hover {
   color: var(--motiv-color-primary);
   border-color: var(--motiv-color-primary);
+}
+
+/* Home overview */
+
+/* Holds the client-only tour's height before it renders. */
+.site-overview__stage {
+  min-height: calc(80vh + 3.5rem);
+}
+
+.site-overview__bar {
+  flex-wrap: wrap;
+}
+
+.site-overview__frame {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  border: 0;
 }
 
 /* Example apps */

@@ -101,7 +101,7 @@ for (const [style, styleEntries] of Object.entries(entries)) {
   }
 }
 
-// Example apps: the same three in every style, each using at least its listed category pages.
+// Example apps: the same ones in every style, each using at least its listed category pages.
 for (const { id, title, components } of examples) {
   for (const name of components) {
     if (!categories.some((category) => category.name === name)) {

@@ -18,10 +18,7 @@
     padding: calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 1.5)
       calc(var(--motiv-space) * 2.5);
     border-bottom: var(--motiv-comic-line) solid
-      var(
-        --motiv-tabs-border-color,
-        color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%)
-      );
+      var(--motiv-tabs-border-color, var(--motiv-comic-line-color));
   }
 
   .motiv-comic-tabs__tab {
@@ -38,9 +35,9 @@
     white-space: nowrap;
     color: var(--motiv-tabs-color, var(--motiv-color-text));
     background: var(--motiv-color-surface);
-    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
     border-radius: var(--motiv-comic-wobble-sm);
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     cursor: pointer;
     transition:
       transform 0.16s var(--motiv-ease-spring),

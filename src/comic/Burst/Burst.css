@@ -2,7 +2,7 @@
   /* clip-path would cut a border off, so the outer span inks the star's outline with drop-shadows. */
   .motiv-comic-burst {
     --_size: var(--motiv-burst-size, calc(var(--motiv-space) * 30));
-    --_ink: var(--motiv-comic-ink);
+    --_ink: var(--motiv-comic-line-color);
     --_line: var(--motiv-comic-line);
 
     display: inline-block;
@@ -75,8 +75,8 @@
   .motiv-comic-pow {
     --motiv-burst-size: calc(var(--motiv-field-height) * 1.9);
 
-    position: absolute;
-    z-index: 2;
+    position: fixed;
+    z-index: 1000;
     translate: -50% -50%;
     pointer-events: none;
     animation: motiv-comic-pow 0.65s var(--motiv-ease-spring) forwards;

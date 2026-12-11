@@ -83,6 +83,7 @@ export function FileUpload({
                   <Button
                     variant="ghost"
                     size="sm"
+                    bursts={[]}
                     disabled={disabled}
                     aria-label={formatDownloadLabel?.(file.name) ?? `${downloadLabel} ${file.name}`}
                     onClick={file.onDownload}
@@ -93,6 +94,7 @@ export function FileUpload({
                 <Button
                   variant="ghost"
                   size="sm"
+                  bursts={[]}
                   disabled={disabled}
                   aria-label={formatRemoveLabel?.(file.name) ?? `${removeLabel} ${file.name}`}
                   onClick={() => removeAttachment(file.onRemove)}
@@ -143,6 +145,7 @@ export function FileUpload({
                     ref={actionRef(entry.id)}
                     variant="ghost"
                     size="sm"
+                    bursts={[]}
                     disabled={disabled}
                     aria-label={`${actionLabel}: ${entry.file.name}`}
                     onClick={() => retryOrRemove(entry)}
@@ -153,6 +156,7 @@ export function FileUpload({
                     <Button
                       variant="ghost"
                       size="sm"
+                      bursts={[]}
                       disabled={disabled}
                       aria-label={`${removeLabel}: ${entry.file.name}`}
                       onClick={() => remove(entry.id)}

@@ -253,12 +253,11 @@ describe('Confirm', () => {
 
   it('pops BAM! from the confirm action only', () => {
     render(<Confirm {...defaults} open />);
-    const confirm = screen.getByRole('button', { name: 'Delete' });
-    fireEvent.click(confirm, { detail: 1 });
-    expect(confirm).toHaveTextContent('BAM!');
-    expect(confirm).toHaveAttribute('data-pow');
-    const cancel = screen.getByRole('button', { name: 'Cancel' });
-    fireEvent.click(cancel, { detail: 1 });
-    expect(cancel).not.toHaveAttribute('data-pow');
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }), { detail: 1 });
+    expect(document.querySelector('.motiv-comic-pow')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }), { detail: 1 });
+    const pow = document.querySelector('.motiv-comic-pow');
+    expect(pow).toHaveTextContent('BAM!');
+    expect(pow?.parentElement).toBe(screen.getByRole('dialog'));
   });
 });

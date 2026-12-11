@@ -28,9 +28,10 @@
     );
     background-image: var(--motiv-comic-halftone);
     background-size: calc(var(--motiv-space) * 2.25) calc(var(--motiv-space) * 2.25);
-    border: var(--motiv-comic-line) solid var(--motiv-switch-border-color, var(--motiv-comic-ink));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-switch-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-switch-radius, 999px 940px 999px 960px);
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     cursor: pointer;
     transition:
       transform 0.16s var(--motiv-ease-spring),
@@ -104,7 +105,7 @@
     width: calc(var(--motiv-space) * 5);
     height: calc(var(--motiv-space) * 5);
     background: var(--motiv-comic-paper);
-    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
     border-radius: 50%;
     translate: 0 -50%;
     transition:

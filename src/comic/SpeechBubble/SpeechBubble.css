@@ -1,7 +1,7 @@
 @layer motiv.components {
   .motiv-comic-bubble {
     --_bg: var(--motiv-comic-paper);
-    --_ink: var(--motiv-comic-ink);
+    --_ink: var(--motiv-comic-line-color);
     --_x: 22%;
 
     position: relative;
@@ -10,7 +10,7 @@
     max-width: 100%;
     margin-block-end: calc(var(--motiv-space) * 6);
     padding: calc(var(--motiv-space) * 4) calc(var(--motiv-space) * 6);
-    color: var(--_ink);
+    color: var(--motiv-comic-ink);
     font-family: var(--motiv-font-body);
     font-weight: 700;
     line-height: var(--motiv-line-height);

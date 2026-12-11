@@ -14,7 +14,7 @@
     overflow-wrap: anywhere;
     color: var(--motiv-color-text);
     background: var(--motiv-color-surface);
-    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
     border-radius: var(--motiv-comic-wobble-lg);
     box-shadow: var(--motiv-comic-shadow-lg);
     font-family: var(--motiv-font-body);
@@ -62,7 +62,7 @@
     );
     background-image: var(--motiv-comic-halftone);
     background-size: calc(var(--motiv-space) * 2.25) calc(var(--motiv-space) * 2.25);
-    border-bottom: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border-bottom: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
   }
 
   .motiv-comic-dialog__title {

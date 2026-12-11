@@ -3,7 +3,7 @@ import {
   type ActionMenuClassNames,
   type ActionMenuProps,
 } from '../../components/ActionMenu/ActionMenu';
-import { Button } from '../Button';
+import { QuietButton } from '../Button/Button';
 
 export const actionMenuClassNames: ActionMenuClassNames = {
   content: 'motiv-comic-action-menu__content',
@@ -15,5 +15,5 @@ export const actionMenuClassNames: ActionMenuClassNames = {
 };
 
 export function ActionMenu(props: ActionMenuProps) {
-  return <ActionMenuBase {...props} Button={Button} classNames={actionMenuClassNames} />;
+  return <ActionMenuBase {...props} Button={QuietButton} classNames={actionMenuClassNames} />;
 }

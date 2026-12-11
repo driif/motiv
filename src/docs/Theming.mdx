@@ -653,14 +653,15 @@ Comic adds its own tokens, also overridable on `:root` or a subtree:
 
 | Token | Default | Paints |
 |---|---|---|
-| `--motiv-comic-ink` | `#1b1418` · dark `#0a0706` | outlines, hard shadows, lettering on bursts and stickers |
+| `--motiv-comic-ink` | `#1b1418` · dark `#0a0706` | lettering on bursts and stickers, dark fills, glyphs |
+| `--motiv-comic-line-color` | `#1b1418` · dark `#8a7f76` | outlines and hard shadows; the lighter night line keeps 3:1 on dark panels |
 | `--motiv-comic-paper` | `#fffdf7` · dark `#fff6e6` | light fills that keep ink text in both themes |
 | `--motiv-comic-gold` | `#ffc93d` · dark `#ffc23d` | bursts, highlights, hover fills |
 | `--motiv-comic-focus` | `#b8400d` · dark `#ffc23d` | the focus outline |
 | `--motiv-comic-dot` | ink or cream at low alpha | the halftone dots |
 | `--motiv-comic-line` | `3px` | the outline width |
 | `--motiv-comic-wobble-sm`, `--motiv-comic-wobble`, `--motiv-comic-wobble-lg` | hand-cut radii | small controls, panels, large panels |
-| `--motiv-comic-shadow-sm`, `--motiv-comic-shadow`, `--motiv-comic-shadow-lg` | `3px`, `6px`, `10px` ink offsets | derived from `--motiv-comic-ink` |
+| `--motiv-comic-shadow-sm`, `--motiv-comic-shadow`, `--motiv-comic-shadow-lg` | `3px`, `6px`, `10px` offsets | derived from `--motiv-comic-line-color` |
 | `--motiv-comic-halftone`, `--motiv-comic-hatch` | dot and hatch gradients | derived from `--motiv-comic-dot` and `--motiv-comic-ink` |
 | `--motiv-burst-size` | `calc(var(--motiv-space) * 30)` | the width of a `Burst` |
 | `--motiv-trading-card-bg` | `--motiv-color-surface` | the front face of a `TradingCard` |

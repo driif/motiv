@@ -48,12 +48,9 @@
     caret-color: var(--_accent);
     background: var(--_fill);
     border: var(--motiv-comic-line) solid
-      var(
-        --motiv-text-field-border-color,
-        color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%)
-      );
+      var(--motiv-text-field-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-text-field-radius, var(--motiv-comic-wobble-sm));
-    box-shadow: var(--_lift) var(--_lift) 0 var(--_shadow-color, var(--motiv-comic-ink));
+    box-shadow: var(--_lift) var(--_lift) 0 var(--_shadow-color, var(--motiv-comic-line-color));
     outline: none;
     transition:
       transform 0.16s var(--motiv-ease-spring),

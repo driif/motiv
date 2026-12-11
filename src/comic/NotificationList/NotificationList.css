@@ -15,9 +15,9 @@
     color: var(--motiv-icon-button-color, var(--motiv-color-text));
     background: var(--_bg);
     border: var(--motiv-comic-line) solid
-      var(--motiv-icon-button-border-color, var(--motiv-comic-ink));
+      var(--motiv-icon-button-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-icon-button-radius, var(--motiv-comic-wobble-sm));
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     cursor: pointer;
     transition:
       transform 0.16s var(--motiv-ease-spring),
@@ -82,7 +82,7 @@
     text-align: center;
     color: var(--motiv-comic-ink);
     background: var(--motiv-color-danger);
-    border: 2px solid var(--motiv-comic-ink);
+    border: 2px solid var(--motiv-comic-line-color);
     border-radius: 999px 900px 999px 950px;
     box-shadow: var(--motiv-shadow-sm);
     rotate: 8deg;
@@ -96,7 +96,7 @@
   /* A comic panel popping out under the bell. */
   .motiv-comic-notification-list {
     --_accent: var(--motiv-menu-accent, var(--motiv-color-primary));
-    --_ink: var(--motiv-menu-border-color, var(--motiv-comic-ink));
+    --_ink: var(--motiv-menu-border-color, var(--motiv-comic-line-color));
 
     position: fixed;
     inset: auto;

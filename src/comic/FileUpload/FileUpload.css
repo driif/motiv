@@ -37,8 +37,7 @@
     padding: calc(var(--motiv-space) * 3);
     font-weight: 700;
     background: var(--motiv-color-surface);
-    border: var(--motiv-comic-line) solid
-      color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
     border-radius: var(--motiv-comic-wobble-sm);
     box-shadow: var(--motiv-comic-shadow-sm);
 
@@ -87,7 +86,7 @@
       font-weight: 400;
       color: var(--motiv-comic-ink);
       background: var(--motiv-color-danger);
-      border: 2px solid var(--motiv-comic-ink);
+      border: 2px solid var(--motiv-comic-line-color);
       border-radius: 50% 44% 52% 46%;
       rotate: -8deg;
     }

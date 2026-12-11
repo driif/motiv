@@ -27,7 +27,6 @@ export function IconButton({
       {...props}
       aria-label={label}
       title={label}
-      data-pow={pow.node ? '' : undefined}
       className={cx(
         'motiv-comic-icon-button',
         size !== 'md' && `motiv-comic-icon-button--${size}`,

@@ -34,7 +34,7 @@
     padding: calc(var(--motiv-space) * 5);
     color: var(--motiv-color-text);
     background: var(--motiv-trading-card-bg, var(--motiv-color-surface));
-    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
     border-radius: var(--motiv-trading-card-radius, var(--motiv-comic-wobble));
     box-shadow:
       inset 0 0 0 calc(var(--motiv-space) * 1.5)
@@ -101,7 +101,7 @@
     font-weight: 400;
     letter-spacing: 0.05em;
     background: var(--motiv-comic-paper);
-    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
     border-radius: var(--motiv-comic-wobble-sm);
     box-shadow: var(--motiv-comic-shadow-sm);
     cursor: pointer;
@@ -123,7 +123,7 @@
     .motiv-comic-trading-card__flip:hover {
       background: var(--motiv-comic-gold);
       transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0 var(--motiv-comic-ink);
+      box-shadow: 5px 5px 0 var(--motiv-comic-line-color);
     }
   }
 

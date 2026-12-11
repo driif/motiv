@@ -33,7 +33,7 @@
     background: transparent;
     border: var(--motiv-comic-line) solid transparent;
     border-radius: var(--motiv-nav-radius, var(--motiv-comic-wobble-sm));
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     cursor: pointer;
     transition:
       transform 0.16s var(--motiv-ease-spring),
@@ -42,7 +42,7 @@
 
     &:hover {
       background: color-mix(in oklch, var(--motiv-comic-gold) 30%, transparent);
-      border-color: var(--motiv-comic-ink);
+      border-color: var(--motiv-comic-line-color);
       border-style: dashed;
     }
 
@@ -52,7 +52,7 @@
 
       color: var(--motiv-color-on-primary);
       background: var(--motiv-nav-accent, var(--motiv-color-primary));
-      border-color: var(--motiv-comic-ink);
+      border-color: var(--motiv-comic-line-color);
       border-style: solid;
       transform: rotate(-1deg);
     }

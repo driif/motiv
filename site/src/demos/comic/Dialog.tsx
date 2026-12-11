@@ -6,7 +6,15 @@ export function DialogDemo() {
   const close = () => setOpen(null);
 
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', minHeight: '28rem' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'flex-start',
+        gap: '1rem',
+        minHeight: '28rem',
+      }}
+    >
       <Button onClick={() => setOpen('md')}>Edit hero</Button>
       <Button variant="outline" onClick={() => setOpen('wide')}>
         Read the script

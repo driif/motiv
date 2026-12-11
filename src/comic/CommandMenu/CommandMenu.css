@@ -1,7 +1,7 @@
 @layer motiv.components {
   .motiv-comic-command-menu {
     --_accent: var(--motiv-menu-accent, var(--motiv-comic-gold));
-    --_border: var(--motiv-menu-border-color, var(--motiv-comic-ink));
+    --_border: var(--motiv-menu-border-color, var(--motiv-comic-line-color));
 
     font-family: var(--motiv-font-body);
     font-size: var(--motiv-font-size);
@@ -28,7 +28,7 @@
     background: var(--motiv-menu-bg, var(--motiv-color-surface));
     border: var(--motiv-comic-line) solid var(--_border);
     border-radius: var(--motiv-menu-radius, var(--motiv-comic-wobble-sm));
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     cursor: pointer;
     transition:
       transform 0.16s var(--motiv-ease-spring),
@@ -82,9 +82,9 @@
     white-space: nowrap;
     color: var(--motiv-comic-ink);
     background: var(--motiv-comic-paper);
-    border: 2px solid var(--motiv-comic-ink);
+    border: 2px solid var(--motiv-comic-line-color);
     border-radius: 5px 3px 6px 3px;
-    box-shadow: 2px 2px 0 var(--motiv-comic-ink);
+    box-shadow: 2px 2px 0 var(--motiv-comic-line-color);
   }
 
   .motiv-comic-command-menu__menu {
@@ -148,7 +148,7 @@
     }
 
     &:focus-visible {
-      box-shadow: inset 0 0 0 var(--motiv-comic-line) var(--motiv-comic-ink);
+      box-shadow: inset 0 0 0 var(--motiv-comic-line) var(--motiv-comic-line-color);
     }
   }
 

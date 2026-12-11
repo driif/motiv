@@ -44,7 +44,6 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || props['aria-busy'] || undefined}
-      data-pow={pow.node ? '' : undefined}
       className={buttonClassName({ variant, size, className })}
       onClick={(event) => {
         onClick?.(event);
@@ -75,4 +74,9 @@ export function Button({
       {pow.node}
     </button>
   );
+}
+
+// Internal: a Button without bursts, for the controls other components build in (menu toggles).
+export function QuietButton(props: BaseButtonProps) {
+  return <Button {...props} bursts={[]} />;
 }

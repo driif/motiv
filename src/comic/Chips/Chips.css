@@ -32,9 +32,9 @@
     letter-spacing: 0.02em;
     color: var(--motiv-chip-color, var(--motiv-color-text));
     background: var(--motiv-chip-bg, var(--motiv-color-surface));
-    border: 2px solid var(--motiv-chip-border-color, var(--motiv-comic-ink));
+    border: 2px solid var(--motiv-chip-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-chip-radius, 999px 900px 999px 950px);
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     cursor: pointer;
     transition:
       transform 0.18s var(--motiv-ease-spring),
@@ -70,7 +70,7 @@
     width: 1.1em;
     height: 1.1em;
     background: var(--motiv-comic-paper);
-    border: 2px solid var(--motiv-comic-ink);
+    border: 2px solid var(--motiv-comic-line-color);
     border-radius: 50%;
 
     & svg {

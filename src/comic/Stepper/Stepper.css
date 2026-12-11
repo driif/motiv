@@ -1,6 +1,6 @@
 @layer motiv.components {
   .motiv-comic-stepper {
-    --_line: var(--motiv-stepper-border-color, var(--motiv-comic-ink));
+    --_line: var(--motiv-stepper-border-color, var(--motiv-comic-line-color));
 
     font-size: var(--motiv-font-size);
     display: inline-flex;

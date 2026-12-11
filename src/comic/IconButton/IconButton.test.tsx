@@ -46,17 +46,17 @@ describe('IconButton', () => {
 
 describe('IconButton click burst', () => {
   it('pops a hidden burst that keeps the label as the name', () => {
-    const { container } = render(<IconButton icon="✎" label="Edit" bursts={['ZAP!']} />);
+    render(<IconButton icon="✎" label="Edit" bursts={['ZAP!']} />);
     const button = screen.getByRole('button');
     fireEvent.click(button);
-    expect(container.querySelector('.motiv-comic-pow')).toHaveTextContent('ZAP!');
+    expect(document.querySelector('.motiv-comic-pow')).toHaveTextContent('ZAP!');
     expect(button).toHaveAccessibleName('Edit');
   });
 
   it('stays quiet with an empty list', () => {
-    const { container } = render(<IconButton icon="✎" label="Edit" bursts={[]} />);
+    render(<IconButton icon="✎" label="Edit" bursts={[]} />);
     fireEvent.click(screen.getByRole('button'));
-    expect(container.querySelector('.motiv-comic-pow')).toBeNull();
+    expect(document.querySelector('.motiv-comic-pow')).toBeNull();
   });
 });
 

@@ -234,6 +234,6 @@ describe('Dialog', () => {
     render(<Dialog open title="Edit" onClose={() => {}} />);
     const close = screen.getByRole('button', { name: 'Close' });
     fireEvent.click(close, { detail: 1 });
-    expect(close).not.toHaveAttribute('data-pow');
+    expect(document.querySelector('.motiv-comic-pow')).toBeNull();
   });
 });

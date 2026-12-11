@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Button, buttonClassName } from './Button';
@@ -67,60 +67,85 @@ describe('Button', () => {
   });
 });
 
-// React listens for the prefixed name where jsdom lacks AnimationEvent; send both.
-function endAnimation(element: Element | null) {
-  for (const type of ['animationend', 'webkitAnimationEnd']) {
-    fireEvent(element as Element, new Event(type, { bubbles: true }));
-  }
-}
+const powEl = () => document.querySelector('.motiv-comic-pow');
 
 describe('Button click burst', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.useRealTimers();
   });
 
-  it('pops a hidden burst at the pointer, cycling through the words', () => {
+  it('pops a hidden burst at the pointer on the page, cycling through the words', () => {
     const onClick = vi.fn();
-    const { container } = render(<Button onClick={onClick}>Hit</Button>);
+    render(<Button onClick={onClick}>Hit</Button>);
     const button = screen.getByRole('button', { name: 'Hit' });
-    expect(button).not.toHaveAttribute('data-pow');
-    fireEvent.click(button, { detail: 1, clientX: 12, clientY: 7 });
+    fireEvent.click(button, { detail: 1, clientX: 112, clientY: 57 });
     expect(onClick).toHaveBeenCalledTimes(1);
-    const pow = container.querySelector('.motiv-comic-pow');
-    expect(pow).toHaveTextContent('POW!');
-    expect(pow).toHaveStyle({ left: '12px', top: '7px' });
-    expect(pow?.querySelector('.motiv-comic-burst')).toHaveAttribute('aria-hidden', 'true');
-    expect(button).toHaveAttribute('data-pow');
+    expect(powEl()).toHaveTextContent('POW!');
+    expect(powEl()?.parentElement).toBe(document.body);
+    expect(powEl()).toHaveStyle({ left: '112px', top: '57px' });
+    expect(powEl()?.querySelector('.motiv-comic-burst')).toHaveAttribute('aria-hidden', 'true');
     fireEvent.click(button, { detail: 1 });
-    expect(container.querySelector('.motiv-comic-pow')).toHaveTextContent('BAM!');
+    expect(powEl()).toHaveTextContent('BAM!');
     expect(button).toHaveAccessibleName('Hit');
   });
 
-  it('removes the burst when its animation ends', () => {
-    const { container } = render(<Button>Hit</Button>);
+  it('bursts from the centre of the button on a keyboard click', () => {
+    render(<Button>Hit</Button>);
+    const button = screen.getByRole('button');
+    button.getBoundingClientRect = () => ({ left: 100, top: 50, width: 80, height: 40 }) as DOMRect;
+    fireEvent.click(button, { detail: 0, clientX: 0, clientY: 0 });
+    expect(powEl()).toHaveStyle({ left: '140px', top: '70px' });
+  });
+
+  it('pops inside an open dialog, which sits in the top layer above the page', () => {
+    render(
+      <dialog open>
+        <Button>Save</Button>
+      </dialog>,
+    );
     fireEvent.click(screen.getByRole('button'));
-    endAnimation(container.querySelector('.motiv-comic-pow'));
-    expect(container.querySelector('.motiv-comic-pow')).toBeNull();
-    expect(screen.getByRole('button')).not.toHaveAttribute('data-pow');
+    expect(powEl()?.parentElement?.tagName).toBe('DIALOG');
+  });
+
+  it('removes the burst after it played, even when its animation never ends', () => {
+    vi.useFakeTimers();
+    render(<Button>Hit</Button>);
+    fireEvent.click(screen.getByRole('button'));
+    expect(powEl()).not.toBeNull();
+    act(() => vi.advanceTimersByTime(700));
+    expect(powEl()).toBeNull();
   });
 
   it('takes custom words and turns off with an empty list', () => {
-    const { container, rerender } = render(<Button bursts={['KA-CHING!']}>Buy</Button>);
+    const { rerender } = render(<Button bursts={['KA-CHING!']}>Buy</Button>);
     fireEvent.click(screen.getByRole('button'));
-    expect(container.querySelector('.motiv-comic-pow')).toHaveTextContent('KA-CHING!');
-    endAnimation(container.querySelector('.motiv-comic-pow'));
+    expect(powEl()).toHaveTextContent('KA-CHING!');
     rerender(<Button bursts={[]}>Buy</Button>);
+    expect(powEl()).toBeNull();
     fireEvent.click(screen.getByRole('button'));
-    expect(container.querySelector('.motiv-comic-pow')).toBeNull();
+    expect(powEl()).toBeNull();
+  });
+
+  it('skips the burst on an aria-disabled button', () => {
+    const onClick = vi.fn();
+    render(
+      <Button aria-disabled="true" onClick={onClick}>
+        Hit
+      </Button>,
+    );
+    fireEvent.click(screen.getByRole('button'));
+    expect(onClick).toHaveBeenCalled();
+    expect(powEl()).toBeNull();
   });
 
   it('skips the burst under reduced motion', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
     const onClick = vi.fn();
-    const { container } = render(<Button onClick={onClick}>Hit</Button>);
+    render(<Button onClick={onClick}>Hit</Button>);
     fireEvent.click(screen.getByRole('button'));
     expect(onClick).toHaveBeenCalled();
-    expect(container.querySelector('.motiv-comic-pow')).toBeNull();
+    expect(powEl()).toBeNull();
   });
 });
 

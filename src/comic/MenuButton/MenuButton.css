@@ -12,9 +12,9 @@
     padding: 0;
     color: var(--motiv-menu-button-color, var(--motiv-color-text));
     background: var(--_bg);
-    border: var(--motiv-comic-line) solid var(--motiv-comic-ink);
+    border: var(--motiv-comic-line) solid var(--motiv-comic-line-color);
     border-radius: var(--motiv-menu-button-radius, var(--motiv-comic-wobble-sm));
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     cursor: pointer;
     transition:
       transform 0.16s var(--motiv-ease-spring),

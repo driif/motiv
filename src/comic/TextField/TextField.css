@@ -15,8 +15,7 @@
     letter-spacing: 0.02em;
   }
 
-  /* The box is the input itself. Its outline mixes ink with the text colour: ink on paper, a
-     lighter line on the dark page, so the field edge keeps 3:1 in both themes. */
+  /* The box is the input itself, outlined in the line colour that keeps 3:1 in both themes. */
   .motiv-comic-text-field__input {
     --_lift: 3px;
 
@@ -32,14 +31,11 @@
     caret-color: var(--_accent);
     background: var(--motiv-text-field-bg, var(--motiv-color-surface));
     border: var(--motiv-comic-line) solid
-      var(
-        --motiv-text-field-border-color,
-        color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%)
-      );
+      var(--motiv-text-field-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-text-field-radius, var(--motiv-comic-wobble-sm));
     box-shadow:
       inset 3px 3px 0 color-mix(in oklch, var(--motiv-comic-ink) 10%, transparent),
-      var(--_lift) var(--_lift) 0 var(--_shadow-color, var(--motiv-comic-ink));
+      var(--_lift) var(--_lift) 0 var(--_shadow-color, var(--motiv-comic-line-color));
     outline: none;
     transition:
       transform 0.16s var(--motiv-ease-spring),
@@ -80,12 +76,12 @@
     }
 
     &::-webkit-color-swatch {
-      border: 2px solid var(--motiv-comic-ink);
+      border: 2px solid var(--motiv-comic-line-color);
       border-radius: 3px 7px 4px 6px;
     }
 
     &::-moz-color-swatch {
-      border: 2px solid var(--motiv-comic-ink);
+      border: 2px solid var(--motiv-comic-line-color);
       border-radius: 3px 7px 4px 6px;
     }
   }

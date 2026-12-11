@@ -80,6 +80,7 @@
     --motiv-color-text: #1b1418;
     --motiv-color-border: #8a7a70;
     --motiv-comic-ink: #1b1418;
+    --motiv-comic-line-color: #1b1418;
     --motiv-comic-paper: #fffdf7;
     --motiv-comic-gold: #ffc93d;
     --motiv-comic-dot: rgb(27 20 24 / 0.14);
@@ -104,6 +105,7 @@
     --motiv-color-text: #f8ecd8;
     --motiv-color-border: #7a6a62;
     --motiv-comic-ink: #0a0706;
+    --motiv-comic-line-color: #8a7f76;
     --motiv-comic-paper: #fff6e6;
     --motiv-comic-gold: #ffc23d;
     --motiv-comic-dot: rgb(253 241 220 / 0.08);
@@ -129,6 +131,7 @@
       --motiv-color-text: #f8ecd8;
       --motiv-color-border: #7a6a62;
       --motiv-comic-ink: #0a0706;
+      --motiv-comic-line-color: #8a7f76;
       --motiv-comic-paper: #fff6e6;
       --motiv-comic-gold: #ffc23d;
       --motiv-comic-dot: rgb(253 241 220 / 0.08);
@@ -139,13 +142,13 @@
   /* Re-declared on every [data-theme] element, like the derived tokens in tokens.css,
      so a themed subtree inks its shadows and dots in its own colours. */
   :where(:root, [data-theme]) {
-    --motiv-shadow-sm: 2px 2px 0 var(--motiv-comic-ink);
-    --motiv-shadow-md: 4px 4px 0 var(--motiv-comic-ink);
-    --motiv-shadow-lg: 8px 8px 0 var(--motiv-comic-ink);
+    --motiv-shadow-sm: 2px 2px 0 var(--motiv-comic-line-color);
+    --motiv-shadow-md: 4px 4px 0 var(--motiv-comic-line-color);
+    --motiv-shadow-lg: 8px 8px 0 var(--motiv-comic-line-color);
     --motiv-focus-ring: 0 0 0 3px var(--motiv-color-bg), 0 0 0 6px var(--motiv-comic-focus);
-    --motiv-comic-shadow-sm: 3px 3px 0 var(--motiv-comic-ink);
-    --motiv-comic-shadow: 6px 6px 0 var(--motiv-comic-ink);
-    --motiv-comic-shadow-lg: 10px 10px 0 var(--motiv-comic-ink);
+    --motiv-comic-shadow-sm: 3px 3px 0 var(--motiv-comic-line-color);
+    --motiv-comic-shadow: 6px 6px 0 var(--motiv-comic-line-color);
+    --motiv-comic-shadow-lg: 10px 10px 0 var(--motiv-comic-line-color);
     --motiv-comic-halftone: radial-gradient(
       circle at center,
       var(--motiv-comic-dot) 1.3px,

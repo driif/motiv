@@ -17,9 +17,9 @@
       calc(var(--motiv-space) * 1.5),
       var(--_bg);
     border: var(--motiv-comic-line) solid
-      var(--motiv-theme-toggle-border-color, var(--motiv-comic-ink));
+      var(--motiv-theme-toggle-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-comic-wobble-sm);
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     cursor: pointer;
     transition:
       transform 0.16s var(--motiv-ease-spring),
@@ -74,7 +74,8 @@
 
   .motiv-comic-theme-toggle__moon {
     fill: var(--motiv-comic-paper);
-    stroke: var(--motiv-comic-ink);
+    stroke: var(--motiv-comic-line-color);
+    stroke-width: 1.5;
   }
 
   .motiv-comic-theme-toggle__star {

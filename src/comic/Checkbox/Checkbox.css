@@ -24,9 +24,10 @@
     width: calc(var(--motiv-space) * 6);
     height: calc(var(--motiv-space) * 6);
     background: var(--motiv-comic-paper);
-    border: var(--motiv-comic-line) solid var(--motiv-checkbox-border-color, var(--motiv-comic-ink));
+    border: var(--motiv-comic-line) solid
+      var(--motiv-checkbox-border-color, var(--motiv-comic-line-color));
     border-radius: var(--motiv-checkbox-radius, 7px 3px 8px 4px / 4px 8px 3px 7px);
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     transition:
       transform 0.16s var(--motiv-ease-spring),
       box-shadow 0.16s var(--motiv-ease-spring),

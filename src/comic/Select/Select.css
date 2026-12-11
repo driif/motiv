@@ -2,10 +2,7 @@
   .motiv-comic-select {
     --_accent: var(--motiv-select-accent, var(--motiv-color-primary));
     --_bg: var(--motiv-select-bg, var(--motiv-color-surface));
-    --_border: var(
-      --motiv-select-border-color,
-      color-mix(in oklch, var(--motiv-comic-ink), var(--motiv-color-text) 50%)
-    );
+    --_border: var(--motiv-select-border-color, var(--motiv-comic-line-color));
     /* A gold highlighter that keeps ink text in both themes. */
     --_hover: var(
       --motiv-select-bg-hover,
@@ -48,7 +45,7 @@
     background: var(--_bg);
     border: var(--motiv-comic-line) solid var(--_border);
     border-radius: var(--motiv-select-radius, var(--motiv-comic-wobble-sm));
-    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-ink);
+    box-shadow: var(--_lift) var(--_lift) 0 var(--motiv-comic-line-color);
     cursor: pointer;
     transition:
       transform 0.16s var(--motiv-ease-spring),
@@ -95,7 +92,7 @@
     letter-spacing: 0.05em;
     color: var(--motiv-comic-ink);
     background: var(--motiv-comic-paper);
-    border: 2px solid var(--motiv-comic-ink);
+    border: 2px solid var(--motiv-comic-line-color);
     border-radius: 4px 8px 5px 9px / 8px 4px 9px 5px;
   }
 
@@ -175,12 +172,12 @@
     &[aria-selected="true"] {
       color: var(--motiv-comic-ink);
       background: var(--_accent);
-      border-color: var(--motiv-comic-ink);
+      border-color: var(--motiv-comic-line-color);
     }
   }
 
   .motiv-comic-select__option--active {
-    border-color: var(--motiv-comic-ink);
+    border-color: var(--motiv-comic-line-color);
     border-style: dashed;
 
     &:not([aria-selected="true"]) {

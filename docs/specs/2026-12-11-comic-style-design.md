@@ -28,11 +28,10 @@ lettering, and onomatopoeia ("POW!", "BAM!", "BOOM!") popping where you click.
   press sinks (translate to the shadow, shadow 0). Hatch that "boils" on hover for buttons.
 - Motion: springy (`cubic-bezier(0.34, 1.56, 0.64, 1)`), short. Everything decorative is off under
   `prefers-reduced-motion: reduce`.
-- Reference implementation (read-only, do not copy names or brand): the prototype CSS/JS the user
-  made is at `~/Documents/dev/secretz/secretz-website/prototype/comic/` (`comic.css`, `comic.js`,
-  `styleguide.html`). Take visual technique from it (burst clip-path + ink drop-shadows, bubbles
+- Reference implementation (read-only, do not copy names or brand): a private comic prototype
+  the user made (`comic.css`, `comic.js`, `styleguide.html`). Take visual technique from it (burst clip-path + ink drop-shadows, bubbles
   with inked tails, captions, halftone, hatch boil, speed lines, trading card tilt/foil/flip, HUD
-  meters, RPG dialogue). **Never mention OpenBao, Bao, Secretz or the mascot** anywhere — content
+  meters, RPG dialogue). **Never mention the prototype's product names or its mascot** anywhere — content
   is generic or about motiv itself.
 
 ## Parity

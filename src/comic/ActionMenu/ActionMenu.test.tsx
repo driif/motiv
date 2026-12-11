@@ -119,6 +119,11 @@ describe('ActionMenu', () => {
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 
+  it('opens without a click burst on the trigger', () => {
+    fireEvent.click(setup(), { detail: 1 });
+    expect(document.querySelector('.motiv-comic-pow')).toBeNull();
+  });
+
   it('keeps the loading spinner and aria-busy', () => {
     const trigger = setup(exports(), { loading: true });
     expect(trigger).toHaveAttribute('aria-busy', 'true');

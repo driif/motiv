@@ -6,7 +6,8 @@ import { examples } from '../site/src/examples.mjs';
 const pages = {
   // Raised from 23_000 for the home page's example apps section (measured 24_689).
   'index.html': 28_500,
-  'kinetic/index.html': 56_000,
+  // Raised from 56_000 for the sidebar's Overview example link (measured 56_074).
+  'kinetic/index.html': 64_500,
   'drawn/index.html': 82_000,
   'matrix/index.html': 83_000,
   'comic/index.html': 73_500,
@@ -15,7 +16,7 @@ const pages = {
 // raised from 48_500 for the sidebar's Examples group.
 const componentPage = 52_000;
 // Example app pages, /<style>/examples/<id>/, carry a whole app's highlighted source; the largest
-// measured 90_818 (kinetic dashboard).
+// measured 102_277 (kinetic overview).
 const examplePage = 105_000;
 // Raised from 550_000 for comic.css, the fourth style's stylesheet (measured 627_485).
 const totalCss = 720_000;

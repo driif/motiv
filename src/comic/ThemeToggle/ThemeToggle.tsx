@@ -28,7 +28,7 @@ export function ThemeToggle({
         <circle cx="12" cy="12" r="4.5" />
       </svg>
       <svg className="motiv-comic-theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+        <path d="M20 14.5A8 8 0 1 1 9.5 4a10 10 0 0 0 10.5 10.5z" />
         <path
           className="motiv-comic-theme-toggle__star"
           d="M17.5 3.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"

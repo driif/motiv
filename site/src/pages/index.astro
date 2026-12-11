@@ -1,6 +1,7 @@
 ---
 import { buttonClassName, Card, CardBody, CardFooter, CardHeader } from '@driif/motiv';
 import { catalog, groups, pages, styles } from '../catalog.mjs';
+import { OverviewTour } from '../components/OverviewTour';
 import { examples } from '../examples.mjs';
 import Shell from '../layouts/Shell.astro';
 
@@ -29,6 +30,17 @@ const stylesOf = (slug: string) =>
       Plain CSS, server-render safe, no provider. Pick what you are building, open a component,
       copy its code.
     </p>
+  </section>
+
+  <section class="site-gallery site-overview" aria-labelledby="overview">
+    <h2 class="site-kicker" id="overview">Overview</h2>
+    <p class="site-view__blurb">
+      motiv, introduced by motiv: one page built from each style's own components. Switch the
+      style, try the playground, then open it full size.
+    </p>
+    <div class="site-overview__stage">
+      <OverviewTour client:only="react" />
+    </div>
   </section>
 
   <section class="site-gallery" aria-labelledby="examples">

@@ -1,4 +1,5 @@
 import { Badge, Burst, Button, TradingCard } from '@driif/motiv/comic';
+import type { CSSProperties } from 'react';
 
 const cards = [
   {
@@ -19,6 +20,7 @@ export function TradingCardDemo() {
   return cards.map((card) => (
     <TradingCard
       key={card.name}
+      flipLabel={`Flip the ${card.name} card`}
       style={{ width: '16rem' }}
       front={
         <>
@@ -31,11 +33,16 @@ export function TradingCardDemo() {
             style={{
               display: 'grid',
               placeItems: 'center',
-              minHeight: '7rem',
+              minHeight: '8.5rem',
               border: '3px solid',
             }}
           >
-            <Burst tone={card.name === 'Burst' ? 'green' : 'orange'}>{card.burst}</Burst>
+            <Burst
+              tone={card.name === 'Burst' ? 'green' : 'orange'}
+              style={{ '--motiv-burst-size': '6.5rem' } as CSSProperties}
+            >
+              {card.burst}
+            </Burst>
           </div>
           <p style={{ margin: 0, fontWeight: 700 }}>{card.text}</p>
         </>
