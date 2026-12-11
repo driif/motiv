@@ -30,6 +30,13 @@ describe('SplitButton', () => {
     expect(main).toHaveClass('motiv-comic-btn--outline', 'motiv-comic-split-button__main');
     fireEvent.click(main);
     expect(onClick).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('.motiv-comic-pow')).not.toBeNull();
+  });
+
+  it('keeps the menu toggle quiet', () => {
+    const { toggle } = setup();
+    fireEvent.click(toggle);
+    expect(document.querySelector('.motiv-comic-pow')).toBeNull();
   });
 
   it('opens the menu from the keyboard and selects an item', async () => {

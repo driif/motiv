@@ -39,7 +39,7 @@
       background-color 0.16s var(--motiv-ease);
 
     &[aria-checked="true"] {
-      color: var(--motiv-comic-ink);
+      color: var(--motiv-color-on-secondary);
       background-color: var(--_accent);
     }
 

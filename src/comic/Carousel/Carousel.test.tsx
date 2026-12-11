@@ -88,4 +88,12 @@ describe('Carousel', () => {
     fireEvent.keyDown(screen.getByRole('textbox', { name: 'Note' }), { key: 'ArrowLeft' });
     expect(screen.getByRole('group', { name: 'Notes' })).toBeInTheDocument();
   });
+
+  it('says ZIP! then ZOOM! from its arrows', () => {
+    render(<Carousel slides={slides} label="Features" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
+    expect(document.querySelector('.motiv-comic-pow')).toHaveTextContent('ZIP!');
+    fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
+    expect(document.querySelector('.motiv-comic-pow')).toHaveTextContent('ZOOM!');
+  });
 });
