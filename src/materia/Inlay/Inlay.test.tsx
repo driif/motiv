@@ -168,6 +168,24 @@ describe('materia Inlay', () => {
     expect(onChange).toHaveBeenLastCalledWith({ south: null });
   });
 
+  it('returning a gem to the place it came from is no change', () => {
+    const onChange = vi.fn();
+    render(<Controlled onChange={onChange} />);
+    const amethyst = screen.getByRole('button', { name: 'Amethyst' });
+    amethyst.focus();
+    fireEvent.keyDown(amethyst, { key: ' ' });
+    fireEvent.keyDown(amethyst, { key: 'ArrowRight' });
+    fireEvent.keyDown(amethyst, { key: 'ArrowLeft' });
+    expect(status()).toHaveTextContent('Amethyst over Tray.');
+    fireEvent.keyDown(amethyst, { key: 'Enter' });
+
+    const pointer = { pointerId: 1, button: 0 };
+    fireEvent.pointerDown(amethyst, { ...pointer, clientX: 30, clientY: 30 });
+    fireEvent.pointerMove(amethyst, { ...pointer, clientX: 60, clientY: 40 });
+    fireEvent.pointerUp(amethyst, pointer);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('dropping outside every target returns the gem', () => {
     const onChange = vi.fn();
     render(<Controlled onChange={onChange} />);

@@ -8,7 +8,7 @@ export const examples = [
     id: 'overview',
     title: 'Overview',
     blurb:
-      'A landing page for motiv itself: the four styles, what the package ships, a live playground, install steps and an FAQ.',
+      'A landing page for motiv itself: the five styles, what the package ships, a live playground, install steps and an FAQ.',
     components: [
       'Button',
       'Card',

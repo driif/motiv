@@ -322,11 +322,11 @@
   }
 
   /* ThemeToggle reveals the next material through a fracture: marble cracks open onto oak. */
-  ::view-transition-new(root) {
+  :root[data-motiv-materia-fracture]::view-transition-new(root) {
     animation: motiv-materia-fracture 900ms var(--motiv-ease) both;
   }
 
-  ::view-transition-old(root) {
+  :root[data-motiv-materia-fracture]::view-transition-old(root) {
     animation: none;
   }
 
@@ -382,7 +382,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    ::view-transition-new(root) {
+    :root[data-motiv-materia-fracture]::view-transition-new(root) {
       animation: none;
     }
   }

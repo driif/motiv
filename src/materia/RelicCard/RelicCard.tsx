@@ -11,7 +11,8 @@ export function RelicCard({ as = 'div', beneath, className, children, ...props }
   // A union of intrinsic tags makes TS intersect their ref types; every option is an HTMLElement.
   const Tag = as as ElementType;
   return (
-    <Tag {...props} className={cx('motiv-materia-relic-card', className)}>
+    // Focusable by default so a keyboard user can reveal what lies beneath, as hover does.
+    <Tag tabIndex={0} {...props} className={cx('motiv-materia-relic-card', className)}>
       <div className="motiv-materia-relic-card__surface">{children}</div>
       <div className="motiv-materia-relic-card__beneath">{beneath}</div>
     </Tag>

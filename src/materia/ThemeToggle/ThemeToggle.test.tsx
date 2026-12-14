@@ -63,8 +63,17 @@ describe('ThemeToggle', () => {
     container.remove();
   });
 
-  it('wraps the toggle in a view transition when the browser has one', () => {
-    const startViewTransition = vi.fn((update: () => void) => update());
+  it('wraps the toggle in a fracture-marked view transition when the browser has one', async () => {
+    let finish = () => {};
+    const finished = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const root = document.documentElement;
+    const startViewTransition = vi.fn((update: () => void) => {
+      expect(root).toHaveAttribute('data-motiv-materia-fracture');
+      update();
+      return { finished };
+    });
     Object.defineProperty(document, 'startViewTransition', {
       value: startViewTransition,
       configurable: true,
@@ -74,6 +83,10 @@ describe('ThemeToggle', () => {
     fireEvent.click(screen.getByRole('button'));
     expect(startViewTransition).toHaveBeenCalledTimes(1);
     expect(onToggle).toHaveBeenCalledTimes(1);
+    finish();
+    await finished;
+    await Promise.resolve();
+    expect(root).not.toHaveAttribute('data-motiv-materia-fracture');
   });
 
   it('skips the view transition under reduced motion', () => {

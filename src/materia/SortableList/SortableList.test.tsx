@@ -10,7 +10,8 @@ const initial: SortableListItem[] = [
   { id: 'c', label: 'Gamma' },
 ];
 
-// Each tablet is 50px tall, stacked from the top of a 150px list.
+// Each tablet is 50px tall, stacked from the top of a 150px list; `scrolled` moves them all up.
+let scrolled = 0;
 beforeAll(() => {
   HTMLElement.prototype.setPointerCapture = vi.fn();
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
@@ -18,9 +19,9 @@ beforeAll(() => {
   ) {
     if (this.tagName === 'LI') {
       const index = [...(this.parentElement?.children ?? [])].indexOf(this);
-      return new DOMRect(0, index * 50, 200, 50);
+      return new DOMRect(0, index * 50 - scrolled, 200, 50);
     }
-    return new DOMRect(0, 0, 200, 150);
+    return new DOMRect(0, -scrolled, 200, 150);
   });
 });
 
@@ -162,6 +163,41 @@ describe('materia SortableList', () => {
     fireEvent.pointerCancel(handle, pointer);
     expect(onReorder).not.toHaveBeenCalled();
     expect(status()).toHaveTextContent('Reorder cancelled. Gamma returned to position 3 of 3.');
+  });
+
+  it('a pointercancel before the drag threshold leaves later drags working', () => {
+    render(<Controlled />);
+    const handle = screen.getByRole('button', { name: 'Move Alpha' });
+    const pointer = { pointerId: 4, button: 0, clientX: 10 };
+    fireEvent.pointerDown(handle, { ...pointer, clientY: 25 });
+    fireEvent.pointerCancel(handle, pointer);
+    fireEvent.pointerMove(handle, { ...pointer, clientY: 130 });
+    expect(handle.closest('li')).not.toHaveAttribute('data-lifted');
+
+    const next = { ...pointer, pointerId: 5 };
+    fireEvent.pointerDown(handle, { ...next, clientY: 25 });
+    fireEvent.pointerMove(handle, { ...next, clientY: 130 });
+    expect(handle.closest('li')).toHaveAttribute('data-lifted', 'pointer');
+    fireEvent.pointerUp(handle, { ...next, clientY: 130 });
+    expect(labels()).toEqual(['BetaSecond', 'Gamma', 'Alpha']);
+  });
+
+  it('follows the targets when the list scrolls under a held pointer', () => {
+    render(<Controlled />);
+    const handle = screen.getByRole('button', { name: 'Move Alpha' });
+    const pointer = { pointerId: 6, button: 0, clientX: 10 };
+    fireEvent.pointerDown(handle, { ...pointer, clientY: 25 });
+    fireEvent.pointerMove(handle, { ...pointer, clientY: 30 });
+    expect(status()).toHaveTextContent('Picked up Alpha');
+    scrolled = 50;
+    act(() => {
+      document.dispatchEvent(new Event('scroll'));
+    });
+    expect(handle.closest('li')).toHaveStyle({ transform: 'translate(0px, 55px)' });
+    expect(status()).toHaveTextContent('Alpha moved to position 2 of 3.');
+    fireEvent.pointerUp(handle, { ...pointer, clientY: 30 });
+    scrolled = 0;
+    expect(labels()).toEqual(['BetaSecond', 'Alpha', 'Gamma']);
   });
 
   it('ignores secondary buttons', () => {

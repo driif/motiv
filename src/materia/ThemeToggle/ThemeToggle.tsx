@@ -30,7 +30,12 @@ export function ThemeToggle({
           matchMedia('(prefers-reduced-motion: reduce)').matches
         )
           return onToggle();
-        document.startViewTransition(() => flushSync(onToggle));
+        // The attribute scopes the fracture to this transition, not the app's own ones.
+        const root = document.documentElement;
+        root.setAttribute('data-motiv-materia-fracture', '');
+        document
+          .startViewTransition(() => flushSync(onToggle))
+          .finished.finally(() => root.removeAttribute('data-motiv-materia-fracture'));
       }}
     >
       <span className="motiv-materia-theme-toggle__dial">

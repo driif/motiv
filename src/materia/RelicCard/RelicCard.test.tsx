@@ -12,6 +12,7 @@ describe('RelicCard', () => {
     );
     const card = screen.getByTestId('r');
     expect(card.tagName).toBe('DIV');
+    expect(card).toHaveAttribute('tabindex', '0');
     expect(card).toHaveClass('motiv-materia-relic-card');
     expect(screen.getByRole('heading', { name: 'Specimen 14' }).parentElement).toHaveClass(
       'motiv-materia-relic-card__surface',

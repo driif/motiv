@@ -35,6 +35,13 @@ describe('Astrolabe', () => {
     expect(bar).toHaveTextContent('100%');
   });
 
+  it('shows 0% for an empty range instead of NaN', () => {
+    render(<Astrolabe value={0} max={0} />);
+    const bar = screen.getByRole('progressbar');
+    expect(bar).toHaveTextContent('0%');
+    expect(bar.style.getPropertyValue('--_p')).toBe('0');
+  });
+
   it('is indeterminate without a value', () => {
     render(<Astrolabe label="Aligning" />);
     const bar = screen.getByRole('progressbar', { name: 'Aligning' });

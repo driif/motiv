@@ -47,7 +47,7 @@ export function Astrolabe({
   ...props
 }: AstrolabeProps) {
   const now = value === undefined ? undefined : Math.min(max, Math.max(0, value));
-  const percent = now === undefined ? undefined : Math.round((now / max) * 100);
+  const percent = now === undefined ? undefined : max > 0 ? Math.round((now / max) * 100) : 0;
   return (
     <div
       {...props}

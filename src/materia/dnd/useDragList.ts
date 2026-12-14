@@ -4,6 +4,7 @@ import {
   type FocusEvent,
   type KeyboardEvent,
   type PointerEvent,
+  useEffect,
   useId,
   useLayoutEffect,
   useRef,
@@ -36,6 +37,8 @@ type Drag = {
   pointer: boolean;
   dx: number;
   dy: number;
+  /** How far the origin container has scrolled since lift; the lifted item undoes it. */
+  scroll: { x: number; y: number };
   geometry: Geometry;
 };
 
@@ -52,7 +55,8 @@ const isActivation = (event: KeyboardEvent) =>
 
 /**
  * Pointer, touch and keyboard drag and drop between lists of item ids. Positions come from rects
- * measured at lift; items move by transform only, so the DOM (and focus) stays put until the drop.
+ * measured at lift, offset by any scroll since; items move by transform only, so the DOM (and
+ * focus) stays put until the drop.
  */
 export function useDragList({ containers, slots = false, onDrop, announce }: Options) {
   const instructionsId = useId();
@@ -82,6 +86,20 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
     el.style.setProperty('--_settle-y', `${landed.rect.top - now.top}px`);
     el.setAttribute('data-settling', '');
   });
+
+  // A pointer held still while an ancestor scrolls still has to track the moving targets.
+  const pointerDrag = drag?.pointer === true;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: follow reads the drag from refs.
+  useEffect(() => {
+    if (!pointerDrag) return;
+    const onScroll = () => {
+      const d = dragRef.current;
+      const p = press.current;
+      if (d && p) follow(d, p.x + d.dx, p.y + d.dy);
+    };
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener('scroll', onScroll, { capture: true });
+  }, [pointerDrag]);
 
   const containerOf = (id: string) => containers.find((c) => c.id === id) ?? containers[0];
 
@@ -128,7 +146,16 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
 
   function lift(item: string, pointer: boolean) {
     const from = placeOf(item);
-    const d = { item, from, to: from, pointer, dx: 0, dy: 0, geometry: measure(item, from) };
+    const d = {
+      item,
+      from,
+      to: from,
+      pointer,
+      dx: 0,
+      dy: 0,
+      scroll: { x: 0, y: 0 },
+      geometry: measure(item, from),
+    };
     update(d);
     say('lift', d, from);
     return d;
@@ -161,6 +188,7 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
   }
 
   function cancel() {
+    press.current = null;
     const d = dragRef.current;
     if (!d) return;
     finish(d);
@@ -190,20 +218,40 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
     return { x, y: last ? last.bottom + gap : box.top + inset.y };
   }
 
+  /** How far a container has moved in the viewport since lift, when an ancestor scrolled. */
+  function scrolled(d: Drag, id: string) {
+    const then = d.geometry.containers.get(id);
+    const now = elements.containers.get(id)?.getBoundingClientRect();
+    return then && now ? { x: now.left - then.left, y: now.top - then.top } : { x: 0, y: 0 };
+  }
+
   function pointerTarget(d: Drag, px: number, py: number): DragPlace {
     let over: string | undefined;
-    for (const [id, r] of d.geometry.containers) {
+    for (const [id, el] of elements.containers) {
+      const r = el.getBoundingClientRect();
       if (px >= r.left && px <= r.right && py >= r.top && py <= r.bottom) over = id;
     }
-    if (slots) return over === undefined ? d.from : { container: over, index: 0 };
+    if (slots) {
+      return over === undefined || over === d.from.container
+        ? d.from
+        : { container: over, index: 0 };
+    }
     const container = containerOf(over ?? d.to.container);
     const { items, lifted } = d.geometry;
     const centre = lifted.top + lifted.height / 2 + d.dy;
+    const shift = scrolled(d, container.id).y;
     const index = container.items.filter((id) => {
       const r = items.get(id);
-      return id !== d.item && r !== undefined && r.top + r.height / 2 < centre;
+      return id !== d.item && r !== undefined && r.top + shift + r.height / 2 < centre;
     }).length;
     return { container: container.id, index };
+  }
+
+  function follow(d: Drag, px: number, py: number) {
+    const p = press.current;
+    if (!p) return;
+    const moved = { ...d, dx: px - p.x, dy: py - p.y, scroll: scrolled(d, d.from.container) };
+    moveTo(moved, pointerTarget(moved, px, py));
   }
 
   function step(d: Drag, key: string): DragPlace {
@@ -211,7 +259,7 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
     const forward = key === 'ArrowDown' || key === 'ArrowRight';
     if (slots) {
       const next = containers[(at + (forward ? 1 : -1) + containers.length) % containers.length];
-      return { container: next.id, index: 0 };
+      return next.id === d.from.container ? d.from : { container: next.id, index: 0 };
     }
     const vertical = key === 'ArrowUp' || key === 'ArrowDown';
     const next = vertical ? containers[at] : containers[at + (forward ? 1 : -1)];
@@ -260,8 +308,7 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
         const dx = event.clientX - p.x;
         const dy = event.clientY - p.y;
         if (!dragRef.current && Math.hypot(dx, dy) < 4) return;
-        const d = dragRef.current ?? lift(p.item, true);
-        moveTo(d, pointerTarget({ ...d, dy }, event.clientX, event.clientY), dx, dy);
+        follow(dragRef.current ?? lift(p.item, true), event.clientX, event.clientY);
       },
       onPointerUp: (event: PointerEvent<HTMLElement>) => {
         if (event.pointerId !== press.current?.id) return;
@@ -304,7 +351,7 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
         const slot = slotOf(drag, drag.to);
         const { lifted } = drag.geometry;
         transform = drag.pointer
-          ? `translate(${drag.dx}px, ${drag.dy}px)`
+          ? `translate(${drag.dx - drag.scroll.x}px, ${drag.dy - drag.scroll.y}px)`
           : `translate(${slot.x - lifted.left}px, ${slot.y - lifted.top}px)`;
       } else if (drag && !slots) {
         const shift = shiftOf(drag, id);

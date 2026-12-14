@@ -211,7 +211,7 @@
   "materia/action-menu/index.js": 150,
   "materia/data-table/DataTable/DataTable.js": 250,
   "materia/data-table/index.js": 100,
-  "materia/dnd/useDragList.js": 3400,
+  "materia/dnd/useDragList.js": 3900,
   "materia/index.js": 900,
   "materia/markdown/MarkdownEditor/MarkdownEditor.js": 300,
   "materia/markdown/index.js": 150,
