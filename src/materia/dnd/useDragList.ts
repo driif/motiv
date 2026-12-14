@@ -387,9 +387,11 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
         const box = drag.geometry.containers.get(id) ?? drag.geometry.lifted;
         const slot = slotOf(drag, drag.to);
         const { lifted } = drag.geometry;
+        // The slot is drawn inside the container's scrolled content.
+        const scroll = drag.geometry.scrolls.get(id) ?? { x: 0, y: 0 };
         style = {
-          '--_slot-x': `${slot.x - box.left}px`,
-          '--_slot-y': `${slot.y - box.top}px`,
+          '--_slot-x': `${slot.x - box.left + scroll.x}px`,
+          '--_slot-y': `${slot.y - box.top + scroll.y}px`,
           '--_slot-w': `${lifted.width}px`,
           '--_slot-h': `${lifted.height}px`,
           '--_room': drag.from.container === id ? undefined : `${lifted.height}px`,

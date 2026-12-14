@@ -217,6 +217,19 @@ describe('materia SortableList', () => {
     expect(labels()).toEqual(['BetaSecond', 'Alpha', 'Gamma']);
   });
 
+  it('draws the landing slot in the scrolled content of a list scrolled before the lift', () => {
+    render(<Controlled />);
+    const handle = screen.getByRole('button', { name: 'Move Alpha' });
+    const list = screen.getByRole('list');
+    list.scrollTop = 40;
+    handle.focus();
+    fireEvent.keyDown(handle, { key: ' ' });
+    fireEvent.keyDown(handle, { key: 'ArrowDown' });
+    expect(list.style.getPropertyValue('--_slot-y')).toBe('90px');
+    fireEvent.keyDown(handle, { key: 'Escape' });
+    list.scrollTop = 0;
+  });
+
   it('ignores secondary buttons', () => {
     render(<Controlled />);
     const handle = screen.getByRole('button', { name: 'Move Alpha' });
