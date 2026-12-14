@@ -26,6 +26,22 @@ const checks = [
     droppedModules: /node_modules\/(?:micromark[^/]*|hast-util-[^/]+|parse5|@tanstack)\//,
   },
   {
+    input: 'dist/materia/index.js',
+    kept: 'motiv-materia-btn',
+    dropped: ['motiv-markdown', 'motiv-data-table', 'motiv-materia-action-menu', '@radix-ui'],
+    droppedModules: /node_modules\/(?:micromark[^/]*|hast-util-[^/]+|parse5|@tanstack)\//,
+  },
+  {
+    input: 'test/fixtures/treeshake-materia-badge.js',
+    kept: 'motiv-materia-badge',
+    dropped: [
+      'motiv-status-badge',
+      'motiv-materia-btn',
+      'motiv-materia-card',
+      'motiv-materia-sortable',
+    ],
+  },
+  {
     input: 'test/fixtures/treeshake-comic-badge.js',
     kept: 'motiv-comic-badge',
     dropped: ['motiv-status-badge', 'motiv-comic-btn', 'motiv-comic-pow', 'motiv-comic-card'],

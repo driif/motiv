@@ -1,0 +1,186 @@
+@layer motiv.components {
+  .motiv-materia-otp {
+    --_accent: var(--motiv-text-field-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: inline-flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+    border: 0;
+  }
+
+  .motiv-materia-otp__label {
+    padding: 0;
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: var(--motiv-materia-engrave);
+  }
+
+  /* The row carries what runs through every socket: the vein a verified code lights and the
+     crack a rejected one opens. */
+  .motiv-materia-otp__boxes {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--motiv-space) * 2.5);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: calc(var(--motiv-space) * 1.5);
+      height: calc(var(--motiv-space) * 3);
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  [data-status="success"] > .motiv-materia-otp__boxes::after {
+    background: linear-gradient(
+      90deg,
+      var(--motiv-materia-energy),
+      var(--motiv-materia-rare) 50%,
+      var(--motiv-materia-energy)
+    );
+    mask: var(--motiv-materia-vein-mask) center / 100% 100% no-repeat;
+    opacity: 0.85;
+  }
+
+  [data-status="error"] > .motiv-materia-otp__boxes::after {
+    background: var(--motiv-color-danger);
+    mask: var(--motiv-materia-fissure) center / 100% 100% no-repeat;
+    opacity: 1;
+  }
+
+  /* Each digit sits in its own stone socket, and no two sockets are cut quite alike. */
+  .motiv-materia-otp__box {
+    --_shape: var(--motiv-materia-carve-sm);
+    --_veil: color-mix(in oklch, var(--_floor) 60%, transparent);
+    --_floor: var(
+      --motiv-text-field-bg,
+      color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 6%)
+    );
+    --_edge: var(--motiv-text-field-border-color, var(--motiv-color-border));
+    --_light: transparent;
+
+    box-sizing: border-box;
+    width: max(24px, calc(var(--motiv-space) * 11));
+    height: max(24px, calc(var(--motiv-space) * 13));
+    margin: 0;
+    padding: 0;
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-xl);
+    font-weight: 400;
+    text-align: center;
+    color: var(--motiv-text-field-color, var(--motiv-color-text));
+    caret-color: var(--_accent);
+    background-color: var(--_floor);
+    /* A veil of the floor colour keeps the grain quiet behind the text. */
+    background-image: linear-gradient(var(--_veil), var(--_veil)), var(--motiv-materia-grain);
+    border: var(--motiv-materia-line) solid var(--_edge);
+    border-radius: var(--motiv-text-field-radius, var(--_shape));
+    box-shadow:
+      var(--motiv-materia-inset),
+      inset 0 0 12px -2px var(--_light);
+    outline: none;
+    transition:
+      background-color var(--motiv-duration) var(--motiv-ease),
+      border-color var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    &:nth-child(3n + 2) {
+      --_shape: 4px 10px 3px 8px / 9px 4px 10px 3px;
+    }
+
+    &:nth-child(3n) {
+      --_shape: 7px 5px 11px 4px / 3px 8px 5px 10px;
+    }
+
+    /* A filled socket holds a faint charge. */
+    &[data-filled] {
+      --_light: color-mix(in oklch, var(--motiv-materia-energy) 30%, transparent);
+      --_edge: color-mix(
+        in oklch,
+        var(--motiv-text-field-border-color, var(--motiv-color-border)),
+        var(--_accent) 35%
+      );
+
+      text-shadow: var(--motiv-materia-engrave);
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, :focus) {
+        border-color: color-mix(in oklch, var(--_edge), var(--_accent) 40%);
+      }
+    }
+
+    &:focus {
+      --_floor: var(--motiv-text-field-bg, var(--motiv-color-surface));
+      --_edge: var(--_accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background-image: none;
+    }
+
+    [data-status="success"] & {
+      --_edge: var(--motiv-color-success);
+      --_light: color-mix(in oklch, var(--motiv-materia-rare) 45%, transparent);
+    }
+
+    [data-status="error"] & {
+      --_edge: var(--motiv-color-danger);
+      --_floor: color-mix(
+        in oklch,
+        var(--motiv-color-danger) 8%,
+        var(--motiv-text-field-bg, var(--motiv-color-bg))
+      );
+    }
+  }
+
+  /* Success: one pulse travels along the row, flaring each socket as it passes. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-status="success"] > .motiv-materia-otp__boxes::after {
+      animation: motiv-materia-otp-vein calc(var(--motiv-duration) * 5) var(--motiv-ease) both;
+    }
+
+    [data-status="success"] .motiv-materia-otp__box {
+      animation: motiv-materia-otp-flare calc(var(--motiv-duration) * 3) var(--motiv-ease)
+        calc(var(--_i) * 90ms) both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-otp__box {
+      transition: none;
+    }
+  }
+
+  @keyframes motiv-materia-otp-vein {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes motiv-materia-otp-flare {
+    40% {
+      box-shadow: var(--motiv-materia-inset), var(--motiv-materia-glow-shadow);
+    }
+  }
+}

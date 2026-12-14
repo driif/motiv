@@ -1,0 +1,139 @@
+@layer motiv.components {
+  .motiv-materia-tabs {
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 3);
+    width: 100%;
+    color: var(--motiv-color-text);
+  }
+
+  /* No frame: engraved labels above a fine groove cut into the ground, along which the vein runs. */
+  .motiv-materia-tabs__list {
+    --_groove: var(
+      --motiv-tabs-border-color,
+      color-mix(in oklch, var(--motiv-shadow-color) 22%, transparent)
+    );
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--motiv-space) * 1);
+    padding: 0 calc(var(--motiv-space) * 1) calc(var(--motiv-space) * 1);
+    box-shadow:
+      inset 0 calc(var(--motiv-materia-line) * -1) 0 var(--motiv-materia-highlight),
+      inset 0 calc(var(--motiv-materia-line) * -2) 0 var(--_groove);
+  }
+
+  .motiv-materia-tabs__tab {
+    --_accent: var(--motiv-tabs-accent, var(--motiv-materia-energy));
+
+    position: relative;
+    box-sizing: border-box;
+    min-height: var(--motiv-field-height);
+    padding: 0 calc(var(--motiv-space) * 4);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: var(--motiv-materia-engrave);
+    color: var(--motiv-tabs-color, var(--motiv-color-text-muted));
+    background: transparent;
+    border: 0;
+    border-radius: var(--motiv-materia-carve-sm);
+    cursor: pointer;
+    transition:
+      color var(--motiv-duration) var(--motiv-ease),
+      transform var(--motiv-duration) var(--motiv-ease);
+
+    /* The vein: a line of light beneath the label, lit under the selected tab. */
+    &::after {
+      content: "";
+      position: absolute;
+      right: calc(var(--motiv-space) * 2);
+      bottom: calc(var(--motiv-space) * -1);
+      left: calc(var(--motiv-space) * 2);
+      height: calc(var(--motiv-materia-line) * 2);
+      background: linear-gradient(90deg, transparent, var(--_accent) 18% 82%, transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 3px var(--_accent));
+      opacity: 0;
+      transform-origin: left;
+      transition: opacity var(--motiv-duration) var(--motiv-ease);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--motiv-tabs-color, var(--motiv-color-text));
+
+        &::after {
+          opacity: 0.35;
+        }
+      }
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &[aria-selected="true"] {
+      color: var(--motiv-tabs-color, var(--motiv-color-text));
+
+      &::after {
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  /* The open panel is a slab of the material. */
+  .motiv-materia-tabs__panel {
+    padding: calc(var(--motiv-space) * 5);
+    background-color: var(--motiv-color-surface);
+    background-image: var(--motiv-materia-slab);
+    background-size: var(--motiv-materia-slab-size);
+    border-radius: var(--motiv-materia-carve);
+    box-shadow: var(--motiv-materia-depth-1);
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .motiv-materia-tabs--fill {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+
+    & .motiv-materia-tabs__list {
+      flex: none;
+    }
+
+    & .motiv-materia-tabs__panel {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-tabs__tab {
+      transition: none;
+
+      &:active {
+        transform: none;
+      }
+
+      &::after {
+        transition: none;
+      }
+    }
+  }
+}

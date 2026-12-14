@@ -1,0 +1,109 @@
+@layer motiv.components {
+  /* A line cut into the ground (dark edge over a lit lip) fading at both ends, with a small
+     four-pointed crystal set in a carved diamond where the line breaks. All drawn on the <hr>:
+     the line as two 1px backgrounds, the setting in ::before, the faceted crystal in ::after. */
+  .motiv-materia-divider {
+    --_cut: color-mix(in oklch, var(--motiv-color-border) 80%, transparent);
+    --_lip: var(--motiv-materia-highlight);
+    --_gap: calc(var(--motiv-space) * 4.5);
+    --_dir: 90deg;
+
+    position: relative;
+    box-sizing: border-box;
+    overflow: visible;
+    height: calc(var(--motiv-space) * 5);
+    margin: calc(var(--motiv-space) * 4) 0;
+    border: 0;
+    background:
+      linear-gradient(
+        var(--_dir),
+        transparent,
+        var(--_cut) 40%,
+        var(--_cut) calc(50% - var(--_gap)),
+        transparent calc(50% - var(--_gap)) calc(50% + var(--_gap)),
+        var(--_cut) calc(50% + var(--_gap)),
+        var(--_cut) 60%,
+        transparent
+      )
+      0 50% / 100% 1px no-repeat,
+      linear-gradient(
+        var(--_dir),
+        transparent,
+        var(--_lip) 40%,
+        var(--_lip) calc(50% - var(--_gap)),
+        transparent calc(50% - var(--_gap)) calc(50% + var(--_gap)),
+        var(--_lip) calc(50% + var(--_gap)),
+        var(--_lip) 60%,
+        transparent
+      )
+      0 calc(50% + 1px) / 100% 1px no-repeat;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+    }
+
+    /* The setting: a small diamond sunk into the ground. */
+    &::before {
+      width: calc(var(--motiv-space) * 3.25);
+      height: calc(var(--motiv-space) * 3.25);
+      rotate: 45deg;
+      border: var(--motiv-materia-line) solid var(--_cut);
+      background: radial-gradient(
+        circle,
+        color-mix(in oklch, var(--motiv-materia-energy) 22%, transparent),
+        color-mix(in oklch, var(--motiv-shadow-color) 6%, transparent) 70%
+      );
+      box-shadow:
+        0 1px 0 var(--_lip),
+        inset 0 1px 2px color-mix(in oklch, var(--motiv-shadow-color) 22%, transparent);
+    }
+
+    /* The crystal: a four-pointed star whose alternating facets catch the light. */
+    &::after {
+      width: calc(var(--motiv-space) * 4);
+      height: calc(var(--motiv-space) * 4);
+      clip-path: polygon(50% 6%, 58% 42%, 94% 50%, 58% 58%, 50% 94%, 42% 58%, 6% 50%, 42% 42%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-materia-glow) 55%) 0deg 45deg,
+        color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-color-text) 22%) 45deg 90deg
+      );
+    }
+  }
+
+  .motiv-materia-divider--vertical {
+    --_dir: 180deg;
+
+    align-self: stretch;
+    width: calc(var(--motiv-space) * 5);
+    height: auto;
+    min-height: calc(var(--motiv-space) * 14);
+    margin: 0 calc(var(--motiv-space) * 3);
+    background-position:
+      50% 0,
+      calc(50% + 1px) 0;
+    background-size:
+      1px 100%,
+      1px 100%;
+  }
+
+  .motiv-materia-divider--plain {
+    --_gap: 0px;
+
+    height: calc(var(--motiv-space) * 2);
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
+  .motiv-materia-divider--vertical.motiv-materia-divider--plain {
+    width: calc(var(--motiv-space) * 2);
+    height: auto;
+  }
+}

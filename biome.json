@@ -51,7 +51,9 @@
         "src/matrix/MultiSelect/MultiSelect.tsx",
         "src/matrix/TerminalSelect/TerminalSelect.tsx",
         "src/comic/Select/Select.tsx",
-        "src/comic/MultiSelect/MultiSelect.tsx"
+        "src/comic/MultiSelect/MultiSelect.tsx",
+        "src/materia/Select/Select.tsx",
+        "src/materia/MultiSelect/MultiSelect.tsx"
       ],
       "linter": {
         "rules": {
@@ -72,7 +74,9 @@
         "src/drawn/Table/Table.tsx",
         "src/matrix/Table/Table.tsx",
         "src/comic/Tabs/Tabs.tsx",
-        "src/comic/Table/Table.tsx"
+        "src/comic/Table/Table.tsx",
+        "src/materia/Tabs/Tabs.tsx",
+        "src/materia/Table/Table.tsx"
       ],
       "linter": {
         "rules": {
@@ -104,7 +108,12 @@
         "src/comic/SegmentedControl/SegmentedControl.tsx",
         "src/comic/Carousel/Carousel.tsx",
         "src/comic/Chips/Chips.tsx",
-        "src/comic/Table/Table.tsx"
+        "src/comic/Table/Table.tsx",
+        "src/materia/IconButton/IconButton.tsx",
+        "src/materia/SegmentedControl/SegmentedControl.tsx",
+        "src/materia/Carousel/Carousel.tsx",
+        "src/materia/Chips/Chips.tsx",
+        "src/materia/Table/Table.tsx"
       ],
       "linter": {
         "rules": {
@@ -123,7 +132,9 @@
         "src/drawn/CommandMenu/CommandMenu.tsx",
         "src/matrix/CommandMenu/CommandMenu.tsx",
         "src/comic/MultiSelect/MultiSelect.tsx",
-        "src/comic/CommandMenu/CommandMenu.tsx"
+        "src/comic/CommandMenu/CommandMenu.tsx",
+        "src/materia/MultiSelect/MultiSelect.tsx",
+        "src/materia/CommandMenu/CommandMenu.tsx"
       ],
       "linter": {
         "rules": {

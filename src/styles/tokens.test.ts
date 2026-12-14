@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import tokens from './tokens.css?raw';
 
 const componentCss = import.meta.glob<string>(
-  '../{components,drawn,matrix,comic,markdown}/**/*.css',
+  '../{components,drawn,matrix,comic,materia,markdown}/**/*.css',
   {
     query: '?raw',
     import: 'default',

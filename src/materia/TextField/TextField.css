@@ -1,0 +1,201 @@
+@layer motiv.components {
+  .motiv-materia-text-field {
+    --_accent: var(--motiv-text-field-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 1.5);
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-materia-text-field__label {
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: var(--motiv-materia-engrave);
+  }
+
+  /* The channel holds the input plus what the input cannot draw itself: an energy vein that
+     runs along its floor on focus (::before) and the crack an invalid entry opens (::after). */
+  .motiv-materia-text-field__channel {
+    --_vein: color-mix(in oklch, var(--_accent), var(--motiv-materia-energy) 35%);
+
+    position: relative;
+    min-width: 0;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    &::before {
+      inset-inline: calc(var(--motiv-space) * 2.5);
+      inset-block-end: var(--motiv-materia-line);
+      height: calc(var(--motiv-space) * 1.5);
+      background: linear-gradient(90deg, transparent, var(--_vein) 14% 86%, transparent);
+      mask: var(--motiv-materia-vein-mask) center / 100% 100% no-repeat;
+      opacity: 0;
+      scale: 0 1;
+      transform-origin: 0 50%;
+      transition:
+        scale calc(var(--motiv-duration) * 2.5) var(--motiv-ease),
+        opacity var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &::after {
+      inset-inline: calc(var(--motiv-space) * 1.5);
+      inset-block-end: 0;
+      height: calc(var(--motiv-space) * 3);
+      background: var(--motiv-color-danger);
+      mask: var(--motiv-materia-fissure) center / 100% 100% no-repeat;
+      opacity: 0;
+      transition: opacity var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &:has(> .motiv-materia-text-field__input:focus)::before {
+      opacity: 1;
+      scale: 1;
+    }
+
+    &:has(> .motiv-materia-text-field__input:is([aria-invalid="true"], :user-invalid)) {
+      --_vein: var(--motiv-color-danger);
+
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* An engraved channel sunk into the ground: darker floor, shadowed top lip, lit foot. */
+  .motiv-materia-text-field__input {
+    --_veil: color-mix(in oklch, var(--_floor) 60%, transparent);
+    --_floor: var(
+      --motiv-text-field-bg,
+      color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 5%)
+    );
+
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--motiv-field-height);
+    margin: 0;
+    padding: 0 calc(var(--motiv-space) * 3.5);
+    font: inherit;
+    color: var(--motiv-text-field-color, var(--motiv-color-text));
+    caret-color: var(--_accent);
+    background-color: var(--_floor);
+    /* A veil of the floor colour keeps the grain quiet behind the text. */
+    background-image: linear-gradient(var(--_veil), var(--_veil)), var(--motiv-materia-grain);
+    border: var(--motiv-materia-line) solid
+      var(--motiv-text-field-border-color, var(--motiv-color-border));
+    border-radius: var(--motiv-text-field-radius, var(--motiv-materia-carve-sm));
+    box-shadow: var(--motiv-materia-inset);
+    outline: none;
+    transition:
+      background-color var(--motiv-duration) var(--motiv-ease),
+      border-color var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, :focus) {
+        border-color: color-mix(
+          in oklch,
+          var(--motiv-text-field-border-color, var(--motiv-color-border)),
+          var(--_accent) 40%
+        );
+      }
+    }
+
+    /* Focus lights the channel from within. */
+    &:focus {
+      --_floor: var(--motiv-text-field-bg, var(--motiv-color-surface));
+
+      border-color: var(--_accent);
+      box-shadow:
+        var(--motiv-materia-inset),
+        0 8px 14px -10px color-mix(in oklch, var(--motiv-materia-energy) 80%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+    }
+
+    &:is([aria-invalid="true"], :user-invalid) {
+      border-color: var(--motiv-color-danger);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background-image: none;
+    }
+  }
+
+  /* The native colour well becomes a polished swatch set into the channel. */
+  .motiv-materia-text-field__input[type="color"] {
+    padding: calc(var(--motiv-space) * 1.25);
+    cursor: pointer;
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    &::-webkit-color-swatch {
+      border: var(--motiv-materia-line) solid var(--motiv-color-border);
+      border-radius: var(--motiv-materia-carve-sm);
+    }
+
+    &::-moz-color-swatch {
+      border: var(--motiv-materia-line) solid var(--motiv-color-border);
+      border-radius: var(--motiv-materia-carve-sm);
+    }
+  }
+
+  .motiv-materia-text-field--hidden .motiv-materia-text-field__input {
+    min-height: var(--motiv-row-height);
+    padding: 0 calc(var(--motiv-space) * 2);
+  }
+
+  .motiv-materia-text-field__hint {
+    margin: 0;
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+  }
+
+  /* With aria-invalid the hint is the error: danger text behind a faceted "!" mark. */
+  .motiv-materia-text-field:has(
+    .motiv-materia-text-field__input:is([aria-invalid="true"], :user-invalid)
+  ) .motiv-materia-text-field__hint {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--motiv-space) * 1.5);
+    color: var(--motiv-color-danger);
+
+    &::before {
+      content: "!" / "";
+      flex-shrink: 0;
+      display: inline-grid;
+      place-items: center;
+      width: 1.7em;
+      aspect-ratio: 1;
+      font-size: var(--motiv-font-size-xs);
+      font-weight: 700;
+      color: var(--motiv-color-on-danger);
+      background: var(--motiv-color-danger);
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-text-field__input,
+    .motiv-materia-text-field__channel::before,
+    .motiv-materia-text-field__channel::after {
+      transition: none;
+    }
+  }
+}

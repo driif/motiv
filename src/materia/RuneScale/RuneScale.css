@@ -1,0 +1,186 @@
+@layer motiv.components {
+  /* A row of standing stones on a carved ledge: each stone has its own silhouette and rune.
+     The slider box stays square for the focus ring; each stone's material is clipped in ::before
+     and its light spills over the neighbours through filter: drop-shadow. */
+  .motiv-materia-rune-scale {
+    --_stone: calc(var(--motiv-space) * 16);
+    --_cast: color-mix(in oklch, var(--motiv-shadow-color) 28%, transparent);
+    --_lit: color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-color-text) 22%);
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    gap: calc(var(--motiv-space) * 1.25);
+    min-height: calc(var(--_stone) * 1.2);
+    padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 2)
+      calc(var(--motiv-space) * 2.5);
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /* The ledge the stones stand on, cut into the ground. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: calc(var(--motiv-space) * 2);
+      border-radius: var(--motiv-materia-carve-sm);
+      box-shadow: var(--motiv-materia-inset);
+      background: color-mix(in oklch, var(--motiv-shadow-color) 6%, transparent);
+      pointer-events: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 4px;
+    }
+
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.5;
+      filter: saturate(0.4);
+    }
+  }
+
+  .motiv-materia-rune-scale__stone {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    flex: var(--_w) 1 0;
+    min-width: 0;
+    height: calc(var(--_stone) * var(--_rise));
+    padding-top: calc(var(--motiv-space) * 2.5);
+    box-sizing: border-box;
+    filter: drop-shadow(0 1px 1px var(--_cast)) drop-shadow(0 4px 4px var(--_cast));
+    transition:
+      filter var(--motiv-duration) var(--motiv-ease),
+      transform var(--motiv-duration) var(--motiv-ease);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: var(--_cut);
+      pointer-events: none;
+    }
+
+    &::before {
+      z-index: -2;
+      background: var(--motiv-materia-slab);
+      background-color: var(--motiv-color-surface);
+      background-size: var(--motiv-materia-slab-size);
+      background-position: calc(var(--_i) * -37px) calc(var(--_i) * -53px);
+      box-shadow:
+        inset 0 1px 0 var(--motiv-materia-highlight),
+        inset 1px 0 0 var(--motiv-materia-highlight),
+        inset -2px 0 0 color-mix(in oklch, var(--motiv-shadow-color) 10%, transparent),
+        inset 0 -3px 0 color-mix(in oklch, var(--motiv-shadow-color) 16%, transparent);
+    }
+
+    /* The light inside the stone, kindled from the rune outwards. */
+    &::after {
+      z-index: -1;
+      background:
+        radial-gradient(
+          70% 45% at 50% 32%,
+          color-mix(in oklch, var(--motiv-materia-glow) 50%, transparent),
+          transparent 80%
+        ),
+        linear-gradient(
+          180deg,
+          color-mix(in oklch, var(--motiv-materia-energy) 16%, transparent),
+          color-mix(in oklch, var(--motiv-materia-energy) 4%, transparent) 70%,
+          color-mix(in oklch, var(--motiv-materia-energy) 12%, transparent)
+        );
+      opacity: 0;
+      transition: opacity var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &[data-lit] {
+      filter: drop-shadow(0 1px 1px var(--_cast))
+        drop-shadow(0 0 4px color-mix(in oklch, var(--motiv-materia-energy) 55%, transparent));
+
+      &::after {
+        opacity: 0.85;
+      }
+    }
+
+    &[data-crest] {
+      filter: drop-shadow(0 0 3px var(--motiv-materia-glow))
+        drop-shadow(0 0 12px color-mix(in oklch, var(--motiv-materia-energy) 80%, transparent))
+        drop-shadow(0 0 24px color-mix(in oklch, var(--motiv-materia-energy) 40%, transparent));
+      animation: motiv-materia-rune-scale-breath var(--motiv-materia-breath) var(--motiv-ease)
+        infinite;
+
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .motiv-materia-rune-scale:not([aria-disabled="true"]) .motiv-materia-rune-scale__stone:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .motiv-materia-rune-scale__rune {
+    width: min(78%, calc(var(--motiv-space) * 6));
+    aspect-ratio: 1;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+
+  /* The cut: a dark stroke with light catching its lower lip. */
+  .motiv-materia-rune-scale__groove {
+    stroke: color-mix(in oklch, var(--motiv-materia-vein), var(--motiv-materia-deep) 40%);
+    filter: drop-shadow(0 0.75px 0 var(--motiv-materia-highlight));
+  }
+
+  /* The light that draws itself along the groove when the stone is lit. */
+  .motiv-materia-rune-scale__ember {
+    stroke: var(--_lit);
+    stroke-width: 1.6;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    filter: drop-shadow(0 0 1.5px var(--motiv-materia-energy));
+    transition: stroke-dashoffset 520ms var(--motiv-ease);
+
+    [data-lit] > svg > & {
+      stroke-dashoffset: 0;
+    }
+
+    [data-crest] > svg > & {
+      stroke: color-mix(in oklch, var(--_lit), var(--motiv-materia-glow) 35%);
+      filter: drop-shadow(0 0 1.5px var(--motiv-materia-glow))
+        drop-shadow(0 0 4px var(--motiv-materia-energy));
+    }
+  }
+
+  @keyframes motiv-materia-rune-scale-breath {
+    50% {
+      filter: drop-shadow(0 0 2px var(--motiv-materia-glow))
+        drop-shadow(0 0 8px color-mix(in oklch, var(--motiv-materia-energy) 65%, transparent))
+        drop-shadow(0 0 16px color-mix(in oklch, var(--motiv-materia-energy) 25%, transparent));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-rune-scale__stone,
+    .motiv-materia-rune-scale__stone::after,
+    .motiv-materia-rune-scale__ember {
+      transition: none;
+    }
+
+    .motiv-materia-rune-scale__stone[data-crest] {
+      animation: none;
+    }
+  }
+}

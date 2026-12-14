@@ -1,0 +1,231 @@
+@layer motiv.components {
+  .motiv-materia-board {
+    --_energy: var(--motiv-materia-energy);
+    --_groove: color-mix(in oklch, var(--motiv-color-text) 45%, transparent);
+
+    display: grid;
+    grid-auto-columns: minmax(calc(var(--motiv-space) * 56), 1fr);
+    grid-auto-flow: column;
+    gap: calc(var(--motiv-space) * 4);
+    overflow-x: auto;
+    padding: calc(var(--motiv-space) * 2) var(--motiv-space) calc(var(--motiv-space) * 4);
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size);
+    color: var(--motiv-color-text);
+  }
+
+  /* A Roman niche carved into the ground: arched head, sunk walls, a faint glow when a card hovers
+     over it. Its ::before is the drop slot, engraved where the card will land. */
+  .motiv-materia-board__column {
+    --_arch: calc(var(--motiv-space) * 12);
+
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: calc(var(--motiv-space) * 3);
+    min-height: calc(var(--motiv-space) * 60);
+    padding: calc(var(--motiv-space) * 7) calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 3);
+    background: color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 6%);
+    border-radius:
+      50% 50% var(--motiv-radius) var(--motiv-radius) / var(--_arch) var(--_arch)
+      var(--motiv-radius) var(--motiv-radius);
+    box-shadow:
+      inset 0 10px 18px -8px color-mix(in oklch, var(--motiv-shadow-color) 40%, transparent),
+      var(--motiv-materia-inset),
+      0 1px 0 var(--motiv-materia-highlight);
+    transition: box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--_slot-w);
+      height: var(--_slot-h);
+      transform: translate(var(--_slot-x), var(--_slot-y));
+      border-radius: var(--motiv-materia-carve-sm);
+      background: color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 12%);
+      box-shadow:
+        var(--motiv-materia-inset),
+        inset 0 0 0 var(--motiv-materia-line) color-mix(in oklch, var(--_energy) 40%, transparent),
+        0 0 14px -4px color-mix(in oklch, var(--_energy) 45%, transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &[data-over] {
+      box-shadow:
+        inset 0 10px 18px -8px color-mix(in oklch, var(--motiv-shadow-color) 40%, transparent),
+        var(--motiv-materia-inset),
+        inset 0 0 0 var(--motiv-materia-line) color-mix(in oklch, var(--_energy) 45%, transparent),
+        inset 0 0 22px -6px color-mix(in oklch, var(--_energy) 40%, transparent);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  .motiv-materia-board__title {
+    justify-self: center;
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    line-height: 1.2;
+    text-shadow: var(--motiv-materia-engrave);
+  }
+
+  /* --_room is the lifted card's height while it hovers over another column, so this one grows. */
+  .motiv-materia-board__list {
+    grid-row: 2;
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 2);
+    margin: 0;
+    padding: 0 0 var(--_room, 0);
+    list-style: none;
+  }
+
+  .motiv-materia-board__empty {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: start;
+    justify-self: center;
+    margin: calc(var(--motiv-space) * 6) 0 0;
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size);
+    color: var(--motiv-color-text-muted);
+    text-shadow: var(--motiv-materia-engrave);
+    pointer-events: none;
+  }
+
+  /* A small slab set into the niche, with its thickness showing along the foot. */
+  .motiv-materia-board__card {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--motiv-space);
+    padding: calc(var(--motiv-space) * 1.5) calc(var(--motiv-space) * 3)
+      calc(var(--motiv-space) * 2.5) var(--motiv-space);
+    background-color: var(--motiv-color-surface);
+    background-image: var(--motiv-materia-slab);
+    background-size: var(--motiv-materia-slab-size);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow:
+      0 2px 0 color-mix(in oklch, var(--motiv-shadow-color) 22%, var(--motiv-color-surface)),
+      var(--motiv-materia-depth-1);
+    transition:
+      rotate var(--motiv-duration) var(--motiv-ease),
+      scale var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    &[data-lifted] {
+      z-index: 1;
+      rotate: 1.5deg;
+      scale: 1.03;
+      box-shadow:
+        var(--motiv-materia-depth-3),
+        inset 0 0 0 var(--motiv-materia-line) color-mix(in oklch, var(--_energy) 75%, transparent),
+        var(--motiv-materia-glow-shadow);
+    }
+
+    &[data-settling] {
+      animation: motiv-materia-board-settle var(--motiv-duration) var(--motiv-ease);
+    }
+  }
+
+  .motiv-materia-board[data-dragging] .motiv-materia-board__card:not([data-lifted="pointer"]) {
+    transition:
+      transform var(--motiv-duration) var(--motiv-ease),
+      rotate var(--motiv-duration) var(--motiv-ease),
+      scale var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+  }
+
+  .motiv-materia-board__handle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: calc(var(--motiv-space) * 7);
+    min-height: calc(var(--motiv-space) * 7);
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--motiv-materia-carve-sm);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    @media (hover: hover) {
+      &:hover {
+        --_groove: color-mix(in oklch, var(--_energy) 80%, var(--motiv-materia-deep));
+
+        box-shadow: var(--motiv-materia-inset);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .motiv-materia-board__card[data-lifted] .motiv-materia-board__handle {
+    --_groove: var(--_energy);
+
+    cursor: grabbing;
+  }
+
+  /* Three grooves cut into the slab: a shadowed line with a lit lip under it. */
+  .motiv-materia-board__grip {
+    width: calc(var(--motiv-space) * 3);
+    height: calc(var(--motiv-space) * 3.5);
+    background:
+      linear-gradient(
+        var(--_groove) 0 1.5px,
+        var(--motiv-materia-highlight) 1.5px 2.5px,
+        transparent 2.5px
+      )
+      0 0 / 100% calc(var(--motiv-space) * 1.25) repeat-y;
+  }
+
+  .motiv-materia-board__body {
+    display: grid;
+    gap: calc(var(--motiv-space) * 0.5);
+    min-width: 0;
+    padding-top: calc(var(--motiv-space) * 1.5);
+  }
+
+  .motiv-materia-board__content {
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+  }
+
+  @keyframes motiv-materia-board-settle {
+    from {
+      transform: translate(var(--_settle-x), var(--_settle-y));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-board__column,
+    .motiv-materia-board__card,
+    .motiv-materia-board[data-dragging] .motiv-materia-board__card:not([data-lifted="pointer"]) {
+      transition: none;
+    }
+
+    .motiv-materia-board__card {
+      &[data-lifted] {
+        rotate: none;
+        scale: none;
+      }
+
+      &[data-settling] {
+        animation: none;
+      }
+    }
+  }
+}

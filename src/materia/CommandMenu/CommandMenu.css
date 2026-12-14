@@ -1,0 +1,240 @@
+@layer motiv.components {
+  .motiv-materia-command-menu {
+    --_accent: var(--motiv-menu-accent, var(--motiv-materia-energy));
+    --_border: var(
+      --motiv-menu-border-color,
+      color-mix(in oklch, var(--motiv-color-border) 40%, transparent)
+    );
+
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size);
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--motiv-space) * 85);
+    color: var(--motiv-color-text);
+  }
+
+  /* The search channel: cut into the ground, its foot catching a thread of light when woken. */
+  .motiv-materia-command-menu__launcher {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    width: 100%;
+    min-height: var(--motiv-field-height);
+    padding: 0 calc(var(--motiv-space) * 3.5);
+    font: inherit;
+    text-align: start;
+    color: var(--motiv-menu-color, var(--motiv-color-text-muted));
+    background: var(
+      --motiv-menu-bg,
+      color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 5%)
+    );
+    border: var(--motiv-materia-line) solid var(--_border);
+    border-radius: var(--motiv-menu-radius, var(--motiv-materia-carve));
+    box-shadow: var(--motiv-materia-inset);
+    cursor: pointer;
+    transition:
+      box-shadow var(--motiv-duration) var(--motiv-ease),
+      border-color var(--motiv-duration) var(--motiv-ease);
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: color-mix(in oklch, var(--_accent) 55%, var(--_border));
+        box-shadow:
+          var(--motiv-materia-inset),
+          inset 0 calc(var(--motiv-materia-line) * -2) 0
+          color-mix(in oklch, var(--_accent) 45%, transparent);
+      }
+    }
+
+    /* Open, the channel stays lit beneath its slab. */
+    [data-open="true"] > & {
+      border-color: color-mix(in oklch, var(--_accent) 70%, var(--_border));
+      box-shadow:
+        var(--motiv-materia-inset),
+        inset 0 0 calc(var(--motiv-space) * 2) color-mix(in oklch, var(--_accent) 22%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .motiv-materia-command-menu__search {
+    flex-shrink: 0;
+    width: var(--motiv-icon-size);
+    height: var(--motiv-icon-size);
+    fill: none;
+    stroke: var(--motiv-color-text);
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 1px 0 var(--motiv-materia-highlight));
+  }
+
+  .motiv-materia-command-menu__placeholder {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* A little raised key of the same stone. */
+  .motiv-materia-command-menu__kbd {
+    flex-shrink: 0;
+    padding: 0 calc(var(--motiv-space) * 1.5);
+    font: inherit;
+    font-size: var(--motiv-font-size-xs);
+    white-space: nowrap;
+    color: var(--motiv-color-text-muted);
+    background-color: var(--motiv-color-surface);
+    background-image: var(--motiv-materia-grain);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow:
+      var(--motiv-materia-depth-1),
+      inset 0 0 0 var(--motiv-materia-line) var(--_border);
+  }
+
+  /* A large polished slab rising out of the ground below the channel. */
+  .motiv-materia-command-menu__menu {
+    position: absolute;
+    top: calc(100% + var(--motiv-space) * 2.5);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    box-sizing: border-box;
+    display: grid;
+    gap: calc(var(--motiv-space) * 0.5);
+    padding: calc(var(--motiv-space) * 2);
+    visibility: hidden;
+    background-color: var(--motiv-menu-bg, var(--motiv-color-surface));
+    background-image:
+      linear-gradient(
+        170deg,
+        color-mix(in oklch, var(--motiv-materia-highlight) 60%, transparent),
+        transparent 40%
+      ),
+      var(--motiv-materia-slab);
+    background-size:
+      100% 100%,
+      var(--motiv-materia-slab-size);
+    border-radius: var(--motiv-menu-radius, var(--motiv-materia-carve));
+    box-shadow:
+      var(--motiv-materia-depth-3),
+      inset 0 0 0 var(--motiv-materia-line) var(--_border);
+    opacity: 0;
+
+    [data-open="true"] > & {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  /* Each command a strip carved across the slab; the active one sinks and its vein lights. */
+  .motiv-materia-command-menu__item {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: calc(var(--motiv-space) * 2);
+    width: 100%;
+    min-height: calc(var(--motiv-row-height) * 11 / 7);
+    padding: calc(var(--motiv-space) * 1.5) calc(var(--motiv-space) * 3)
+      calc(var(--motiv-space) * 1.5) calc(var(--motiv-space) * 4);
+    font: inherit;
+    text-align: start;
+    text-shadow: var(--motiv-materia-engrave);
+    color: var(--motiv-menu-color, var(--motiv-color-text));
+    background: transparent;
+    border: 0;
+    border-radius: var(--motiv-materia-carve-sm);
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 22%;
+      left: calc(var(--motiv-space) * 1.5);
+      width: calc(var(--motiv-materia-line) * 2);
+      background: linear-gradient(transparent, var(--_accent) 25% 75%, transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 3px var(--_accent));
+      opacity: 0;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: var(
+        --motiv-menu-bg-hover,
+        color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 6%)
+      );
+      box-shadow: var(--motiv-materia-inset);
+      outline: none;
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      box-shadow:
+        var(--motiv-materia-inset),
+        inset 0 0 0 2px var(--motiv-materia-focus);
+    }
+  }
+
+  .motiv-materia-command-menu__label {
+    flex: 1;
+  }
+
+  .motiv-materia-command-menu__item[aria-disabled="true"] {
+    color: var(--motiv-color-text-muted);
+    cursor: not-allowed;
+
+    &::before {
+      background: var(--motiv-color-text-muted);
+      filter: none;
+    }
+  }
+
+  /* Its own line under the label and shortcut. */
+  .motiv-materia-command-menu__reason {
+    order: 1;
+    flex-basis: 100%;
+    font-size: var(--motiv-font-size-xs);
+  }
+
+  .motiv-materia-command-menu--sm > .motiv-materia-command-menu__launcher {
+    gap: calc(var(--motiv-space) * 2);
+    min-height: var(--motiv-control-height);
+    padding: 0 calc(var(--motiv-space) * 2.5);
+    font-size: var(--motiv-font-size-sm);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .motiv-materia-command-menu__menu {
+      transform: translateY(calc(var(--motiv-space) * -1.5));
+      transition:
+        transform var(--motiv-duration) var(--motiv-ease),
+        opacity var(--motiv-duration) var(--motiv-ease),
+        visibility 0s var(--motiv-duration);
+
+      [data-open="true"] > & {
+        transform: none;
+        transition:
+          transform var(--motiv-duration) var(--motiv-ease),
+          opacity var(--motiv-duration) var(--motiv-ease),
+          visibility 0s;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-command-menu__launcher {
+      transition: none;
+    }
+  }
+}

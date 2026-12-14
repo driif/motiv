@@ -1,0 +1,354 @@
+@layer motiv.components {
+  /* A round seal with a carved bell; the count is a small cut garnet set into its rim. */
+  .motiv-materia-bell {
+    --_bg: var(--motiv-icon-button-bg, var(--motiv-color-surface));
+    --_ring:
+      inset 0 0 0 var(--motiv-materia-line)
+      var(
+        --motiv-icon-button-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 65%, transparent)
+      ),
+      inset 0 0 0 calc(var(--motiv-space) * 0.75)
+      color-mix(in oklch, var(--_bg), var(--motiv-materia-highlight) 30%),
+      inset 0 0 0 calc(var(--motiv-space) * 0.75 + var(--motiv-materia-line))
+      color-mix(in oklch, var(--motiv-shadow-color) 18%, transparent);
+
+    font-size: var(--motiv-font-size);
+    position: relative;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    width: max(24px, var(--motiv-field-height));
+    height: max(24px, var(--motiv-field-height));
+    padding: 0;
+    color: var(--motiv-icon-button-color, var(--motiv-color-text));
+    background-color: var(--_bg);
+    background-image: var(--motiv-materia-grain);
+    border: 0;
+    border-radius: var(--motiv-icon-button-radius, 50%);
+    box-shadow: var(--_ring), var(--motiv-materia-depth-1);
+    cursor: pointer;
+    transition:
+      transform var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease),
+      color var(--motiv-duration) var(--motiv-ease);
+
+    &:is(:hover, :focus-visible):not(:disabled) {
+      color: var(--motiv-icon-button-color, var(--motiv-color-primary));
+      background-color: var(--motiv-icon-button-bg-hover, var(--_bg));
+      box-shadow:
+        var(--_ring),
+        var(--motiv-materia-depth-2),
+        0 0 12px color-mix(in oklch, var(--motiv-materia-energy) 28%, transparent);
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: var(--_ring), var(--motiv-materia-inset);
+      transform: translateY(1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      filter: saturate(0.4);
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-materia-bell__icon {
+    display: grid;
+    width: var(--motiv-icon-size);
+    height: var(--motiv-icon-size);
+    transform-origin: 50% 15%;
+    filter: drop-shadow(0 1px 0 var(--motiv-materia-highlight));
+
+    & > svg {
+      width: 100%;
+      height: 100%;
+      stroke-width: 1.8;
+    }
+  }
+
+  .motiv-materia-bell:is(:hover, :focus-visible):not(:disabled) .motiv-materia-bell__icon {
+    animation: motiv-materia-bell-sway calc(var(--motiv-duration) * 4) var(--motiv-ease);
+  }
+
+  .motiv-materia-bell__badge {
+    position: absolute;
+    top: calc(var(--motiv-space) * -1.5);
+    right: calc(var(--motiv-space) * -2);
+    box-sizing: border-box;
+    min-width: calc(var(--motiv-space) * 5.5);
+    padding: 0 calc(var(--motiv-space) * 1.5);
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--motiv-color-on-danger);
+    background:
+      linear-gradient(
+        160deg,
+        color-mix(in oklch, var(--motiv-materia-highlight) 70%, transparent),
+        transparent 45%
+      ),
+      linear-gradient(
+        340deg,
+        color-mix(in oklch, var(--motiv-color-danger), var(--motiv-materia-deep) 30%),
+        var(--motiv-color-danger) 55%
+      );
+    clip-path: polygon(
+      4px 0,
+      calc(100% - 4px) 0,
+      100% 35%,
+      100% 65%,
+      calc(100% - 4px) 100%,
+      4px 100%,
+      0 65%,
+      0 35%
+    );
+    visibility: hidden;
+
+    &[data-on="true"] {
+      visibility: visible;
+    }
+  }
+
+  /* A polished slab rising under the bell. */
+  .motiv-materia-notification-list {
+    --_accent: var(--motiv-menu-accent, var(--motiv-materia-energy));
+    --_groove:
+      inset 0 calc(var(--motiv-materia-line) * -1) 0 var(--motiv-materia-highlight),
+      inset 0 calc(var(--motiv-materia-line) * -2) 0
+      color-mix(in oklch, var(--motiv-shadow-color) 18%, transparent);
+
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: calc(var(--motiv-space) * 68);
+    max-width: min(calc(var(--motiv-space) * 96), calc(100vw - var(--motiv-space) * 4));
+    max-height: min(
+      calc(var(--motiv-space) * 120),
+      calc(var(--_space, 100vh) - var(--motiv-space) * 3)
+    );
+    margin: calc(var(--motiv-space) * 2) 0;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    color: var(--motiv-menu-color, var(--motiv-color-text));
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-sm);
+    line-height: calc(var(--motiv-line-height) / 1.5 * 1.45);
+    background-color: var(--motiv-menu-bg, var(--motiv-color-surface));
+    background-image: var(--motiv-materia-slab);
+    background-size: var(--motiv-materia-slab-size);
+    border: var(--motiv-materia-line) solid
+      var(
+        --motiv-menu-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 40%, transparent)
+      );
+    border-radius: var(--motiv-menu-radius, var(--motiv-materia-carve));
+    box-shadow: var(--motiv-materia-depth-3);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--motiv-duration) var(--motiv-ease),
+      transform var(--motiv-duration) var(--motiv-ease);
+
+    &:popover-open {
+      display: grid;
+    }
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(calc(var(--motiv-space) * -1.5));
+    }
+  }
+
+  .motiv-materia-notification-list__heading {
+    margin: 0;
+    padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 4);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    line-height: 1.15;
+    text-shadow: var(--motiv-materia-engrave);
+    box-shadow: var(--_groove);
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: -4px;
+    }
+  }
+
+  /* Thin slabs stacked on the panel, each with a small glowing gem in the tone of its news. */
+  .motiv-materia-notification-list__items {
+    display: grid;
+    gap: calc(var(--motiv-space) * 1.5);
+    margin: 0;
+    padding: calc(var(--motiv-space) * 3);
+    list-style: none;
+  }
+
+  .motiv-materia-notification-list__item {
+    --_tone: var(--_accent);
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--motiv-space) * 2);
+    padding: calc(var(--motiv-space) * 2.5) calc(var(--motiv-space) * 2)
+      calc(var(--motiv-space) * 2.5) calc(var(--motiv-space) * 7);
+    background-color: color-mix(in oklch, var(--motiv-color-surface), var(--motiv-color-bg) 40%);
+    background-image: var(--motiv-materia-grain);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow:
+      inset 0 1px 0 var(--motiv-materia-highlight),
+      inset 0 0 0 var(--motiv-materia-line)
+      color-mix(in oklch, var(--motiv-color-border) 30%, transparent),
+      0 1px 0 color-mix(in oklch, var(--motiv-shadow-color) 22%, transparent),
+      0 3px 6px -3px color-mix(in oklch, var(--motiv-shadow-color) 30%, transparent);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--motiv-space) * 3.5);
+      left: calc(var(--motiv-space) * 2.75);
+      width: calc(var(--motiv-space) * 2);
+      aspect-ratio: 1;
+      background: conic-gradient(
+        from 45deg,
+        color-mix(in oklch, var(--_tone), var(--motiv-materia-glow) 45%),
+        var(--_tone) 25%,
+        color-mix(in oklch, var(--_tone), var(--motiv-materia-deep) 40%) 50%,
+        var(--_tone) 75%,
+        color-mix(in oklch, var(--_tone), var(--motiv-materia-glow) 45%)
+      );
+      box-shadow:
+        0 0 6px color-mix(in oklch, var(--_tone) 70%, transparent),
+        0 0 14px color-mix(in oklch, var(--_tone) 35%, transparent);
+      rotate: 45deg;
+    }
+
+    &[data-tone="success"] {
+      --_tone: var(--motiv-color-success);
+    }
+
+    &[data-tone="warning"] {
+      --_tone: var(--motiv-color-warning);
+    }
+
+    &[data-tone="danger"] {
+      --_tone: var(--motiv-color-danger);
+    }
+  }
+
+  .motiv-materia-notification-list__body {
+    display: grid;
+    flex: 1;
+    gap: calc(var(--motiv-space) / 2);
+    min-width: 0;
+  }
+
+  .motiv-materia-notification-list__title {
+    justify-self: start;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: none;
+    background: none;
+    border: 0;
+
+    &:is(a, button) {
+      cursor: pointer;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  .motiv-materia-notification-list__text {
+    margin: 0;
+  }
+
+  .motiv-materia-notification-list__time,
+  .motiv-materia-notification-list__empty {
+    color: var(--motiv-color-text-muted);
+    font-size: var(--motiv-font-size-xs);
+  }
+
+  .motiv-materia-notification-list__empty {
+    margin: 0;
+    padding: calc(var(--motiv-space) * 5) calc(var(--motiv-space) * 4);
+    font-size: inherit;
+    text-align: center;
+  }
+
+  .motiv-materia-notification-list__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 3);
+    box-shadow:
+      inset 0 var(--motiv-materia-line) 0
+      color-mix(in oklch, var(--motiv-shadow-color) 18%, transparent),
+      inset 0 calc(var(--motiv-materia-line) * 2) 0 var(--motiv-materia-highlight);
+  }
+
+  @media (hover: hover) {
+    .motiv-materia-notification-list__item:hover {
+      background-color: var(
+        --motiv-menu-bg-hover,
+        color-mix(in oklch, var(--motiv-color-surface), var(--_tone) 8%)
+      );
+    }
+
+    .motiv-materia-notification-list__title:is(a, button):hover {
+      text-decoration: underline var(--motiv-materia-line) var(--_accent);
+      text-underline-offset: 3px;
+    }
+  }
+
+  @keyframes motiv-materia-bell-sway {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    25% {
+      rotate: 10deg;
+    }
+    55% {
+      rotate: -7deg;
+    }
+    80% {
+      rotate: 3deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-bell,
+    .motiv-materia-notification-list {
+      transition: none;
+    }
+
+    .motiv-materia-bell:is(:hover, :focus-visible, :active):not(:disabled) {
+      transform: none;
+
+      & .motiv-materia-bell__icon {
+        animation: none;
+      }
+    }
+  }
+}

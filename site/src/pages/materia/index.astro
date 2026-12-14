@@ -1,0 +1,91 @@
+---
+import { Code } from 'astro:components';
+import Shell from '../../layouts/Shell.astro';
+import observatorySource from '../../showcase/MateriaObservatory.tsx?raw';
+import themeSource from '../../useTheme.ts?raw';
+
+const first = `import '@driif/motiv/materia.css';
+import { Button, Card, CardFooter, CardHeader, RuneScale } from '@driif/motiv/materia';
+
+export function Kiln() {
+  return (
+    <Card>
+      <CardHeader title="Kiln" description="Firing temperature." />
+      <RuneScale label="Heat" defaultValue={12} />
+      <CardFooter>
+        <Button>Fire</Button>
+      </CardFooter>
+    </Card>
+  );
+}`;
+
+const scale = `.app-sidebar {
+  --motiv-font-size: 0.875rem;
+}`;
+
+const density = `<aside class="app-sidebar" data-density="compact">…</aside>`;
+---
+
+<Shell
+  current="materia"
+  title="materia · motiv"
+  description="The materia style of @driif/motiv: React components carved from Carrara marble with turquoise crystal light by day, and from ember-lit oak by night."
+>
+  <section class="site-hero">
+    <p class="site-kicker">materia</p>
+    <h1 class="site-hero__title">Interfaces carved from living materials.</h1>
+    <p class="site-hero__lede">Glacial Marble by day: Carrara slabs with turquoise crystal veins. Ember Oak by night: carved oak with fire running along its grooves. Every piece built differently, every edge a little imperfect, every control precise.</p>
+  </section>
+
+  <section class="site-usecase" id="observatory" aria-label="Use case: an observatory console">
+    <iframe class="site-preview" src="/preview/materia/observatory/" title="Observatory console preview" />
+    <details class="site-source">
+      <summary class="site-source__summary">Source</summary>
+      <Code class="site-code" code={observatorySource} lang="tsx" theme="github-dark-default" />
+    </details>
+  </section>
+
+  <section class="site-playground" id="playground">
+    <h2 class="site-playground__title">Playground</h2>
+    <p class="site-playground__text">Change a token and every materia component follows. Paste the CSS into your app.</p>
+    <iframe class="site-preview" src="/preview/materia/playground/" title="Token playground preview" />
+  </section>
+
+  <section class="site-start" id="getting-started">
+    <h2 class="site-start__title">Getting started</h2>
+    <ol class="site-steps">
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Install</h3>
+        <p class="site-steps__text">Peers: React 19, react-dom. No other dependencies: drag and drop is built in.</p>
+        <Code class="site-code" code="pnpm add @driif/motiv" lang="sh" theme="github-dark-default" />
+      </li>
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Import the stylesheet</h3>
+        <p class="site-steps__text">Tokens, base, the marble and oak textures and the EB Garamond and Inter fonts. Replaces <code class="site-inline">styles.css</code>. Add the <code class="site-inline">motiv-materia-ground</code> class to any element, such as <code class="site-inline">&lt;body&gt;</code>, for the marble or oak ground.</p>
+        <Code
+          class="site-code"
+          code="import '@driif/motiv/materia.css';"
+          lang="ts"
+          theme="github-dark-default"
+        />
+      </li>
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Use</h3>
+        <p class="site-steps__text">Named exports, no provider. Same props as the other styles, plus materia-only pieces such as <code class="site-inline">RuneScale</code>, <code class="site-inline">Astrolabe</code> and <code class="site-inline">SortableList</code>.</p>
+        <Code class="site-code" code={first} lang="tsx" theme="github-dark-default" />
+      </li>
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Theme</h3>
+        <p class="site-steps__text">Your app sets <code class="site-inline">data-theme</code> on <code class="site-inline">&lt;html&gt;</code>: light is Glacial Marble, dark is Ember Oak. The materia <code class="site-inline">ThemeToggle</code> reveals the new material through a fracture where the browser supports view transitions.</p>
+        <Code class="site-code" code={themeSource} lang="ts" theme="github-dark-default" />
+      </li>
+      <li class="site-steps__item">
+        <h3 class="site-steps__title">Text scale and density</h3>
+        <p class="site-steps__text">Text steps and control and row heights follow <code class="site-inline">--motiv-font-size</code> and <code class="site-inline">--motiv-space</code>, also in a scoped element. <code class="site-inline">data-density="compact"</code> makes controls and rows denser. Each component sets its own text size, so labels follow the scope instead of the page font; hit areas stay at least 24px.</p>
+        <Code class="site-code" code={scale} lang="css" theme="github-dark-default" />
+        <Code class="site-code" code={density} lang="html" theme="github-dark-default" />
+      </li>
+    </ol>
+  </section>
+
+</Shell>

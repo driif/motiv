@@ -1,0 +1,146 @@
+@layer motiv.components {
+  .motiv-materia-segmented {
+    --_accent: var(--motiv-segmented-control-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 2);
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+  }
+
+  /* One carved slab; engraved grooves part the segments. */
+  .motiv-materia-segmented__track {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(var(--_count), minmax(0, 1fr));
+    box-sizing: border-box;
+    min-height: var(--motiv-field-height);
+    padding: var(--motiv-space);
+    background-color: var(--motiv-segmented-control-bg, var(--motiv-color-surface));
+    background-image: var(--motiv-materia-slab);
+    background-size: var(--motiv-materia-slab-size);
+    border: var(--motiv-materia-line) solid
+      var(
+        --motiv-segmented-control-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 45%, transparent)
+      );
+    border-radius: var(--motiv-segmented-control-radius, var(--motiv-materia-carve-sm));
+    box-shadow: var(--motiv-materia-depth-1);
+  }
+
+  /* The chosen segment rises out of the slab and glows from within. */
+  .motiv-materia-segmented__marker {
+    position: absolute;
+    top: var(--motiv-space);
+    bottom: var(--motiv-space);
+    left: var(--motiv-space);
+    z-index: -1;
+    box-sizing: border-box;
+    width: calc((100% - var(--motiv-space) * 2) / var(--_count));
+    background:
+      linear-gradient(
+        175deg,
+        color-mix(in oklch, var(--motiv-materia-glow) 22%, transparent),
+        transparent 55%
+      ),
+      color-mix(in oklch, var(--_accent) 14%, var(--motiv-color-surface));
+    border: var(--motiv-materia-line) solid color-mix(in oklch, var(--_accent) 55%, transparent);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow:
+      var(--motiv-materia-depth-2),
+      inset 0 0 10px color-mix(in oklch, var(--motiv-materia-energy) 40%, transparent);
+    translate: calc(var(--_index) * 100%) 0;
+    transition: translate var(--motiv-duration) var(--motiv-ease);
+    pointer-events: none;
+  }
+
+  .motiv-materia-segmented__option {
+    position: relative;
+    min-width: 0;
+    padding: 0 calc(var(--motiv-space) * 2);
+    overflow: hidden;
+    font: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(
+      --motiv-segmented-control-color,
+      color-mix(in oklch, var(--motiv-color-text) 78%, transparent)
+    );
+    text-shadow: var(--motiv-materia-engrave);
+    background: transparent;
+    border: 0;
+    border-radius: var(--motiv-materia-carve-sm);
+    cursor: pointer;
+    transition: color var(--motiv-duration) var(--motiv-ease);
+
+    /* The groove: a shadowed cut with a lit lip, left out beside the raised segment. */
+    & + &::before {
+      content: "";
+      position: absolute;
+      inset-block: 22%;
+      left: 0;
+      width: var(--motiv-materia-line);
+      background: color-mix(in oklch, var(--motiv-shadow-color) 30%, transparent);
+      box-shadow: var(--motiv-materia-line) 0 0 var(--motiv-materia-highlight);
+    }
+
+    &[aria-checked="true"]::before,
+    &[aria-checked="true"] + &::before {
+      opacity: 0;
+    }
+
+    &[aria-checked="true"] {
+      font-weight: 700;
+      color: var(--motiv-segmented-control-color, var(--motiv-color-text));
+    }
+
+    &:active:not([aria-checked="true"]) {
+      translate: 0 1px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+      z-index: 1;
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-materia-segmented__option:hover:not([aria-checked="true"]) {
+      color: var(--motiv-segmented-control-color, var(--motiv-color-text));
+      background: color-mix(in oklch, var(--motiv-materia-energy) 10%, transparent);
+      box-shadow: var(--motiv-materia-inset);
+    }
+  }
+
+  .motiv-materia-segmented__hints {
+    display: grid;
+  }
+
+  .motiv-materia-segmented__hint {
+    grid-area: 1 / 1;
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+    opacity: 0;
+    transition: opacity var(--motiv-duration) var(--motiv-ease);
+
+    &[data-active="true"] {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-segmented__marker,
+    .motiv-materia-segmented__option,
+    .motiv-materia-segmented__hint {
+      transition: none;
+    }
+
+    .motiv-materia-segmented__option:active:not([aria-checked="true"]) {
+      translate: none;
+    }
+  }
+}

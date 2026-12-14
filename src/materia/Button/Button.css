@@ -1,0 +1,269 @@
+@layer motiv.components {
+  /* A chipped tablet: the button box stays square for the focus ring, the material lives in
+     ::before (clipped to the chipped outline) and the energy fissure in ::after. */
+  .motiv-materia-btn {
+    --_bg: var(--motiv-button-bg, var(--motiv-color-primary));
+    --_text: var(--motiv-button-color, var(--motiv-color-on-primary));
+    --_edge: var(--motiv-button-border-color, transparent);
+    --_energy: var(--motiv-materia-glow);
+    --_cast: color-mix(in oklch, var(--motiv-shadow-color) 30%, transparent);
+    --_texture: var(--motiv-materia-grain);
+    /* Invalid while --motiv-button-radius is unset, so the chipped cut is the fallback. */
+    --_round: inset(0 round var(--motiv-button-radius));
+
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--motiv-space) * 2);
+    min-height: var(--motiv-button-height, var(--_height));
+    padding: 0 var(--motiv-button-px, var(--_px));
+    font-family: var(--motiv-button-font, var(--motiv-font-title));
+    font-size: var(--_font-size);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.015em;
+    color: var(--_text);
+    background: none;
+    border: 0;
+    border-radius: var(--motiv-button-radius, 0);
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    filter: drop-shadow(0 2px 2px var(--_cast)) drop-shadow(0 6px 8px var(--_cast));
+    transition:
+      transform var(--motiv-duration) var(--motiv-ease),
+      filter var(--motiv-duration) var(--motiv-ease);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      clip-path: var(--_round, var(--motiv-materia-cut-sm));
+      background:
+        var(--_texture),
+        linear-gradient(
+          172deg,
+          color-mix(in oklch, var(--_bg), var(--motiv-materia-glow) 18%) 0%,
+          var(--_bg) 46%,
+          color-mix(in oklch, var(--_bg), var(--motiv-materia-deep) 22%) 100%
+        );
+      background-size:
+        280px 280px,
+        100% 100%;
+      background-blend-mode: soft-light, normal;
+      box-shadow:
+        inset 0 1px 0 color-mix(in oklch, var(--motiv-materia-glow) 55%, transparent),
+        inset 0 -2px 0 color-mix(in oklch, var(--motiv-materia-deep) 30%, transparent),
+        inset 0 0 0 var(--motiv-button-border-width, var(--motiv-materia-line))
+        var(--_edge-hover, var(--_edge));
+      transition: background-color var(--motiv-duration) var(--motiv-ease);
+    }
+
+    /* The fissure: hidden energy that lights up along a crack while the tablet is awake. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 18% 6%;
+      z-index: -1;
+      background: var(--_energy);
+      mask: var(--motiv-materia-fissure) center / 100% 100% no-repeat;
+      opacity: 0;
+      filter: drop-shadow(0 0 3px var(--_energy));
+      transition: opacity var(--motiv-duration) var(--motiv-ease);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-disabled="true"]) {
+        --_edge-hover: var(--motiv-button-border-color-hover);
+
+        transform: translateY(-1px);
+        filter: drop-shadow(0 3px 3px var(--_cast)) drop-shadow(0 10px 14px var(--_cast));
+
+        &::after {
+          opacity: 0.85;
+          animation: motiv-materia-btn-wake var(--motiv-materia-breath) var(--motiv-ease) infinite;
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+
+      &::after {
+        opacity: 0.85;
+      }
+    }
+
+    /* Pressed into its setting: the tablet sinks and its cast shadow closes up. */
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      transform: translateY(1px);
+      filter: drop-shadow(0 1px 1px var(--_cast));
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.5;
+      filter: saturate(0.4);
+    }
+
+    &[aria-busy="true"] {
+      cursor: progress;
+    }
+  }
+
+  .motiv-materia-btn--sm {
+    --_height: var(--motiv-control-height);
+    --_px: calc(var(--motiv-space) * 3.5);
+    --_font-size: var(--motiv-font-size);
+  }
+  .motiv-materia-btn--md {
+    --_height: var(--motiv-field-height);
+    --_px: calc(var(--motiv-space) * 5.5);
+    --_font-size: var(--motiv-font-size-lg);
+  }
+  .motiv-materia-btn--lg {
+    --_height: calc(var(--motiv-control-height) * 1.75);
+    --_px: calc(var(--motiv-space) * 8);
+    --_font-size: var(--motiv-font-size-xl);
+  }
+
+  .motiv-materia-btn--secondary {
+    --_bg: var(--motiv-button-bg, var(--motiv-color-secondary));
+    --_text: var(--motiv-button-color, var(--motiv-color-on-secondary));
+  }
+
+  .motiv-materia-btn--danger {
+    --_bg: var(--motiv-button-bg, var(--motiv-color-danger));
+    --_text: var(--motiv-button-color, var(--motiv-color-on-danger));
+    --_energy: var(--motiv-materia-rare);
+  }
+
+  /* A slab of the ground material with an engraved rim and carved lettering. */
+  .motiv-materia-btn--outline {
+    --_text: var(--motiv-button-color, var(--motiv-color-text));
+    --_edge: var(
+      --motiv-button-outline-border-color,
+      var(--motiv-button-border-color, var(--motiv-color-border))
+    );
+    --_energy: var(--motiv-materia-energy);
+
+    text-shadow: var(--motiv-materia-engrave);
+
+    &::before {
+      background: var(--motiv-materia-slab);
+      background-color: var(--motiv-button-bg, var(--motiv-color-surface));
+      background-size: var(--motiv-materia-slab-size);
+    }
+  }
+
+  /* Letters cut straight into the ground: no slab until the material wakes under the pointer. */
+  .motiv-materia-btn--ghost {
+    --_text: var(--motiv-button-color, var(--motiv-color-text));
+    --_energy: var(--motiv-materia-energy);
+
+    filter: none;
+    text-shadow: var(--motiv-materia-engrave);
+
+    &::before {
+      background: var(--motiv-button-bg, transparent);
+      box-shadow: none;
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-disabled="true"]) {
+        filter: none;
+        transform: none;
+
+        &::before {
+          background-color: var(--motiv-button-bg-hover, var(--motiv-color-primary-subtle));
+          box-shadow: var(--motiv-materia-inset);
+        }
+      }
+    }
+
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      filter: none;
+    }
+  }
+
+  .motiv-materia-btn:not(.motiv-materia-btn--outline, .motiv-materia-btn--ghost) {
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-disabled="true"])::before {
+        background-color: var(--motiv-button-bg-hover, transparent);
+      }
+    }
+  }
+
+  .motiv-materia-btn__icon {
+    display: inline-flex;
+
+    & > svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
+  }
+
+  /* A tiny orbit: one bright body circling a faint ring. */
+  .motiv-materia-btn__spinner {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    border: 1.5px solid color-mix(in oklch, currentColor 30%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: motiv-materia-btn-spin 1.1s linear infinite;
+  }
+
+  /* Without iconLeft there is no slot to take over, so the spinner overlays the label to keep width. */
+  .motiv-materia-btn__spinner--overlay {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+
+    & + .motiv-materia-btn__label {
+      opacity: 0;
+    }
+  }
+
+  @keyframes motiv-materia-btn-wake {
+    0%,
+    100% {
+      opacity: 0.85;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes motiv-materia-btn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-btn {
+      transition: none;
+
+      &:is(:hover, :active):not(:disabled, [aria-disabled="true"]) {
+        transform: none;
+
+        &::after {
+          animation: none;
+        }
+      }
+    }
+
+    .motiv-materia-btn__spinner {
+      animation-duration: 3s;
+    }
+  }
+}

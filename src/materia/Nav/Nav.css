@@ -1,0 +1,200 @@
+@layer motiv.components {
+  .motiv-materia-nav {
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size);
+    width: 100%;
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-materia-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The current page: an energy vein lit beside it with a small crystal set into it. */
+  .motiv-materia-nav__vein {
+    position: absolute;
+    inset-block: 18%;
+    left: calc(var(--motiv-space) * 1.25);
+    width: calc(var(--motiv-space) * 2);
+    pointer-events: none;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      opacity: 0;
+    }
+
+    &::before {
+      inset-block: 0;
+      left: calc(50% - var(--motiv-materia-line));
+      width: calc(var(--motiv-materia-line) * 2);
+      background: linear-gradient(transparent, var(--_accent) 22% 78%, transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 3px var(--_accent));
+      scale: 1 0;
+      transition:
+        scale calc(var(--motiv-duration) * 2) var(--motiv-ease),
+        opacity var(--motiv-duration) var(--motiv-ease);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    &::after {
+      top: calc(50% - var(--motiv-space));
+      left: 0;
+      width: calc(var(--motiv-space) * 2);
+      aspect-ratio: 1;
+      background: conic-gradient(
+        from 45deg,
+        var(--motiv-materia-glow),
+        var(--_accent) 25%,
+        color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 40%) 50%,
+        var(--_accent) 75%,
+        var(--motiv-materia-glow)
+      );
+      box-shadow:
+        inset 0 0 0 var(--motiv-materia-line)
+        color-mix(in oklch, var(--motiv-materia-deep) 35%, transparent),
+        var(--motiv-materia-glow-shadow);
+      rotate: 45deg;
+      scale: 0.4;
+      transition:
+        scale var(--motiv-duration) var(--motiv-ease) var(--motiv-duration),
+        opacity var(--motiv-duration) var(--motiv-ease) var(--motiv-duration);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
+  /* Letters carved straight into the ground: no box until the pointer wakes a faint slab. */
+  .motiv-materia-nav__item {
+    --_accent: var(--motiv-nav-accent, var(--motiv-materia-energy));
+
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    width: 100%;
+    min-height: var(--motiv-field-height);
+    padding: 0 calc(var(--motiv-space) * 3) 0 calc(var(--motiv-space) * 5);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    text-shadow: var(--motiv-materia-engrave);
+    color: var(--motiv-nav-color, var(--motiv-color-text));
+    background: transparent;
+    border: 0;
+    border-radius: var(--motiv-nav-radius, var(--motiv-materia-carve-sm));
+    cursor: pointer;
+    transition: transform var(--motiv-duration) var(--motiv-ease);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:active {
+        transform: none;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--motiv-color-surface);
+      background-image: var(--motiv-materia-slab);
+      background-size: var(--motiv-materia-slab-size);
+      border-radius: inherit;
+      box-shadow: var(--motiv-materia-depth-1);
+      opacity: 0;
+      transition:
+        opacity var(--motiv-duration) var(--motiv-ease),
+        box-shadow var(--motiv-duration) var(--motiv-ease);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover::before {
+        opacity: 0.6;
+      }
+    }
+
+    &:active {
+      transform: translateY(1px);
+
+      &::before {
+        box-shadow: var(--motiv-materia-inset);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+    }
+
+    &[aria-current="page"] {
+      font-weight: 700;
+    }
+  }
+
+  .motiv-materia-nav__item[aria-current="page"] > .motiv-materia-nav__vein {
+    &::before {
+      opacity: 1;
+      scale: 1;
+    }
+
+    &::after {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .motiv-materia-nav__icon {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+
+    & > svg {
+      width: var(--motiv-icon-size);
+      height: var(--motiv-icon-size);
+    }
+  }
+
+  .motiv-materia-nav__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* A numeral engraved in a small channel sunk into the ground. */
+  .motiv-materia-nav__count {
+    flex-shrink: 0;
+    min-width: 2ch;
+    padding: 0 calc(var(--motiv-space) * 1.5);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums lining-nums;
+    text-align: center;
+    color: var(--motiv-color-text-muted);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow: var(--motiv-materia-inset);
+  }
+}

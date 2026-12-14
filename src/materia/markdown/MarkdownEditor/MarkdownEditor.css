@@ -1,0 +1,16 @@
+@layer motiv.components {
+  /* Loaded after the shared MarkdownEditor.css: the preview is a raised slab beside the channel. */
+  .motiv-markdown-editor__preview > .motiv-markdown {
+    padding: calc(var(--motiv-space) * 4) calc(var(--motiv-space) * 5);
+    background: var(--motiv-materia-slab);
+    background-color: var(--motiv-textarea-bg, var(--motiv-color-surface));
+    background-size: var(--motiv-materia-slab-size);
+    border: var(--motiv-materia-line) solid
+      var(
+        --motiv-textarea-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 35%, transparent)
+      );
+    border-radius: var(--motiv-textarea-radius, var(--motiv-materia-carve));
+    box-shadow: var(--motiv-materia-depth-1);
+  }
+}

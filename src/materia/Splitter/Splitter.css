@@ -1,0 +1,116 @@
+@layer motiv.components {
+  /* A seam carved between two panes, a shadowed cut beside a lit lip, with a small crystal set
+     into its middle as the grip. The crystal wakes on hover and glows while dragged or focused. */
+  .motiv-materia-splitter {
+    --_line: 2px;
+    --_hit: max(calc(var(--motiv-font-size) * 1.5), calc(var(--motiv-space) * 6));
+    --_gutter: calc((var(--_hit) - var(--_line)) / 2);
+    --_cut: color-mix(in oklch, var(--motiv-color-border) 60%, var(--motiv-shadow-color));
+    --_hi: color-mix(in oklch, var(--motiv-color-border), var(--motiv-color-surface) 45%);
+    --_mid: var(--motiv-color-border);
+    --_lo: color-mix(in oklch, var(--motiv-color-border), var(--motiv-materia-deep) 35%);
+    --_halo: transparent;
+
+    position: relative;
+    flex: 0 0 var(--_line);
+    align-self: stretch;
+    background: linear-gradient(var(--_dir), var(--_cut) 50%, var(--motiv-materia-highlight) 50%);
+    touch-action: none;
+    user-select: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Four facets meeting at the centre of a long hexagonal crystal. */
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--_grip-w);
+      height: var(--_grip-h);
+      background: conic-gradient(
+        from -90deg,
+        var(--_hi) 0 25%,
+        var(--_mid) 0 50%,
+        var(--_lo) 0 75%,
+        var(--_mid) 0
+      );
+      clip-path: var(--_crystal);
+      filter: drop-shadow(0 0 4px var(--_halo));
+      translate: -50% -50%;
+      transition:
+        scale var(--motiv-duration) var(--motiv-ease),
+        filter var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &:is([data-dragging], :focus-visible) {
+      --_hi: var(--motiv-materia-glow);
+      --_mid: color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-materia-glow) 35%);
+      --_lo: color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-materia-deep) 25%);
+      --_halo: var(--motiv-materia-energy);
+    }
+
+    &[data-dragging]::after {
+      scale: 1.15;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .motiv-materia-splitter--vertical {
+    --_dir: 90deg;
+    --_grip-w: calc(var(--motiv-space) * 3);
+    --_grip-h: calc(var(--motiv-space) * 9);
+    --_crystal: polygon(50% 0, 100% 20%, 100% 80%, 50% 100%, 0 80%, 0 20%);
+
+    width: var(--_line);
+    min-height: var(--_hit);
+    margin-inline: var(--_gutter);
+    cursor: col-resize;
+
+    &::before {
+      inset-inline: calc(-1 * var(--_gutter));
+    }
+  }
+
+  .motiv-materia-splitter--horizontal {
+    --_dir: 180deg;
+    --_grip-w: calc(var(--motiv-space) * 9);
+    --_grip-h: calc(var(--motiv-space) * 3);
+    --_crystal: polygon(0 50%, 20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%);
+
+    height: var(--_line);
+    min-width: var(--_hit);
+    margin-block: var(--_gutter);
+    cursor: row-resize;
+
+    &::before {
+      inset-block: calc(-1 * var(--_gutter));
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-materia-splitter:hover:not([data-dragging], :focus-visible) {
+      --_hi: color-mix(in oklch, var(--motiv-materia-glow) 70%, var(--motiv-color-surface));
+      --_mid: color-mix(in oklch, var(--motiv-materia-energy) 45%, var(--motiv-color-border));
+      --_halo: color-mix(in oklch, var(--motiv-materia-energy) 40%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-splitter::after {
+      transition: none;
+    }
+
+    .motiv-materia-splitter[data-dragging]::after {
+      scale: none;
+    }
+  }
+}

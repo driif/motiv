@@ -1,4 +1,4 @@
-export const styles = /** @type {const} */ (['kinetic', 'drawn', 'matrix', 'comic']);
+export const styles = /** @type {const} */ (['kinetic', 'drawn', 'matrix', 'comic', 'materia']);
 
 // Use-case groups, in sidebar order. Every category and style-specific section names one.
 export const groups = [
@@ -1813,6 +1813,464 @@ export const catalog = {
       demo: 'TradingCard',
       blurb:
         'A collectible card with front and back faces. It tilts toward a mouse pointer with a foil shine, and a flip toggle (flipLabel, unique when several cards share a page) turns it over to an orange back with gold rays. The hidden face is inert. Under reduced motion there is no tilt and the flip has no animation.',
+    },
+  ],
+  materia: [
+    {
+      id: 'button',
+      category: 'Button',
+      title: 'Button',
+      symbols: ['Button', 'buttonClassName'],
+      demo: 'Button',
+      blurb:
+        'Chipped gemstone tablets: turquoise and emerald by day, ember and garnet by night, each with its own cut corners. Hover wakes a glowing crack inside the stone, a press sinks the tablet into its setting. Outline is a marble or oak slab with carved lettering; ghost letters are cut straight into the ground. Links borrow the look. Medium is --motiv-field-height, the height of Select and TextField, and small is --motiv-control-height.',
+    },
+    {
+      id: 'icon-button',
+      category: 'IconButton',
+      title: 'IconButton & IconButtonGroup',
+      symbols: ['IconButton', 'IconButtonGroup'],
+      demo: 'IconButton',
+      blurb:
+        'Icon-only buttons named by their label: uneven stone seals with an engraved ring and a crystal chip set in the rim. Hover lights the icon with energy, a press sinks the seal. Size sm and xs (row height) shrink it; shape="round" makes a near-round disc; IconButtonGroup sets several flush in one carved slab.',
+    },
+    {
+      id: 'link',
+      category: 'Link',
+      title: 'Link',
+      symbols: ['Link'],
+      demo: 'Link',
+      blurb:
+        'Plain bold text over a thin mineral vein; hover or focus runs energy along the vein. External links open in a new tab and say so.',
+    },
+    {
+      id: 'card',
+      category: 'Card',
+      title: 'Card',
+      symbols: ['Card', 'CardHeader', 'CardBody', 'CardFooter'],
+      demo: 'Card',
+      blurb:
+        'A slab of marble or oak with unequal carved corners and a visible thickness along its foot. Outlined cards are cut into the ground instead of resting on it; subtle ones are thin polished inlays. An interactive card lifts and lights a crystal fracture across its corner. Use titleAs for the right heading level. Header actions wrap under the heading in a narrow card.',
+    },
+    {
+      id: 'relic-card',
+      category: null,
+      group: 'Data & layout',
+      title: 'RelicCard',
+      symbols: ['RelicCard'],
+      demo: 'RelicCard',
+      blurb:
+        'A card whose surface cracks back into one corner along a glowing fracture to reveal a second layer: marble over crystal, charred oak over embers. It opens on hover, when the card has keyboard focus, or when focus moves into the hidden layer. Screen readers always read both layers.',
+    },
+    {
+      id: 'badge',
+      category: 'Badge',
+      title: 'Badge',
+      symbols: ['Badge'],
+      demo: 'Badge',
+      blurb:
+        'A chipped mineral tag with a small faceted gem inlaid in the tone. Tone neutral, success, warning or danger; size sm or md.',
+    },
+    {
+      id: 'theme-toggle',
+      category: 'ThemeToggle',
+      title: 'ThemeToggle',
+      symbols: ['ThemeToggle'],
+      demo: 'ThemeToggle',
+      blurb:
+        'A celestial stone seal: a dial turns behind an engraved horizon, setting the crystal sun and raising the ember moon. Where the browser has View Transitions and motion is allowed, the new theme is revealed through a fracture. It reports clicks; your app sets data-theme. Leave out dark and it follows data-theme on the root, with the dial set by CSS before hydration.',
+    },
+    {
+      id: 'action-menu',
+      category: 'ActionMenu',
+      title: 'ActionMenu',
+      entry: '@driif/motiv/materia/action-menu',
+      symbols: ['ActionMenu'],
+      demo: 'ActionMenu',
+      blurb:
+        'A materia Button that opens a slab of carved strips; the highlighted strip rises and a vein of energy wakes along its edge. Icons, disabled reasons, submenus, a custom trigger and controlled open. Import it from @driif/motiv/materia/action-menu.',
+    },
+    {
+      id: 'split-button',
+      category: 'SplitButton',
+      title: 'SplitButton',
+      entry: '@driif/motiv/materia/action-menu',
+      symbols: ['SplitButton'],
+      demo: 'SplitButton',
+      blurb:
+        'Two tablets set edge to edge: the main action and a chevron half, joined by a dark seam that fills with energy while the menu of alternatives is open. Import it from @driif/motiv/materia/action-menu.',
+    },
+    {
+      id: 'text-field',
+      category: 'TextField',
+      title: 'TextField',
+      symbols: ['TextField'],
+      demo: 'TextField',
+      blurb:
+        'A labelled channel engraved into the ground, with carved unequal corners and a small Inter label. On focus the channel brightens and an energy vein draws itself along its floor. With aria-invalid (or a :user-invalid entry) a danger crack opens in the channel and the hint becomes the error, with a faceted "!" mark. The box is --motiv-field-height tall. labelPosition="hidden" keeps the label for screen readers and shrinks it to row height. type="color" sets a polished swatch into the channel.',
+    },
+    {
+      id: 'textarea',
+      category: 'Textarea',
+      title: 'Textarea',
+      symbols: ['Textarea'],
+      demo: 'Textarea',
+      blurb:
+        'A multi-line channel engraved like TextField. It grows up to maxRows, then scrolls. On focus a vein lights along its floor; an invalid entry cracks it and turns the hint into the error with a "!" mark.',
+    },
+    {
+      id: 'date-picker',
+      category: 'DatePicker',
+      title: 'DatePicker',
+      symbols: ['DatePicker'],
+      demo: 'DatePicker',
+      blurb:
+        'A native date or date-and-time field in the engraved TextField channel. The calendar button is a four-pointed star that turns on hover, and a small round seal clears the field. Values stay native strings.',
+    },
+    {
+      id: 'otp-input',
+      category: 'OtpInput',
+      title: 'OtpInput',
+      symbols: ['OtpInput'],
+      demo: 'OtpInput',
+      blurb:
+        'One-time-code digits in a row of small stone sockets, each cut a little differently, with EB Garamond numerals. Filled sockets hold a faint glow, and a paste fills them all. A correct code sends one pulse of light along the row; a wrong one cracks it in the danger colour.',
+    },
+    {
+      id: 'file-upload',
+      category: 'FileUpload',
+      title: 'FileUpload',
+      symbols: ['FileUpload', 'putFile'],
+      demo: 'FileUpload',
+      blurb:
+        'A carved basin under a Roman arch: click it or drop files on it, and light pools inside while a file is dragged over. Each file becomes a small slab tablet with a progress meter and cancel, retry and remove actions. Errors show behind a faceted "!" mark. Same props and putFile helper as the kinetic FileUpload.',
+    },
+    {
+      id: 'select',
+      category: 'Select',
+      title: 'Select',
+      symbols: ['Select'],
+      demo: 'Select',
+      blurb:
+        'A listbox with codes, hints and typeahead in a field carved into the stone; a vein of energy wakes along its foot on hover. The options open on a polished slab: the active strip is lit by a glowing vein, the picked one carries a small faceted gem. The popover escapes clipped containers. Use clearable to add a clear option. Same props as the comic Select.',
+    },
+    {
+      id: 'multi-select',
+      category: 'MultiSelect',
+      title: 'MultiSelect',
+      symbols: ['MultiSelect'],
+      demo: 'MultiSelect',
+      blurb:
+        'Search labels and hints and pick several options. Each pick rests in the carved field as a small chipped mineral tablet with its own remove cross; in the slab below, picked rows set a faceted gem in their socket. The panel stays open while you pick and closes when focus leaves. Same props as the kinetic MultiSelect.',
+    },
+    {
+      id: 'checkbox',
+      category: 'Checkbox',
+      title: 'Checkbox',
+      symbols: ['Checkbox'],
+      demo: 'Checkbox',
+      blurb:
+        'A native checkbox as a square socket sunk into the stone. Ticking it sets a faceted gem into the socket, glowing from within, with the check drawn in light. An indeterminate input shows a dash.',
+    },
+    {
+      id: 'radio',
+      category: 'Radio',
+      title: 'Radio & RadioGroup',
+      symbols: ['Radio', 'RadioGroup'],
+      demo: 'Radio',
+      blurb:
+        'One choice out of a few, each a round stone seal. The picked one holds a glowing cabochon that breathes slowly; reduced motion keeps it still. RadioGroup wraps the fieldset and a carved serif legend for you.',
+    },
+    {
+      id: 'switch',
+      category: 'Switch',
+      title: 'Switch',
+      symbols: ['Switch'],
+      demo: 'Switch',
+      blurb:
+        'An on/off switch: a channel carved into the stone with a pebble knob. Turning it on draws energy along the groove from the left, and the knob takes the light. Screen readers hear the switch state.',
+    },
+    {
+      id: 'slider',
+      category: 'Slider',
+      title: 'Slider',
+      symbols: ['Slider'],
+      demo: 'Slider',
+      blurb:
+        'A native range in a carved channel that a luminous mineral vein fills up to a chipped crystal thumb. The thumb glows on hover and sinks when grabbed. The reading is cut in large serif numerals, and marks sit under engraved measurement lines. Same props as the comic Slider.',
+    },
+    {
+      id: 'rune-scale',
+      category: null,
+      group: 'Selection',
+      title: 'RuneScale',
+      symbols: ['RuneScale'],
+      demo: 'RuneScale',
+      blurb:
+        'An intensity control made of twenty standing stones, each with its own silhouette and engraved rune. Lit runes draw themselves in crystal light (embers in dark) and the highest stone glows brightest. One slider: click, drag or touch across the stones, or use the arrows, PageUp/PageDown, Home and End. value or defaultValue, onValueChange, max, label, valueText.',
+    },
+    {
+      id: 'segmented-control',
+      category: 'SegmentedControl',
+      title: 'SegmentedControl',
+      symbols: ['SegmentedControl'],
+      demo: 'SegmentedControl',
+      blurb:
+        'Two to four views on one carved slab, parted by engraved grooves. The chosen segment rises out of the stone and glows from within, and its hint fades in below.',
+    },
+    {
+      id: 'chips',
+      category: 'Chips',
+      title: 'Chips',
+      symbols: ['Chips'],
+      demo: 'Chips',
+      blurb:
+        'Toggle chips for filtering a list: pebbles, each worn to its own shape. Picking one lights it from inside and sets a small gem, ticked in light. A summary line and a carved Clear sit below.',
+    },
+    {
+      id: 'inlay',
+      category: null,
+      group: 'Selection',
+      title: 'Inlay',
+      symbols: ['Inlay'],
+      demo: 'Inlay',
+      blurb:
+        'Assign items to named slots by setting faceted CSS crystals into round sockets. Drag a gem onto a socket or back to the tray, or lift it with Space and step through the tray and sockets with the arrows. A set socket lights its engraved ring and breathes with the energy colour; value and onChange are controlled, and a displaced gem swaps or returns to the tray.',
+    },
+    {
+      id: 'nav',
+      category: 'Nav',
+      title: 'Nav',
+      symbols: ['Nav'],
+      demo: 'Nav',
+      blurb:
+        'Sidebar navigation with the GlideNav props, the labels carved into the ground with no boxes. The current page gets a lit energy vein beside it with a small inlaid crystal, hover wakes a faint slab, and counts sit in engraved channels. Items with href render as links and need no onChange; attributes adds e.g. data-astro-prefetch.',
+    },
+    {
+      id: 'tabs',
+      category: 'Tabs',
+      title: 'Tabs',
+      symbols: ['Tabs'],
+      demo: 'Tabs',
+      blurb:
+        'Engraved serif tab labels above a fine groove, with the drawn Tabs props: each item carries its own panel, shown on a slab. A lit vein under the selected tab travels to the next one; arrow keys, Home and End move between tabs. With fill it stretches to a sized parent and scrolls the open panel.',
+    },
+    {
+      id: 'menu-button',
+      category: 'MenuButton',
+      title: 'MenuButton',
+      symbols: ['MenuButton'],
+      demo: 'MenuButton',
+      blurb:
+        'Three grooves carved into a small slab that cross into an X and fill with light when open; open, the slab sits pressed into its setting. You own the menu it opens.',
+    },
+    {
+      id: 'stepper',
+      category: 'Stepper',
+      title: 'Stepper',
+      symbols: ['Stepper'],
+      demo: 'Stepper',
+      blurb:
+        'Two engraved stone medallions joined by a carved channel that holds the number in EB Garamond. Each new value glows briefly, pushing past a limit shakes it, and hovering a medallion lights its rim. Arrow keys, Home and End work too. Same props as the kinetic Stepper.',
+    },
+    {
+      id: 'command-menu',
+      category: 'CommandMenu',
+      title: 'CommandMenu',
+      symbols: ['CommandMenu'],
+      demo: 'CommandMenu',
+      blurb:
+        'A search channel carved into the ground that opens a polished slab of commands. Each command is a strip; the active one sinks and lights a vein, and shortcuts sit on small stone keys. Arrow keys move, Escape closes, ⌘K / Ctrl K if you ask for it. Pass open and onOpenChange to control it; every controlled opening focuses the first command. A disabled command stays visible with its disabledReason but does not run; size="sm" makes a compact launcher.',
+    },
+    {
+      id: 'toast',
+      category: 'Toast',
+      title: 'Toast',
+      symbols: ['Toaster', 'toast', 'dismissToast'],
+      demo: 'Toast',
+      blurb:
+        'Small chipped tablets that slide in from the edge, each with a faceted tone gem (✓, i, !). A success sends one pulse of light along the top edge; an error opens an ember crack along the foot. toast() from any entry shows here; same props as the kinetic Toaster.',
+    },
+    {
+      id: 'confirm',
+      category: 'Confirm',
+      title: 'Confirm',
+      symbols: ['Confirm'],
+      demo: 'Confirm',
+      blurb:
+        'A thick carved slab rising over a dimmed, vignetted backdrop. The destructive action is a danger tablet that arms once the slug is typed. Same props as the kinetic Confirm.',
+    },
+    {
+      id: 'dialog',
+      category: 'Dialog',
+      title: 'Dialog',
+      symbols: ['Dialog'],
+      demo: 'Dialog',
+      blurb:
+        'Modal for free content: a thick slab with carved corners and visible thickness, its title engraved above a fine groove, over a dimmed, vignetted backdrop. Escape, the close seal or a backdrop click call onClose, and focus returns to the opener.',
+    },
+    {
+      id: 'notification-list',
+      category: 'NotificationList',
+      title: 'NotificationList',
+      symbols: ['NotificationList'],
+      demo: 'NotificationList',
+      blurb:
+        'A round stone seal with a carved bell that sways on hover; the count is a cut garnet that flares when it rises. It opens a slab of stacked thin tablets, each marked by a small glowing gem in its tone. Dismiss one or all, and focus moves to the next one.',
+    },
+    {
+      id: 'progress',
+      category: 'Progress',
+      title: 'Progress',
+      symbols: ['Progress'],
+      demo: 'Progress',
+      blurb:
+        'A mineral vein carved into the ground that fills with luminous energy, brightest at its tip, with the value in EB Garamond numerals. Without a value a soft light drifts along the vein. Recolour it with --motiv-progress-accent.',
+    },
+    {
+      id: 'astrolabe',
+      category: null,
+      group: 'Feedback',
+      title: 'Astrolabe',
+      symbols: ['Astrolabe'],
+      demo: 'Astrolabe',
+      blurb:
+        'A progress dial on a round plate: 60 engraved marks, a star map that turns with the value, and an energy arc with a four-pointed star at its tip around the percentage in EB Garamond. value and max; leave out value and a quarter arc orbits slowly. Size it with width.',
+    },
+    {
+      id: 'moon-phases',
+      category: null,
+      group: 'Feedback',
+      title: 'MoonPhases',
+      symbols: ['MoonPhases'],
+      demo: 'MoonPhases',
+      blurb:
+        'Progress as a row of moons waxing from crescent to full. Each moon lights up once progress reaches it, and the next one warms as progress nears. value, max, count (8) and label.',
+    },
+    {
+      id: 'orrery',
+      category: null,
+      group: 'Feedback',
+      title: 'Orrery',
+      symbols: ['Orrery'],
+      demo: 'Orrery',
+      blurb:
+        'A loading indicator: three bodies circle a glowing core on tilted elliptical orbits. It announces itself as a status with a hidden label ("Loading"). It stands still under reduced motion. Size it with width.',
+    },
+    {
+      id: 'tooltip',
+      category: 'Tooltip',
+      title: 'Tooltip',
+      symbols: ['Tooltip'],
+      demo: 'Tooltip',
+      blurb:
+        'A carved "i" in a socket sunk into the ground; its note rises as a thin polished slab with an engraved edge and a small chipped tip, on hover, focus or click. Escape puts it away. Same props as the drawn Tooltip.',
+    },
+    {
+      id: 'table',
+      category: 'Table',
+      title: 'Table & TableColumnsMenu',
+      symbols: ['Table', 'TableColumnsMenu'],
+      demo: 'Table',
+      blurb:
+        'A ledger carved on a marble or oak slab: a sticky EB Garamond header over an engraved rule, rows parted by hairline veins, faint light on the row under the pointer, and resizable columns whose seam fills with energy. A row holding a checked checkbox or radio glows along its left edge. TableColumnsMenu toggles columns from a slab that rises as it opens; its size sets its trigger button. Same props as the kinetic Table.',
+    },
+    {
+      id: 'data-table',
+      category: 'Table',
+      title: 'DataTable',
+      entry: '@driif/motiv/materia/data-table',
+      symbols: ['DataTable'],
+      demo: 'DataTable',
+      blurb:
+        'The carved materia Table for long lists: it mounts only the rows in view and keeps a focused row. Same columns as Table; import from @driif/motiv/materia/data-table.',
+    },
+    {
+      id: 'accordion',
+      category: 'Accordion',
+      title: 'Accordion',
+      symbols: ['Accordion'],
+      demo: 'Accordion',
+      blurb:
+        'Stacked stone tablets, each cut a little thicker or thinner. The open tablet lifts and parts along an engraved seam to reveal its panel, and its engraved chevron fills with light. One open at a time, or several with multiple. Same props as the kinetic Accordion.',
+    },
+    {
+      id: 'carousel',
+      category: 'Carousel',
+      title: 'Carousel',
+      symbols: ['Carousel'],
+      demo: 'Carousel',
+      blurb:
+        'Slides as slabs resting in a frame carved into the ground, gliding with a heavy, slow ease. The dots are small cut gems; the current one is set alight and breathes. Garamond 1/3 counter. Swipe, arrow keys, arrows or gems move it. Same props as the kinetic Carousel.',
+    },
+    {
+      id: 'splitter',
+      category: 'Splitter',
+      title: 'Splitter',
+      symbols: ['Splitter'],
+      demo: 'Splitter',
+      blurb:
+        'A seam carved between two panes with a small crystal set into it as the grip. The crystal wakes on hover and glows while dragged or focused. It previews while you drag, commits on release, and Escape cancels.',
+    },
+    {
+      id: 'sortable-list',
+      category: null,
+      group: 'Data & layout',
+      title: 'SortableList',
+      symbols: ['SortableList'],
+      demo: 'SortableList',
+      blurb:
+        'A reorderable stack of marble tablets (oak strips at night), each with an engraved three-groove grip. Drag a grip with mouse, touch or pen, or focus it and press Space to lift, arrows to move, Space to drop and Escape to cancel. The lifted tablet tilts and glows at its edge over an engraved drop slot, every step is announced politely, and onReorder gets the new array.',
+    },
+    {
+      id: 'board',
+      category: null,
+      group: 'Data & layout',
+      title: 'Board',
+      symbols: ['Board'],
+      demo: 'Board',
+      blurb:
+        'Kanban columns carved as arched Roman niches holding small slab cards. Drag cards within and between columns, or use the keyboard: Up and Down within a column, Left and Right to change column. A column under a card glows faintly, empty columns show an engraved emptyLabel, and onChange gets the new columns.',
+    },
+    {
+      id: 'divider',
+      category: null,
+      group: 'Data & layout',
+      title: 'Divider',
+      symbols: ['Divider'],
+      demo: 'Divider',
+      blurb:
+        'An engraved hr that fades at both ends, with a small faceted crystal set in a carved diamond. ornament={false} gives a plain line; orientation="vertical" stands it between inline items.',
+    },
+    {
+      id: 'eclipse',
+      category: null,
+      group: 'Data & layout',
+      title: 'Eclipse',
+      symbols: ['Eclipse'],
+      demo: 'Eclipse',
+      blurb:
+        'An illustration of a total eclipse over a star field, with a crystal corona by day and a fiery one by night. The corona brightens and a bead of light moves on the rim toward the pointer. Decorative and hidden from screen readers unless you give it a label.',
+    },
+    {
+      id: 'markdown',
+      category: 'Markdown',
+      title: 'Markdown',
+      entry: '@driif/motiv/materia/markdown',
+      symbols: ['Markdown'],
+      demo: 'Markdown',
+      blurb:
+        'Safe CommonMark prose set like an editorial page: carved EB Garamond headings, quotes as marble inlays with a lit vein, code cut into the slab, and an engraved rule with an inlaid crystal. Import from @driif/motiv/materia/markdown.',
+    },
+    {
+      id: 'markdown-editor',
+      category: 'MarkdownEditor',
+      title: 'MarkdownEditor',
+      entry: '@driif/motiv/materia/markdown',
+      symbols: ['MarkdownEditor'],
+      demo: 'MarkdownEditor',
+      blurb:
+        'The engraved materia Textarea with a live Markdown preview on a raised slab; follows form reset. Import from @driif/motiv/materia/markdown.',
     },
   ],
 };

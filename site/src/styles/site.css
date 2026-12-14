@@ -25,6 +25,30 @@
   src: url("/fonts/nunito-latin-wght.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/eb-garamond-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin-700.woff2") format("woff2");
+}
+
 *,
 ::before,
 ::after {
@@ -218,6 +242,44 @@
   --motiv-color-border: #7a6a62;
 }
 
+/* Carrara marble by day (the veins are materia.css's own texture), ember-lit oak by night. */
+.site-page[data-style="materia"] {
+  --site-title-font: "EB Garamond", Garamond, "Times New Roman", serif;
+  --site-title-weight: 400;
+  --site-materia-energy: #21e2ce;
+  --motiv-color-primary: #007a73;
+  --motiv-color-bg: #f5f7f5;
+  --motiv-color-surface: #fcfdfb;
+  --motiv-color-text: #103c40;
+  --motiv-color-border: #b4c9c5;
+
+  font-family: "Inter", system-ui, sans-serif;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='900'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0021 0.0043' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0.45 0 0 0 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.45 0 0 0 0 0.46 0.3 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  background-size: 1100px 900px;
+}
+
+[data-theme="dark"] .site-page[data-style="materia"] {
+  --site-materia-energy: #ff591c;
+  --motiv-color-primary: #f46a40;
+  --motiv-color-bg: #291b14;
+  --motiv-color-surface: #38251b;
+  --motiv-color-text: #f2e2cf;
+  --motiv-color-border: #5c4334;
+
+  background-image:
+    radial-gradient(80% 50% at 50% 110%, rgb(255 89 28 / 0.1), transparent 70%),
+    repeating-linear-gradient(
+      178deg,
+      rgb(0 0 0 / 0.07) 0 2px,
+      transparent 2px 7px,
+      rgb(255 220 190 / 0.02) 7px 8px,
+      transparent 8px 13px
+    );
+  background-size:
+    100% 100%,
+    100% 100%;
+}
+
 .site-top__mark:focus-visible,
 .site-view__anchor:focus-visible,
 .site-doc__link:focus-visible,
@@ -400,6 +462,28 @@
 
 [data-style="comic"] .site-kicker {
   color: var(--motiv-color-primary);
+}
+
+[data-style="materia"] .site-kicker {
+  color: var(--motiv-color-primary);
+  font-family: var(--site-title-font);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+[data-style="materia"] .site-hero__title,
+[data-style="materia"] .site-doc__title {
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7),
+    0 0 28px color-mix(in oklch, var(--site-materia-energy) 30%, transparent);
+}
+
+[data-theme="dark"] [data-style="materia"] .site-hero__title,
+[data-theme="dark"] [data-style="materia"] .site-doc__title {
+  text-shadow:
+    0 -1px 0 rgb(0 0 0 / 0.6),
+    0 0 28px color-mix(in oklch, var(--site-materia-energy) 35%, transparent);
 }
 
 .site-hero__lede {
@@ -609,7 +693,8 @@
 
 [data-style="drawn"] .site-nav__title,
 [data-style="matrix"] .site-nav__title,
-[data-style="comic"] .site-nav__title {
+[data-style="comic"] .site-nav__title,
+[data-style="materia"] .site-nav__title {
   color: var(--motiv-color-primary);
 }
 
@@ -759,6 +844,14 @@
 [data-style="drawn"] .site-view__panel,
 [data-style="matrix"] .site-view__panel {
   border-style: dashed;
+}
+
+[data-style="materia"] .site-view__panel {
+  border-color: color-mix(in oklch, var(--motiv-color-border) 70%, transparent);
+  border-radius: 10px 26px 14px 32px / 24px 12px 28px 14px;
+  box-shadow:
+    0 3px 0 color-mix(in oklch, var(--motiv-color-text) 14%, transparent),
+    0 24px 44px -22px color-mix(in oklch, var(--motiv-color-text) 40%, transparent);
 }
 
 [data-style="comic"] .site-view__panel {
@@ -975,6 +1068,13 @@
   font-weight: 400;
   letter-spacing: 0.03em;
   line-height: 1;
+}
+
+.site-choose__card[data-style="materia"] .motiv-card__title {
+  font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.05;
 }
 
 .site-choose__card[data-style="matrix"] .motiv-card__title {

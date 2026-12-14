@@ -26,7 +26,7 @@ import { type MouseEvent, useState } from 'react';
 
 const stats = [
   { value: '38', label: 'categories', note: 'in every style' },
-  { value: '4', label: 'styles', note: 'one API' },
+  { value: '5', label: 'styles', note: 'one API' },
   { value: '0', label: 'providers', note: 'needed at runtime' },
   { value: 'SSR', label: 'safe', note: 'Astro and React' },
 ];
@@ -40,6 +40,11 @@ const styles = [
     from: '@driif/motiv/matrix',
   },
   { id: 'comic', pitch: 'Ink outlines, halftone dots and POW!', from: '@driif/motiv/comic' },
+  {
+    id: 'materia',
+    pitch: 'Carved marble by day, ember-lit oak by night.',
+    from: '@driif/motiv/materia',
+  },
 ];
 
 type Row = { name: string; detail: string };
@@ -66,6 +71,7 @@ const stylesheets: Row[] = [
   { name: 'drawn.css', detail: 'drawn: tokens, base and components' },
   { name: 'matrix.css', detail: 'matrix: tokens, base and components' },
   { name: 'comic.css', detail: 'comic: tokens, base, fonts and components' },
+  { name: 'materia.css', detail: 'Materia components, tokens, base and fonts' },
   { name: 'tokens.css', detail: 'Only the --motiv-* tokens' },
   { name: 'base.css', detail: 'Only the base element styles' },
 ];
@@ -154,6 +160,7 @@ const looks = [
   { value: 'kinetic', label: 'Kinetic' },
   { value: 'drawn', label: 'Drawn' },
   { value: 'matrix', label: 'Matrix' },
+  { value: 'materia', label: 'Materia' },
 ];
 
 const sizes = [
@@ -189,7 +196,7 @@ export function Overview() {
         </Burst>
         <h1 className="cm-ov__title">motiv</h1>
         <p className="cm-ov__tagline">
-          React components with plain, themeable CSS — in four styles.
+          React components with plain, themeable CSS — in five styles.
         </p>
         <div className="cm-row">
           {/* biome-ignore lint/a11y/useValidAnchor: a real #start link that scrolls inside the preview frame */}
@@ -212,7 +219,7 @@ export function Overview() {
 
       <section className="cm-ov__section" aria-labelledby="ov-styles">
         <h2 id="ov-styles" className="cm-ov__heading">
-          Four styles, one API
+          Five styles, one API
         </h2>
         <ul className="cm-ov__grid">
           {styles.map((s) => (
@@ -390,7 +397,7 @@ export function Overview() {
           className="cm-ov__cta-head"
           titleAs="h2"
           title={<span id="ov-cta">Ready to ink your app?</span>}
-          description="Thirty-eight categories, four styles, one install."
+          description="Thirty-eight categories, five styles, one install."
         />
         <CardBody>
           <Button

@@ -1,0 +1,292 @@
+@layer motiv.components {
+  .motiv-materia-toast-stack {
+    position: fixed;
+    z-index: 1000;
+    right: calc(var(--motiv-space) * 4);
+    bottom: calc(var(--motiv-space) * 4);
+    width: min(calc(var(--motiv-space) * 96), calc(100% - var(--motiv-space) * 8));
+    pointer-events: none;
+    color: var(--motiv-toast-color, var(--motiv-color-text));
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-sm);
+    line-height: var(--motiv-line-height);
+  }
+
+  /* Padding leaves room for the cast shadows. */
+  .motiv-materia-toast-stack__list {
+    box-sizing: border-box;
+    display: grid;
+    gap: calc(var(--motiv-space) * 3);
+    max-height: calc(100dvh - var(--motiv-space) * 8);
+    margin: 0;
+    padding: calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 4);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    list-style: none;
+    pointer-events: auto;
+  }
+
+  .motiv-materia-toast-stack__list:empty {
+    display: none;
+  }
+
+  /* A small chipped tablet sliding in from the edge: the material sits in the clipped ::before,
+     the tone's energy (a travelling pulse, an ember crack) in ::after. */
+  .motiv-materia-toast {
+    --_tone: color-mix(in oklch, var(--motiv-color-text) 75%, var(--motiv-color-bg));
+    --_tag: "i";
+    --_cast: color-mix(in oklch, var(--motiv-shadow-color) 28%, transparent);
+    /* Invalid while --motiv-toast-radius is unset, so the chipped cut is the fallback. */
+    --_round: inset(0 round var(--motiv-toast-radius));
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--motiv-space) * 3);
+    padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 3)
+      calc(var(--motiv-space) * 3.5);
+    filter: drop-shadow(0 2px 2px var(--_cast)) drop-shadow(0 10px 14px var(--_cast));
+    opacity: 1;
+    transform: none;
+    transition-property: opacity, transform;
+    transition-duration: calc(var(--motiv-duration) * 1.5);
+    transition-timing-function: var(--motiv-ease);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      clip-path: var(--_round, var(--motiv-materia-cut));
+      background-color: var(--motiv-toast-bg, var(--motiv-color-surface));
+      background-image: var(--motiv-materia-slab);
+      background-size: var(--motiv-materia-slab-size);
+      box-shadow:
+        inset 0 1px 0 var(--motiv-materia-highlight),
+        inset 0 -3px 0 color-mix(in oklch, var(--motiv-shadow-color) 14%, transparent),
+        inset 0 0 0 var(--motiv-materia-line)
+        var(
+          --motiv-toast-border-color,
+          color-mix(in oklch, var(--motiv-color-border) 40%, transparent)
+        );
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @starting-style {
+      opacity: 0;
+      transform: translateX(calc(var(--motiv-space) * 10));
+    }
+  }
+
+  /* Success: one pulse of light travels along the tablet's upper edge. */
+  .motiv-materia-toast--success {
+    --_tone: var(--motiv-color-success);
+    --_tag: "✓";
+
+    &::after {
+      inset: 0 calc(var(--motiv-space) * 3) auto;
+      height: calc(var(--motiv-materia-line) * 2);
+      background:
+        linear-gradient(
+          90deg,
+          transparent 35%,
+          var(--motiv-materia-glow) 47%,
+          var(--motiv-materia-rare) 53%,
+          transparent 65%
+        )
+        0 0 / 300% 100% no-repeat;
+      background-position: 150% 0;
+      filter: drop-shadow(0 0 3px var(--motiv-materia-glow));
+      animation: motiv-materia-toast-pulse calc(var(--motiv-duration) * 6) var(--motiv-ease)
+        var(--motiv-duration) both;
+    }
+  }
+
+  /* Error: an ember crack opens along the tablet's foot. */
+  .motiv-materia-toast--error {
+    --_tone: var(--motiv-color-danger);
+    --_tag: "!";
+
+    &::after {
+      right: 8%;
+      bottom: calc(var(--motiv-space) * 0.5);
+      left: 32%;
+      height: calc(var(--motiv-space) * 3);
+      background: var(--_tone);
+      mask: var(--motiv-materia-fissure) center / 100% 100% no-repeat;
+      opacity: 0.55;
+    }
+  }
+
+  .motiv-materia-toast[data-exiting] {
+    opacity: 0;
+    transform: translateX(calc(var(--motiv-space) * 10));
+    pointer-events: none;
+  }
+
+  /* A small faceted gem set into the tablet, tinted by the tone, its sign cut into it. */
+  .motiv-materia-toast__tag {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--motiv-control-height);
+    aspect-ratio: 1;
+    margin-top: calc(var(--motiv-space) * 0.25);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--motiv-color-on-primary);
+    background:
+      radial-gradient(
+        circle at 32% 28%,
+        color-mix(in oklch, var(--motiv-materia-highlight) 80%, transparent),
+        transparent 45%
+      ),
+      conic-gradient(
+        from 20deg,
+        var(--_tone),
+        color-mix(in oklch, var(--_tone), var(--motiv-materia-deep) 35%) 25%,
+        var(--_tone) 50%,
+        color-mix(in oklch, var(--_tone), var(--motiv-materia-glow) 30%) 75%,
+        var(--_tone)
+      );
+    clip-path: polygon(50% 0, 100% 30%, 88% 86%, 50% 100%, 12% 86%, 0 30%);
+
+    &::before {
+      content: var(--_tag);
+    }
+  }
+
+  .motiv-materia-toast__content {
+    flex: 1;
+    min-width: 0;
+    padding-block: calc(var(--motiv-space) * 0.5);
+    overflow-wrap: anywhere;
+  }
+
+  .motiv-materia-toast__title {
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-weight: 400;
+    line-height: 1.2;
+    text-shadow: var(--motiv-materia-engrave);
+  }
+
+  .motiv-materia-toast__description {
+    margin-top: calc(var(--motiv-space) * 0.5);
+    color: var(--motiv-color-text-muted);
+  }
+
+  /* A smaller raised tablet of the same stone. */
+  .motiv-materia-toast__action {
+    margin-top: calc(var(--motiv-space) * 2);
+    padding: calc(var(--motiv-space) * 1) calc(var(--motiv-space) * 3);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size);
+    font-weight: 700;
+    text-align: start;
+    color: var(--motiv-color-on-primary);
+    background: var(--motiv-color-primary);
+    border: 0;
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow: var(--motiv-materia-depth-1);
+    cursor: pointer;
+    transition:
+      transform var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+  }
+
+  .motiv-materia-toast__dismiss {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--motiv-control-height);
+    height: var(--motiv-control-height);
+    padding: 0;
+    color: var(--motiv-toast-color, var(--motiv-color-text));
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    & > svg {
+      width: var(--motiv-icon-size-sm);
+      height: var(--motiv-icon-size-sm);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+  }
+
+  .motiv-materia-toast__action,
+  .motiv-materia-toast__dismiss {
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+    }
+
+    &:active {
+      box-shadow: var(--motiv-materia-inset);
+      transform: translateY(1px);
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-materia-toast__action:hover:not(:active) {
+      box-shadow:
+        var(--motiv-materia-depth-2),
+        0 0 10px color-mix(in oklch, var(--motiv-materia-energy) 30%, transparent);
+      transform: translateY(-1px);
+    }
+
+    .motiv-materia-toast__dismiss:hover:not(:active) {
+      box-shadow: var(--motiv-materia-inset);
+    }
+  }
+
+  @keyframes motiv-materia-toast-pulse {
+    from {
+      background-position: 150% 0;
+      opacity: 1;
+    }
+    to {
+      background-position: -50% 0;
+      opacity: 0;
+    }
+  }
+
+  /* The li keeps its transition at 0s so the exit timer still reads a duration and completes. */
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-toast,
+    .motiv-materia-toast[data-exiting] {
+      transition-duration: 0s;
+      transform: none;
+    }
+
+    .motiv-materia-toast--success::after {
+      animation: none;
+      opacity: 0;
+    }
+
+    .motiv-materia-toast__action,
+    .motiv-materia-toast__dismiss {
+      transition: none;
+
+      &:is(:hover, :active) {
+        transform: none;
+      }
+    }
+  }
+}

@@ -34,6 +34,11 @@ const styles = [
   { id: 'drawn', entry: '@driif/motiv/drawn', pitch: 'Hand-drawn strokes, wobbly ink and paper.' },
   { id: 'matrix', entry: '@driif/motiv/matrix', pitch: 'Terminal green, monospace and scanlines.' },
   { id: 'comic', entry: '@driif/motiv/comic', pitch: 'Halftone panels, bold outlines and bursts.' },
+  {
+    id: 'materia',
+    entry: '@driif/motiv/materia',
+    pitch: 'Carved marble by day, ember-lit oak by night.',
+  },
 ];
 
 type Row = { name: string; what: string };
@@ -55,6 +60,7 @@ const stylesheets: Row[] = [
   { name: 'drawn.css', what: 'Tokens, base and the drawn components' },
   { name: 'matrix.css', what: 'Tokens, base and the matrix components' },
   { name: 'comic.css', what: 'Tokens, base and the comic components' },
+  { name: 'materia.css', what: 'Materia components, tokens, base and fonts' },
   { name: 'tokens.css', what: 'Only the --motiv-* tokens, light and dark' },
   { name: 'base.css', what: 'Only the base element styles' },
 ];
@@ -170,7 +176,7 @@ export function Overview() {
             motiv
           </h1>
           <p className="ex-over__tagline">
-            React components with plain, themeable CSS — in four styles.
+            React components with plain, themeable CSS — in five styles.
           </p>
           <div className="ex-over__actions">
             {/* biome-ignore lint/a11y/useValidAnchor: a real #start link that scrolls inside the preview frame */}
@@ -187,7 +193,7 @@ export function Overview() {
               <p>categories in every style</p>
             </Card>
             <Card as="li" padding="sm">
-              <p className="ex-over__figure">4</p>
+              <p className="ex-over__figure">5</p>
               <p>styles</p>
             </Card>
             <Card as="li" padding="sm">
@@ -206,7 +212,7 @@ export function Overview() {
         </section>
 
         <section className="ex-over__section" aria-labelledby="ex-over-styles">
-          <h2 id="ex-over-styles">Four styles</h2>
+          <h2 id="ex-over-styles">Five styles</h2>
           <ul className="ex-over__grid ex-over__styles">
             {styles.map((item) => (
               <Card
@@ -387,7 +393,7 @@ export function Overview() {
           <CardHeader
             title="Sketch your next screen"
             titleAs="h2"
-            description="One install, four styles, zero providers."
+            description="One install, five styles, zero providers."
           />
           <CardFooter>
             <InkSplatterButton

@@ -31,6 +31,10 @@
       "types": "./dist/comic/index.d.ts",
       "default": "./dist/comic/index.js"
     },
+    "./materia": {
+      "types": "./dist/materia/index.d.ts",
+      "default": "./dist/materia/index.js"
+    },
     "./action-menu": {
       "types": "./dist/action-menu/index.d.ts",
       "default": "./dist/action-menu/index.js"
@@ -79,12 +83,25 @@
       "types": "./dist/comic/data-table/index.d.ts",
       "default": "./dist/comic/data-table/index.js"
     },
+    "./materia/action-menu": {
+      "types": "./dist/materia/action-menu/index.d.ts",
+      "default": "./dist/materia/action-menu/index.js"
+    },
+    "./materia/markdown": {
+      "types": "./dist/materia/markdown/index.d.ts",
+      "default": "./dist/materia/markdown/index.js"
+    },
+    "./materia/data-table": {
+      "types": "./dist/materia/data-table/index.d.ts",
+      "default": "./dist/materia/data-table/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
     "./drawn.css": "./dist/drawn.css",
     "./matrix.css": "./dist/matrix.css",
     "./comic.css": "./dist/comic.css",
+    "./materia.css": "./dist/materia.css",
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -94,7 +111,7 @@
     "test": "vitest run",
     "bench": "vitest bench --run --reporter=verbose",
     "build": "tsdown && node scripts/build-css.mjs",
-    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css base.css drawn.css matrix.css comic.css && node scripts/check-treeshake.mjs && node scripts/check-size.mjs",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css base.css drawn.css matrix.css comic.css materia.css && node scripts/check-treeshake.mjs && node scripts/check-size.mjs",
     "check:site": "node scripts/check-site.mjs",
     "typecheck:site": "tsc -p site --noEmit",
     "build:site": "pnpm --filter motiv-site build",

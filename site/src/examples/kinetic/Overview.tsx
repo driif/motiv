@@ -48,6 +48,12 @@ const styles = [
     entry: '@driif/motiv/comic',
     css: 'comic.css',
   },
+  {
+    id: 'materia',
+    pitch: 'Carved marble by day, ember-lit oak by night.',
+    entry: '@driif/motiv/materia',
+    css: 'materia.css',
+  },
 ];
 
 type Style = (typeof styles)[number];
@@ -74,6 +80,7 @@ const cssFiles = [
   { file: 'drawn.css', what: 'Drawn components, tokens and base' },
   { file: 'matrix.css', what: 'Matrix components, tokens and base' },
   { file: 'comic.css', what: 'Comic components, tokens and base' },
+  { file: 'materia.css', what: 'Materia components, tokens, base and fonts' },
   { file: 'tokens.css', what: 'Only the --motiv-* custom properties' },
   { file: 'base.css', what: 'Only the base element styles' },
 ];
@@ -160,7 +167,7 @@ export function Overview() {
         <Badge tone="success">React 19 · plain CSS</Badge>
         <h1 className="ex-ov__brand">motiv</h1>
         <p className="ex-ov__tagline">
-          React components with plain, themeable CSS — in four styles.
+          React components with plain, themeable CSS — in five styles.
         </p>
         <div className="ex-ov__actions">
           {/* biome-ignore lint/a11y/useValidAnchor: a real #start link that scrolls inside the preview frame */}
@@ -174,7 +181,7 @@ export function Overview() {
         <ul className="ex-ov__stats">
           {[
             { value: 38, label: 'categories in every style' },
-            { value: 4, label: 'styles' },
+            { value: 5, label: 'styles' },
             { value: 0, label: 'runtime providers' },
           ].map((stat) => (
             <Card as="li" padding="sm" key={stat.label} className="ex-ov__stat">
@@ -196,7 +203,7 @@ export function Overview() {
 
       <section className="ex-ov__section" aria-labelledby="ex-ov-styles">
         <h2 id="ex-ov-styles" className="ex-ov__title">
-          Four styles, one API
+          Five styles, one API
         </h2>
         <ul className="ex-ov__grid">
           {styles.map((s) => (
@@ -393,7 +400,7 @@ export function Overview() {
           <h2 id="ex-ov-cta" className="ex-ov__title">
             Ship your next screen with motiv
           </h2>
-          <p className="ex-muted">One install, four looks, zero providers.</p>
+          <p className="ex-muted">One install, five looks, zero providers.</p>
         </div>
         <MagneticButton
           onClick={() => {

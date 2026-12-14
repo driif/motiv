@@ -42,6 +42,13 @@ import { Markdown as DrawnMarkdown, MarkdownEditor as DrawnMarkdownEditor } from
 import * as K from './index';
 import { Button, Card, CardBody, CardHeader } from './index';
 import { Markdown, MarkdownEditor } from './markdown';
+import * as Mt from './materia';
+import * as MtA from './materia/action-menu';
+import { DataTable as MateriaDataTable } from './materia/data-table';
+import {
+  Markdown as MateriaMarkdown,
+  MarkdownEditor as MateriaMarkdownEditor,
+} from './materia/markdown';
 import * as M from './matrix';
 import {
   ActionMenu as MatrixActionMenu,
@@ -940,5 +947,184 @@ describe('comic components', () => {
     expect(html).toContain('motiv-comic-trading-card__face--back" inert=""');
     expect(html).toContain('aria-pressed="false"');
     expect(html).toContain('motiv-comic-textarea__label');
+  });
+});
+
+describe('materia components', () => {
+  it('renders actions without a DOM', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <Mt.Card interactive>
+          <Mt.CardHeader title="Specimen" actions={<Mt.Badge>New</Mt.Badge>} />
+          <Mt.CardBody>
+            <Mt.Button loading>Go</Mt.Button>
+          </Mt.CardBody>
+        </Mt.Card>
+        <Mt.IconButton icon="✎" label="Edit" />
+        <Mt.ThemeToggle onToggle={() => {}} />
+        <Mt.Tooltip content="x" />
+        <MtA.SplitButton items={[{ label: 'Copy', onSelect() {} }]}>Save</MtA.SplitButton>
+      </>,
+    );
+    expect(html).toContain('motiv-materia-btn__spinner');
+    expect(html).toContain('motiv-materia-badge--neutral');
+    expect(html).toContain('motiv-materia-icon-button');
+    expect(html).toContain('motiv-materia-theme-toggle__dial');
+    expect(html).not.toContain('aria-pressed');
+    expect(html).toContain('motiv-materia-tip__note');
+    expect(html).toContain('motiv-materia-split-button');
+  });
+
+  it('renders the form fields and the markdown subpath without a DOM', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <Mt.TextField label="Name" />
+        <Mt.Textarea label="Message" />
+        <Mt.DatePicker label="Due" defaultValue="2026-10-25" />
+        <Mt.OtpInput label="Code" value="12" onChange={() => {}} />
+        <Mt.FileUpload upload={async () => {}} />
+        <MateriaMarkdown>{'> Quote'}</MateriaMarkdown>
+        <MateriaMarkdownEditor defaultValue="# Hi" />
+      </>,
+    );
+    expect(html).toContain('motiv-materia-text-field__channel');
+    expect(html).toContain('motiv-materia-date-picker__clear');
+    expect(html).toContain('motiv-materia-otp__box');
+    expect(html).toContain('motiv-materia-file-upload__niche');
+    expect(html).toContain('motiv-materia-textarea__input');
+  });
+
+  it('renders selection controls without a DOM', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <Mt.Select
+          label="Instrument"
+          options={[{ value: 'r', label: 'Refractor' }]}
+          value="r"
+          onChange={() => {}}
+        />
+        <Mt.MultiSelect
+          label="Minerals"
+          options={[{ value: 'q', label: 'Quartz' }]}
+          value={['q']}
+          onChange={() => {}}
+        />
+        <Mt.Checkbox label="Log" defaultChecked />
+        <Mt.RadioGroup
+          name="s"
+          legend="Stone"
+          options={[{ value: 'm', label: 'Marble' }]}
+          value="m"
+          onChange={() => {}}
+        />
+        <Mt.Switch checked onChange={() => {}} label="Tracking" />
+        <Mt.Slider value={40} onChange={() => {}} label="Exposure" marks={[0, 100]} />
+        <Mt.SegmentedControl
+          label="Window"
+          options={[
+            { value: 'a', label: 'A', hint: 'Hint A' },
+            { value: 'b', label: 'B' },
+          ]}
+          value="a"
+          onChange={() => {}}
+        />
+        <Mt.Chips
+          label="Minerals"
+          options={[{ value: 'q', label: 'Quartz' }]}
+          value={['q']}
+          onChange={() => {}}
+        />
+        <Mt.RuneScale defaultValue={4} />
+        <Mt.Inlay
+          gems={[{ id: 'g', label: 'G' }]}
+          sockets={[{ id: 's', label: 'S' }]}
+          value={{ s: 'g' }}
+          onChange={() => {}}
+        />
+      </>,
+    );
+    expect(html).toContain('motiv-materia-select__trigger');
+    expect(html).toContain('motiv-materia-multi-select__chip');
+    expect(html).toContain('motiv-materia-checkbox__box');
+    expect(html).toContain('motiv-materia-radio__dot');
+    expect(html).toContain('role="switch"');
+    expect(html).toContain('motiv-materia-slider__bar');
+    expect(html).toContain('role="radiogroup"');
+    expect(html).toContain('motiv-materia-chips__chip');
+    expect(html).toContain('motiv-materia-rune-scale');
+    expect(html).toContain('motiv-materia-inlay__crystal--0');
+  });
+
+  it('renders navigation and feedback without a DOM', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <Mt.Nav label="Collection" items={[{ id: 'a', label: 'Specimens', count: 3 }]} value="a" />
+        <Mt.Tabs
+          label="Survey"
+          items={[{ value: 'a', label: 'Ice', panel: 'Panel' }]}
+          value="a"
+          onChange={() => {}}
+        />
+        <Mt.Stepper label="Cores" value={2} onChange={() => {}} />
+        <Mt.CommandMenu commands={[{ id: 'n', label: 'Log', onSelect: () => {} }]} hotkey />
+        <Mt.Toaster />
+        <Mt.Dialog open={false} title="Edit" onClose={() => {}} />
+        <Mt.Confirm open={false} title="Delete?" onConfirm={() => {}} onCancel={() => {}} />
+        <Mt.NotificationList
+          items={[{ id: 'n', title: 'Hi', time: 'now' }]}
+          onDismiss={() => {}}
+          onDismissAll={() => {}}
+        />
+        <Mt.Astrolabe value={40} />
+        <Mt.MoonPhases value={40} />
+        <Mt.Orrery />
+      </>,
+    );
+    expect(html).toContain('motiv-materia-nav__vein');
+    expect(html).toContain('motiv-materia-tabs__tab');
+    expect(html).toContain('motiv-materia-stepper__digits');
+    expect(html).toContain('motiv-materia-command-menu__launcher');
+    expect(html).toContain('motiv-materia-toast-stack');
+    expect(html).toContain('motiv-materia-dialog');
+    expect(html).toContain('motiv-materia-confirm');
+    expect(html).toContain('motiv-materia-bell');
+    expect(html).toContain('motiv-materia-astrolabe');
+    expect(html).toContain('motiv-materia-moon-phases');
+    expect(html).toContain('motiv-materia-orrery');
+  });
+
+  it('renders data, layout and drag and drop without a DOM', () => {
+    const columns = [{ id: 'id', label: 'No.', cell: (r: { id: number }) => r.id }];
+    const html = renderToStaticMarkup(
+      <>
+        <Mt.Accordion items={[{ id: 'a', title: 'Q', content: 'A' }]} defaultOpen={['a']} />
+        <Mt.Carousel label="Plans" slides={[{ id: 'a', label: 'A', content: 'A' }]} />
+        <Mt.Table caption="Rows" rows={[{ id: 1 }]} getRowKey={(r) => r.id} columns={columns} />
+        <MateriaDataTable
+          caption="Rows"
+          rows={[{ id: 1 }]}
+          getRowKey={(r) => r.id}
+          columns={columns}
+        />
+        <Mt.Splitter label="Width" value={200} min={100} max={400} onChange={() => {}} />
+        <Mt.Progress value={40} label="Upload" />
+        <Mt.RelicCard beneath="b">a</Mt.RelicCard>
+        <Mt.Divider />
+        <Mt.Eclipse />
+        <Mt.SortableList aria-label="Plan" items={[{ id: 'a', label: 'A' }]} onReorder={() => {}} />
+        <Mt.Board columns={[{ id: 'c', title: 'C', items: [] }]} onChange={() => {}} />
+      </>,
+    );
+    expect(html).toContain('motiv-materia-accordion__panel');
+    expect(html).toContain('motiv-materia-carousel__dot');
+    expect(html).toContain('motiv-materia-table__header');
+    expect(html).toContain('motiv-data-table');
+    expect(html).toContain('motiv-materia-splitter--vertical');
+    expect(html).toContain('motiv-materia-progress__fill');
+    expect(html).toContain('motiv-materia-relic-card');
+    expect(html).toContain('motiv-materia-divider');
+    expect(html).toContain('motiv-materia-eclipse');
+    expect(html).toContain('motiv-materia-sortable__handle');
+    expect(html).toContain('motiv-materia-board__empty');
   });
 });

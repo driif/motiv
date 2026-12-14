@@ -1,17 +1,24 @@
 ---
 import comicCss from '@driif/motiv/comic.css?url';
 import drawnCss from '@driif/motiv/drawn.css?url';
+import materiaCss from '@driif/motiv/materia.css?url';
 import matrixCss from '@driif/motiv/matrix.css?url';
 import kineticCss from '@driif/motiv/styles.css?url';
 
 interface Props {
   title: string;
-  style?: 'kinetic' | 'matrix' | 'drawn' | 'comic';
+  style?: 'kinetic' | 'matrix' | 'drawn' | 'comic' | 'materia';
   showcase?: boolean;
 }
 
 const { title, style = 'kinetic', showcase = false } = Astro.props;
-const css = { kinetic: kineticCss, matrix: matrixCss, drawn: drawnCss, comic: comicCss }[style];
+const css = {
+  kinetic: kineticCss,
+  matrix: matrixCss,
+  drawn: drawnCss,
+  comic: comicCss,
+  materia: materiaCss,
+}[style];
 ---
 
 <!doctype html>
@@ -40,7 +47,7 @@ const css = { kinetic: kineticCss, matrix: matrixCss, drawn: drawnCss, comic: co
         margin: 0;
         padding: 1rem;
         box-sizing: border-box;
-        background: var(--motiv-color-bg);
+        background-color: var(--motiv-color-bg);
         color: var(--motiv-color-text);
         font-family: var(--motiv-font-body);
       }
@@ -293,6 +300,75 @@ const css = { kinetic: kineticCss, matrix: matrixCss, drawn: drawnCss, comic: co
         justify-content: space-between;
       }
 
+      .site-observatory {
+        display: grid;
+        gap: 2rem;
+        padding: 0.5rem 0.5rem 2rem;
+      }
+
+      .site-observatory__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .site-observatory__brand {
+        margin: 0;
+        font-family: var(--motiv-font-title);
+        font-size: 1.6rem;
+        font-style: italic;
+        line-height: 1;
+      }
+
+      .site-observatory__hero {
+        display: grid;
+        grid-template-columns: minmax(12rem, 22rem) minmax(0, 1fr);
+        align-items: center;
+        gap: 2rem 3rem;
+      }
+
+      .site-observatory__eclipse {
+        width: 100%;
+      }
+
+      .site-observatory__lede {
+        display: grid;
+        justify-items: start;
+        gap: 1rem;
+        max-width: 34rem;
+      }
+
+      .site-observatory__title {
+        margin: 0;
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+        line-height: 1;
+      }
+
+      .site-observatory__text {
+        margin: 0;
+        color: var(--motiv-color-text-muted);
+      }
+
+      .site-observatory__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+        align-items: start;
+        gap: 1.75rem;
+      }
+
+      .site-observatory__exposure {
+        display: grid;
+        justify-items: center;
+        gap: 1.5rem;
+      }
+
+      @media (max-width: 40rem) {
+        .site-observatory__hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
       .site-console {
         display: grid;
         grid-template-columns: 15rem minmax(0, 1fr);
@@ -358,7 +434,7 @@ const css = { kinetic: kineticCss, matrix: matrixCss, drawn: drawnCss, comic: co
       }
     </style>
   </head>
-  <body>
+  <body class:list={{ 'motiv-materia-ground': style === 'materia' }}>
     <main class:list={{ 'preview-demo': !showcase }}><slot /></main>
     <script>
       addEventListener('storage', (event) => {

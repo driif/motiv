@@ -193,32 +193,33 @@ A component token overrides every variant at once: `--motiv-button-bg` fills pri
 danger, outline and ghost buttons alike. The one exception is `--motiv-button-outline-border-color`,
 which overrides the outline variant only. Hover fills and borders derive from the overridden `-bg`
 and `-border-color` unless `-bg-hover` or `-border-color-hover` is set. Drawn's sketched corners,
-matrix's square ones and comic's hand-cut ones are only the `-radius` fallbacks, so setting a
-radius replaces them.
+matrix's square ones, comic's hand-cut ones and materia's chipped and carved ones are only the
+`-radius` fallbacks, so setting a radius replaces them.
 
 Unless stated otherwise, kinetic components are named first, then drawn (`@driif/motiv/drawn`), then
-matrix (`@driif/motiv/matrix`), then comic (`@driif/motiv/comic`). ✓ means the style reads the
+matrix (`@driif/motiv/matrix`), then comic (`@driif/motiv/comic`), then materia
+(`@driif/motiv/materia`). ✓ means the style reads the
 token, — means its components have no such property.
 
 ### Button
 
 Read by `Button`, `MagneticButton`, `MorphSubmitButton` · drawn `Button`, `InkSplatterButton`,
-`HoldToConfirmButton` · matrix `Button`, `ScanButton` · comic `Button`. The flavored buttons read only the fill,
+`HoldToConfirmButton` · matrix `Button`, `ScanButton` · comic `Button` · materia `Button`. The flavored buttons read only the fill,
 color, border and radius tokens; their size is part of the effect.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-button-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-bg-hover` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-outline-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-border-color-hover` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-border-width` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-height` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-px` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-button-font` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-button-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-bg-hover` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-outline-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-border-color-hover` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-border-width` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-height` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-px` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-button-font` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 `--motiv-button-outline-border-color` paints the border of outline `Button`s only and falls back to
 `--motiv-button-border-color`. Their hover border follows it unless
@@ -233,30 +234,30 @@ color, border and radius tokens; their size is part of the effect.
 ### IconButton
 
 Read by `IconButton`, `LikeButton`, `BellButton`, `MuteToggle`, `BadgeButton` · drawn
-`IconButton` · matrix `IconButton` · comic `IconButton`.
+`IconButton` · matrix `IconButton` · comic `IconButton` · materia `IconButton`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-icon-button-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-icon-button-bg-hover` | ✓ | — | ✓ | ✓ |
-| `--motiv-icon-button-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-icon-button-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-icon-button-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-icon-button-accent` | ✓ | — | — | — |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-icon-button-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-icon-button-bg-hover` | ✓ | — | ✓ | ✓ | ✓ |
+| `--motiv-icon-button-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-icon-button-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-icon-button-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-icon-button-accent` | ✓ | — | — | — | — |
 
 ### Card
 
-Read by `Card`, `SlipCard`, `DrillStack` · drawn `Card` · matrix `Card` · comic `Card`.
+Read by `Card`, `SlipCard`, `DrillStack` · drawn `Card` · matrix `Card` · comic `Card` · materia `Card`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-card-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-card-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-card-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-card-padding` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-card-gap` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-card-shadow` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-card-shadow-hover` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-card-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-card-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-card-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-card-padding` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-card-gap` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-card-shadow` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-card-shadow-hover` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### TextField
 
@@ -264,25 +265,25 @@ Read by `TextField`, `FloatingField`, `DatePicker`, `CopyField`, `OtpInput`, `Ex
 `OtpInput` · matrix `TextField`, `DatePicker`, `DecodeSecretField`, `OtpInput` · comic
 `TextField`, `DatePicker`, `OtpInput`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-text-field-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-text-field-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-text-field-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-text-field-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-text-field-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-text-field-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-text-field-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-text-field-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-text-field-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-text-field-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Textarea
 
 Read by `Textarea` in every style.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-textarea-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-textarea-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-textarea-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-textarea-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-textarea-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-textarea-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-textarea-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-textarea-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-textarea-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-textarea-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Select
 
@@ -290,91 +291,91 @@ Read by `Select` in every style · matrix `TerminalSelect`.
 
 `MultiSelect` in every style uses the same `--motiv-select-*` tokens for its trigger, chips and popover.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-select-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-select-bg-hover` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-select-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-select-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-select-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-select-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-select-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-select-bg-hover` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-select-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-select-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-select-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-select-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Checkbox
 
-Read by `SpringCheckbox` (`Checkbox`) · drawn `Checkbox` · matrix `Checkbox` · comic `Checkbox`.
+Read by `SpringCheckbox` (`Checkbox`) · drawn `Checkbox` · matrix `Checkbox` · comic `Checkbox` · materia `Checkbox`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-checkbox-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-checkbox-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-checkbox-radius` | ✓ | ✓ | — | ✓ |
-| `--motiv-checkbox-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-checkbox-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-checkbox-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-checkbox-radius` | ✓ | ✓ | — | ✓ | ✓ |
+| `--motiv-checkbox-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Radio
 
 Read by `Radio` in every style.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-radio-bg` | ✓ | — | — | ✓ |
-| `--motiv-radio-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-radio-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-radio-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-radio-bg` | ✓ | — | — | ✓ | ✓ |
+| `--motiv-radio-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-radio-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-radio-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Switch
 
-Read by `LiquidSwitch` (`Switch`) · drawn `Switch` · matrix `Switch` · comic `Switch`. Comic
+Read by `LiquidSwitch` (`Switch`) · drawn `Switch` · matrix `Switch` · comic `Switch` · materia `Switch`. Comic
 `Switch`'s accent defaults to the secondary (green) colour.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-switch-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-switch-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-switch-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-switch-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-switch-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-switch-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-switch-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-switch-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-switch-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-switch-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Slider
 
-Read by `MomentumSlider` (`Slider`), `FrequencySlider` · drawn `Slider` · matrix `Slider` · comic `Slider`.
+Read by `MomentumSlider` (`Slider`), `FrequencySlider` · drawn `Slider` · matrix `Slider` · comic `Slider` · materia `Slider`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-slider-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-slider-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-slider-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-slider-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-slider-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-slider-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Tabs
 
-Read by `ElasticTabs` (`Tabs`) · drawn `Tabs` · matrix `HudTabs`, `Tabs` · comic `Tabs`.
+Read by `ElasticTabs` (`Tabs`) · drawn `Tabs` · matrix `HudTabs`, `Tabs` · comic `Tabs` · materia `Tabs`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-tabs-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-tabs-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-tabs-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-tabs-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-tabs-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-tabs-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### SegmentedControl
 
 Read by `SegmentedControl` in every style.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-segmented-control-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-segmented-control-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-segmented-control-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-segmented-control-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-segmented-control-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-segmented-control-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-segmented-control-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-segmented-control-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-segmented-control-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-segmented-control-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Progress
 
-Read by `Progress`, `ProgressRing`, `StepProgress` · drawn `Progress` · matrix `Progress` · comic `Progress`.
+Read by `Progress`, `ProgressRing`, `StepProgress` · drawn `Progress` · matrix `Progress` · comic `Progress` · materia `Progress`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-progress-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-progress-border-color` | ✓ | ✓ | — | ✓ |
-| `--motiv-progress-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-progress-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-progress-border-color` | ✓ | ✓ | — | ✓ | ✓ |
+| `--motiv-progress-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### FileUpload
 
@@ -387,12 +388,12 @@ Read by `Progress`, `ProgressRing`, `StepProgress` · drawn `Progress` · matrix
 Read by `Confirm` in every style. Its actions are the style's `Button` and its slug field the
 style's `TextField`, so they read `--motiv-button-*` and `--motiv-text-field-*`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-confirm-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-confirm-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-confirm-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-confirm-radius` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-confirm-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-confirm-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-confirm-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-confirm-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Dialog
 
@@ -400,9 +401,9 @@ Read by `Dialog` in every style. Its surface uses the base tokens and its close 
 style's `IconButton`. In matrix and comic the override replaces only the backdrop tint; the scanlines or action
 lines stay.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-dialog-backdrop` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-dialog-backdrop` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Toast
 
@@ -410,81 +411,81 @@ Read by `Toaster` in every style. The tone colours stay `--motiv-color-success`,
 `--motiv-color-danger` and `--motiv-color-primary`; the kinetic toast has no outline, only its tone
 edge.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-toast-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-toast-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-toast-border-color` | — | ✓ | ✓ | ✓ |
-| `--motiv-toast-radius` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-toast-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-toast-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-toast-border-color` | — | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-toast-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Table
 
 Read by `Table` and the panel of `TableColumnsMenu` in every style. The menu's trigger and
 checkboxes are the style's `Button` and `Checkbox` and read their tokens.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-table-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-table-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-table-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-table-radius` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-table-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-table-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-table-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-table-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Badge
 
 Read by `Badge` in every style.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-badge-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-badge-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-badge-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-badge-radius` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-badge-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-badge-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-badge-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-badge-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Link
 
 Read by `Link` in every style.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-link-bg-hover` | — | ✓ | ✓ | ✓ |
-| `--motiv-link-color` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-link-bg-hover` | — | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-link-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Tooltip
 
 Read by `Tooltip` in every style.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-tooltip-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-tooltip-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-tooltip-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-tooltip-radius` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-tooltip-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-tooltip-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-tooltip-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-tooltip-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Accordion
 
 Read by `Accordion` in every style.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-accordion-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-accordion-bg-hover` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-accordion-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-accordion-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-accordion-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-accordion-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-accordion-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-accordion-bg-hover` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-accordion-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-accordion-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-accordion-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-accordion-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Nav
 
-Read by `GlideNav` (`Nav`) · drawn `NavItem`, `Nav` · matrix `ChevronNav`, `Nav` · comic `Nav`.
+Read by `GlideNav` (`Nav`) · drawn `NavItem`, `Nav` · matrix `ChevronNav`, `Nav` · comic `Nav` · materia `Nav`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-nav-bg` | ✓ | — | — | — |
-| `--motiv-nav-bg-hover` | ✓ | — | — | — |
-| `--motiv-nav-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-nav-border-color` | ✓ | — | — | — |
-| `--motiv-nav-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-nav-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-nav-bg` | ✓ | — | — | — | — |
+| `--motiv-nav-bg-hover` | ✓ | — | — | — | — |
+| `--motiv-nav-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-nav-border-color` | ✓ | — | — | — | — |
+| `--motiv-nav-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-nav-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 Flat in a sidebar: let `GlideNav` take the sidebar's surface and width. The hover pill still shows,
 tinted from the accent.
@@ -502,80 +503,80 @@ tinted from the accent.
 Read by `ThemeToggle` · drawn `ThemeToggle`, `OrbitalThemeToggle` · matrix `GlitchThemeToggle` (`ThemeToggle`) · comic
 `ThemeToggle`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-theme-toggle-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-theme-toggle-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-theme-toggle-border-color` | ✓ | — | — | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-theme-toggle-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-theme-toggle-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-theme-toggle-border-color` | ✓ | — | — | ✓ | ✓ |
 
 ### MenuButton
 
-Read by `MenuButton` · drawn `MenuButton` · matrix `SignalBurger` (`MenuButton`) · comic `MenuButton`.
+Read by `MenuButton` · drawn `MenuButton` · matrix `SignalBurger` (`MenuButton`) · comic `MenuButton` · materia `MenuButton`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-menu-button-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-menu-button-bg-hover` | ✓ | — | — | — |
-| `--motiv-menu-button-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-menu-button-radius` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-menu-button-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-menu-button-bg-hover` | ✓ | — | — | — | — |
+| `--motiv-menu-button-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-menu-button-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 The last four have no parity category: they are kinetic-only components with their own prefix.
 `Odometer` paints no color of its own and has no tokens.
 
 ### Chip
 
-Read by `FilterChips` (`Chips`) · drawn `Chips` · matrix `Chips` · comic `Chips`.
+Read by `FilterChips` (`Chips`) · drawn `Chips` · matrix `Chips` · comic `Chips` · materia `Chips`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-chip-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-chip-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-chip-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-chip-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-chip-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-chip-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-chip-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-chip-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-chip-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-chip-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Menu
 
 Read by `CommandMenu`, `RadialMenu`, `ActionMenu` and `SplitButton` menus, the panel of
-`NotificationList` · drawn, matrix and comic `CommandMenu`, `ActionMenu` and `SplitButton` menus,
+`NotificationList` · drawn, matrix, comic and materia `CommandMenu`, `ActionMenu` and `SplitButton` menus,
 and the panel of `NotificationList`. Kinetic `NotificationList`'s bell, dismiss and Dismiss all buttons are
-`BellButton`, `IconButton` and `Button` and read their tokens; drawn, matrix and comic draw their own bell,
+`BellButton`, `IconButton` and `Button` and read their tokens; drawn, matrix, comic and materia draw their own bell,
 which reads the `--motiv-icon-button-*` tokens, and use the style's `IconButton` and `Button`. Its
 tone edges stay `--motiv-color-primary`, `-success`, `-warning` and `-danger`.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-menu-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-menu-bg-hover` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-menu-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-menu-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-menu-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-menu-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-menu-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-menu-bg-hover` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-menu-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-menu-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-menu-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-menu-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Carousel
 
 Read by `Carousel` in every style.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-carousel-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-carousel-bg-hover` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-carousel-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-carousel-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-carousel-radius` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-carousel-accent` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-carousel-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-carousel-bg-hover` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-carousel-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-carousel-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-carousel-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-carousel-accent` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Stepper
 
 Read by `Stepper` in every style.
 
-| Token | Kinetic | Drawn | Matrix | Comic |
-|---|---|---|---|---|
-| `--motiv-stepper-bg` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-stepper-bg-hover` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-stepper-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-stepper-border-color` | ✓ | ✓ | ✓ | ✓ |
-| `--motiv-stepper-radius` | ✓ | ✓ | ✓ | ✓ |
+| Token | Kinetic | Drawn | Matrix | Comic | Materia |
+|---|---|---|---|---|---|
+| `--motiv-stepper-bg` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-stepper-bg-hover` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-stepper-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-stepper-border-color` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `--motiv-stepper-radius` | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Drawn style
 
@@ -669,6 +670,54 @@ Comic adds its own tokens, also overridable on `:root` or a subtree:
 | `--motiv-trading-card-radius` | `--motiv-comic-wobble` | both faces of a `TradingCard` |
 
 The `motiv-comic-halftone` class puts the halftone dots on any element, for example `<body>`.
+
+## Materia style
+
+`@driif/motiv/materia.css` is the whole stylesheet for apps using `@driif/motiv/materia`: the
+tokens above, `base.css`, the materia components, the marble and oak textures and the EB Garamond
+and Inter fonts. Import it instead of `styles.css`, never alongside it. Materia components use
+their own `motiv-materia-*` classes.
+
+It sets Inter for `--motiv-font-body`, EB Garamond for `--motiv-font-title`, carved depth for
+`--motiv-shadow-{sm,md,lg}`, and its own values for the base color tokens. Light is Glacial Marble,
+dark is Ember Oak:
+
+| Token | Glacial Marble | Ember Oak |
+|---|---|---|
+| `--motiv-color-primary` | `#007a73` | `#f46a40` |
+| `--motiv-color-on-primary` | `#f4fffd` | `#1a0f0a` |
+| `--motiv-color-secondary` | `#12634f` | `#8d1632` |
+| `--motiv-color-on-secondary` | `#f4fffd` | `#f2e2cf` |
+| `--motiv-color-danger` | `#a3304b` | `#ff6b4a` |
+| `--motiv-color-on-danger` | `#fff6f7` | `#1a0f0a` |
+| `--motiv-color-bg` | `#f5f7f5` | `#291b14` |
+| `--motiv-color-surface` | `#fcfdfb` | `#38251b` |
+| `--motiv-color-text` | `#103c40` | `#f2e2cf` |
+| `--motiv-color-border` | `#6e8d89` | `#8a6a58` |
+
+Materia adds its own tokens, also overridable on `:root` or a subtree:
+
+| Token | Default | Paints |
+|---|---|---|
+| `--motiv-materia-energy` | `#21e2ce` · dark `#ff591c` | the light inside the material: veins, fissures, lit runes |
+| `--motiv-materia-glow` | `#97fff1` · dark `#ffab52` | the brightest part of that light, highlights on fills |
+| `--motiv-materia-rare` | `#7a4bae` · dark `#f44336` | amethyst or molten coral, for rare accents |
+| `--motiv-materia-deep` | `#102e35` · dark `#160e0b` | the darkest shade of the material |
+| `--motiv-materia-vein` | marble vein · dark grain | engraved lines and seams |
+| `--motiv-materia-highlight` | lit top edge | the top edge of raised pieces |
+| `--motiv-materia-focus` | `#007a73` · dark `#ffab52` | the focus outline |
+| `--motiv-materia-ground`, `--motiv-materia-ground-size` | marble · dark oak | the page material, layered background images |
+| `--motiv-materia-slab`, `--motiv-materia-slab-size` | marble · dark oak | raised pieces: cards, panels, menus |
+| `--motiv-materia-grain` | fine grain | small parts |
+| `--motiv-materia-cut-sm`, `--motiv-materia-cut`, `--motiv-materia-cut-lg` | chipped polygons | the clip paths of chipped pieces |
+| `--motiv-materia-carve-sm`, `--motiv-materia-carve`, `--motiv-materia-carve-lg` | unequal radii | carved corners |
+| `--motiv-materia-depth-1`, `-2`, `-3`, `--motiv-materia-inset` | box shadows | raised and recessed pieces |
+| `--motiv-materia-engrave`, `--motiv-materia-glow-shadow` | text and glow shadows | carved lettering, light spilling onto the material |
+| `--motiv-materia-fissure`, `--motiv-materia-vein-mask` | SVG masks | the shapes the energy lights up |
+| `--motiv-materia-breath` | `5.5s` | the slow pulse of lit pieces |
+
+The `motiv-materia-ground` class puts the marble or oak ground on any element, for example
+`<body>`.
 
 ## Plain CSS overrides
 

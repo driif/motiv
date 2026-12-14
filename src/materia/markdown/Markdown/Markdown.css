@@ -1,0 +1,144 @@
+@layer motiv.components {
+  /* Loaded after the shared Markdown.css: carved EB Garamond headings, an engraved rule with an
+     inlaid crystal, quotes as marble inlays lit by a vein, code cut into the slab. */
+  .motiv-markdown {
+    & :where(h1, h2, h3, h4, h5, h6) {
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      text-shadow: var(--motiv-materia-engrave);
+    }
+
+    & :where(h1) {
+      font-size: calc(var(--motiv-font-size) * 2.25);
+      line-height: 1.1;
+    }
+
+    & :where(strong) {
+      font-weight: 700;
+    }
+
+    & :where(ul) > li::marker {
+      color: var(--motiv-color-primary);
+    }
+
+    & :where(ol) > li::marker {
+      font-family: var(--motiv-font-title);
+      color: var(--motiv-color-primary);
+    }
+
+    & :where(a) {
+      color: var(--motiv-color-primary);
+      text-decoration-line: underline;
+      text-decoration-color: color-mix(in oklch, var(--motiv-color-primary) 45%, transparent);
+      text-decoration-thickness: var(--motiv-materia-line);
+      text-underline-offset: 0.2em;
+      border-radius: 2px;
+      transition: text-decoration-color var(--motiv-duration) var(--motiv-ease);
+    }
+
+    & :where(a):focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    & :where(a):active {
+      color: var(--motiv-color-text);
+    }
+
+    /* A marble inlay set into the page, with a lit vein along its leading edge. */
+    & :where(blockquote) {
+      position: relative;
+      padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 4)
+        calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 6);
+      font-family: var(--motiv-font-title);
+      font-size: var(--motiv-font-size-lg);
+      color: var(--motiv-color-text);
+      background: var(--motiv-materia-slab);
+      background-color: var(--motiv-color-surface);
+      background-size: var(--motiv-materia-slab-size);
+      border: var(--motiv-materia-line) solid
+        color-mix(in oklch, var(--motiv-color-border) 30%, transparent);
+      border-radius: var(--motiv-materia-carve-sm);
+      box-shadow: var(--motiv-materia-inset);
+    }
+
+    & :where(blockquote)::before {
+      content: "";
+      position: absolute;
+      inset-block: calc(var(--motiv-space) * 2);
+      inset-inline-start: calc(var(--motiv-space) * 2.5);
+      width: 2px;
+      background: linear-gradient(
+        180deg,
+        transparent,
+        color-mix(in oklch, var(--motiv-color-primary), var(--motiv-materia-energy) 40%) 18% 82%,
+        transparent
+      );
+      box-shadow: 0 0 6px color-mix(in oklch, var(--motiv-materia-energy) 45%, transparent);
+    }
+
+    & :where(code) {
+      background: color-mix(in oklch, var(--motiv-color-text) 6%, var(--motiv-color-surface));
+      border: var(--motiv-materia-line) solid
+        color-mix(in oklch, var(--motiv-color-border) 30%, transparent);
+      border-radius: var(--motiv-materia-carve-sm);
+    }
+
+    & :where(pre) {
+      background: color-mix(in oklch, var(--motiv-color-text) 5%, var(--motiv-color-surface));
+      border: var(--motiv-materia-line) solid
+        color-mix(in oklch, var(--motiv-color-border) 35%, transparent);
+      border-radius: var(--motiv-materia-carve);
+      box-shadow: var(--motiv-materia-inset);
+    }
+
+    & :where(pre) > code {
+      background: none;
+      border: 0;
+    }
+
+    & :where(img) {
+      border-radius: var(--motiv-materia-carve);
+      box-shadow: var(--motiv-materia-depth-1);
+    }
+
+    /* A groove cut across the page: a shadowed lip over a lit one, a crystal set at its centre. */
+    & :where(hr) {
+      position: relative;
+      overflow: visible;
+      height: 0;
+      margin-block: calc(var(--motiv-space) * 8);
+      border: 0;
+      border-block-start: var(--motiv-materia-line) solid
+        color-mix(in oklch, var(--motiv-shadow-color) 30%, transparent);
+      border-block-end: var(--motiv-materia-line) solid var(--motiv-materia-highlight);
+    }
+
+    & :where(hr)::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      width: calc(var(--motiv-space) * 2.5);
+      aspect-ratio: 1;
+      translate: -50% -50%;
+      rotate: 45deg;
+      background: linear-gradient(135deg, var(--motiv-materia-glow), var(--motiv-color-primary));
+      box-shadow: 0 0 6px color-mix(in oklch, var(--motiv-materia-energy) 50%, transparent);
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-markdown :where(a):hover {
+      color: var(--motiv-color-primary);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-markdown :where(a) {
+      transition: none;
+    }
+  }
+}

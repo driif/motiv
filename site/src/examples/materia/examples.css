@@ -1,0 +1,568 @@
+/* Layout for the materia example apps; the components bring their own styles. */
+.ma-app {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* A raised slab of the page material: marble by day, oak by night. */
+.ma-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: var(--motiv-materia-line) solid
+    color-mix(in oklch, var(--motiv-color-border) 55%, transparent);
+  border-radius: var(--motiv-materia-carve);
+  background-color: var(--motiv-color-surface);
+  background-image: var(--motiv-materia-slab);
+  background-size: var(--motiv-materia-slab-size);
+  box-shadow: var(--motiv-materia-depth-1);
+}
+
+.ma-brand {
+  margin: 0 auto 0 0;
+  color: var(--motiv-color-text);
+  font-family: var(--motiv-font-title);
+  font-size: var(--motiv-font-size-xl);
+  font-weight: 400;
+  line-height: 1.1;
+  text-shadow: var(--motiv-materia-engrave);
+}
+
+.ma-title {
+  margin: 0;
+  font-family: var(--motiv-font-title);
+  font-size: var(--motiv-font-size-xl);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.ma-muted {
+  margin: 0;
+  color: var(--motiv-color-text-muted);
+  font-size: var(--motiv-font-size-sm);
+}
+
+.ma-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ma-spread {
+  justify-content: space-between;
+}
+
+/* Dashboard */
+.ma-dash {
+  grid-template-columns: 13rem minmax(0, 1fr);
+  grid-template-areas:
+    "bar bar"
+    "nav main";
+  min-height: 44rem;
+  align-content: start;
+}
+
+.ma-dash > .ma-bar {
+  grid-area: bar;
+}
+
+.ma-dash__nav {
+  grid-area: nav;
+}
+
+.ma-dash__main {
+  grid-area: main;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.ma-dash__search {
+  width: min(100%, 18rem);
+}
+
+.ma-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 1rem;
+}
+
+.ma-stat {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.ma-stat__meter {
+  justify-self: stretch;
+}
+
+.ma-stat__value {
+  margin: 0;
+  font-family: var(--motiv-font-title);
+  font-size: calc(var(--motiv-font-size-xl) * 1.35);
+  line-height: 1;
+}
+
+.ma-dash__table {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .ma-dash__menu {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .ma-dash {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "bar"
+      "nav"
+      "main";
+  }
+
+  .ma-dash[data-menu="false"] .ma-dash__nav {
+    display: none;
+  }
+
+  .ma-dash > .ma-bar {
+    gap: 0.25rem;
+  }
+
+  .ma-dash__search {
+    order: 1;
+    width: 100%;
+  }
+}
+
+/* Settings */
+.ma-settings {
+  max-width: 52rem;
+  min-height: 52rem;
+  align-content: start;
+}
+
+.ma-settings > .ma-bar .ma-brand {
+  margin-right: 0;
+}
+
+.ma-form {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 34rem;
+  padding-top: 1.25rem;
+}
+
+.ma-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.ma-group {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ma-group__legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  font-family: var(--motiv-font-title);
+  font-size: var(--motiv-font-size-lg);
+  font-weight: 400;
+}
+
+.ma-group__nested {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.75rem;
+}
+
+/* Sunk into the ground, with a danger-tinted lip. */
+.ma-danger {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: var(--motiv-materia-line) solid
+    color-mix(in oklch, var(--motiv-color-danger) 60%, transparent);
+  border-radius: var(--motiv-materia-carve);
+  background: color-mix(in oklch, var(--motiv-color-danger) 7%, var(--motiv-color-bg));
+  box-shadow: var(--motiv-materia-inset);
+}
+
+.ma-settings__footer {
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: var(--motiv-materia-line) solid
+    color-mix(in oklch, var(--motiv-color-border) 55%, transparent);
+}
+
+/* Inbox */
+.ma-inbox {
+  align-content: start;
+}
+
+.ma-inbox__split {
+  display: flex;
+  height: 38rem;
+  overflow: hidden;
+  border: var(--motiv-materia-line) solid
+    color-mix(in oklch, var(--motiv-color-border) 55%, transparent);
+  border-radius: var(--motiv-materia-carve-lg);
+  background: var(--motiv-color-surface);
+  box-shadow: var(--motiv-materia-depth-2);
+}
+
+.ma-inbox__list {
+  flex: 0 0 var(--_list);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.ma-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  border-bottom: var(--motiv-materia-line) solid
+    color-mix(in oklch, var(--motiv-color-border) 30%, transparent);
+  border-left: 3px solid transparent;
+}
+
+.ma-message[aria-current="true"] {
+  border-left-color: var(--motiv-materia-energy);
+  background: color-mix(in oklch, var(--motiv-color-primary) 9%, var(--motiv-color-surface));
+}
+
+.ma-message__open {
+  display: grid;
+  flex: 1;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ma-message__open:focus-visible {
+  outline: 2px solid var(--motiv-materia-focus);
+  outline-offset: -2px;
+}
+
+.ma-message__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: var(--motiv-font-size-sm);
+}
+
+.ma-message__from,
+.ma-message__subject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ma-message[data-unread="true"] .ma-message__from,
+.ma-message[data-unread="true"] .ma-message__subject {
+  font-weight: 700;
+}
+
+.ma-inbox__pane {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 1.25rem 1.5rem;
+  overflow: auto;
+}
+
+.ma-inbox__empty {
+  margin: auto;
+}
+
+.ma-compose {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 47.99rem) {
+  .ma-inbox__split {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .ma-inbox__list {
+    flex: none;
+    max-height: 22rem;
+    border-bottom: var(--motiv-materia-line) solid var(--motiv-color-border);
+  }
+
+  .ma-inbox__splitter {
+    display: none;
+  }
+
+  .ma-inbox__pane {
+    padding: 1rem;
+  }
+}
+
+/* Overview */
+.ma-ov {
+  gap: 2.5rem;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.ma-ov__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem 2rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: var(--motiv-materia-line) solid
+    color-mix(in oklch, var(--motiv-color-border) 55%, transparent);
+  border-radius: var(--motiv-materia-carve-lg);
+  background-color: var(--motiv-color-surface);
+  background-image: var(--motiv-materia-slab);
+  background-size: var(--motiv-materia-slab-size);
+  box-shadow: var(--motiv-materia-depth-2);
+}
+
+.ma-ov__intro {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.ma-ov__eclipse {
+  justify-self: center;
+  width: min(100%, 18rem);
+}
+
+@media (min-width: 48rem) {
+  .ma-ov__hero {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .ma-ov__stats {
+    grid-column: 1 / -1;
+  }
+}
+
+.ma-ov__title {
+  margin: 0;
+  color: var(--motiv-color-text);
+  font-family: var(--motiv-font-title);
+  font-size: clamp(4rem, 14vw, 7.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  text-shadow: var(--motiv-materia-engrave);
+}
+
+.ma-ov__tagline {
+  max-width: 30rem;
+  margin: 0;
+  font-size: var(--motiv-font-size-lg);
+}
+
+.ma-ov__stats,
+.ma-ov__grid,
+.ma-ov__tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ma-ov__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  justify-self: stretch;
+}
+
+.ma-ov__stats > li {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ma-ov__note {
+  flex-basis: 100%;
+}
+
+.ma-ov__section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+/* Get started moves focus to the section only so the next Tab starts there; it needs no ring. */
+.ma-ov__section:focus {
+  outline: none;
+}
+
+.ma-ov__heading {
+  margin: 0;
+  font-family: var(--motiv-font-title);
+  font-size: calc(var(--motiv-font-size-xl) * 1.5);
+  font-weight: 400;
+  line-height: 1.05;
+  text-shadow: var(--motiv-materia-engrave);
+}
+
+.ma-ov__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.ma-ov__style,
+.ma-ov__group,
+.ma-ov__step {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ma-ov__style .ma-title {
+  text-transform: capitalize;
+}
+
+.ma-ov__code {
+  font:
+    0.85em / 1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Code cut into the slab. */
+.ma-ov__pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: var(--motiv-materia-carve-sm);
+  background: var(--motiv-color-bg);
+  box-shadow: var(--motiv-materia-inset);
+  font:
+    0.8rem / 1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+.ma-ov__stack {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.ma-ov__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ma-ov__tags > li {
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--motiv-materia-carve-sm);
+  background: var(--motiv-color-bg);
+  box-shadow: var(--motiv-materia-inset);
+  font-size: var(--motiv-font-size-sm);
+}
+
+.ma-ov__play {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem;
+}
+
+.ma-ov__controls {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.ma-ov__stage {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--motiv-materia-carve);
+  background: var(--motiv-color-bg);
+  box-shadow: var(--motiv-materia-inset);
+}
+
+.ma-ov__greeting {
+  margin: 0;
+  font-family: var(--motiv-font-title);
+  font-size: calc(var(--motiv-font-size-xl) * 1.25);
+  text-align: center;
+  text-shadow: var(--motiv-materia-engrave);
+}
+
+.ma-ov__number {
+  color: var(--motiv-color-primary);
+  font-family: var(--motiv-font-title);
+  font-size: calc(var(--motiv-font-size-xl) * 1.5);
+  line-height: 1;
+  text-shadow: var(--motiv-materia-engrave);
+}
+
+.ma-ov__faq {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.ma-ov__cta {
+  text-align: center;
+}
+
+.ma-ov__cta-head {
+  justify-content: center;
+}
+
+@media (min-width: 48rem) {
+  .ma-ov__faq {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* The tables fill their panel; the extra width spreads over the fixed columns. */
+.ma-ov__table {
+  width: auto;
+}
+
+.ma-ov__table > table {
+  min-width: 100%;
+}

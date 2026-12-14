@@ -1,0 +1,80 @@
+@layer motiv.components {
+  /* A row of small spheres of the material; each carries its phase engraved, and lights it up
+     once progress reaches it. The next moon brightens as progress approaches. */
+  .motiv-materia-moon-phases {
+    --_lit: color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-color-text) 22%);
+    --_cut: color-mix(in oklch, var(--motiv-materia-vein), var(--motiv-materia-deep) 40%);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+  }
+
+  .motiv-materia-moon-phases__moon {
+    position: relative;
+    display: block;
+    inline-size: calc(var(--motiv-space) * 8);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 34% 30%, var(--motiv-materia-highlight), transparent 45%),
+      radial-gradient(
+        circle at 62% 68%,
+        transparent 40%,
+        color-mix(in oklch, var(--motiv-shadow-color) 22%, transparent) 100%
+      ),
+      var(--motiv-materia-slab);
+    background-color: var(--motiv-color-surface);
+    background-size:
+      100% 100%,
+      100% 100%,
+      var(--motiv-materia-slab-size);
+    box-shadow:
+      0 1px 2px color-mix(in oklch, var(--motiv-shadow-color) 22%, transparent),
+      0 4px 8px -3px color-mix(in oklch, var(--motiv-shadow-color) 30%, transparent);
+    transition: box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    & > svg {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+    }
+
+    &[data-lit] {
+      box-shadow:
+        0 1px 2px color-mix(in oklch, var(--motiv-shadow-color) 22%, transparent),
+        0 0 8px color-mix(in oklch, var(--motiv-materia-energy) 28%, transparent),
+        inset 0 0 4px color-mix(in oklch, var(--motiv-materia-energy) 22%, transparent);
+    }
+  }
+
+  /* Unlit: the phase is a groove cut into the sphere; it warms as progress nears it. */
+  .motiv-materia-moon-phases__light {
+    fill: transparent;
+    stroke: color-mix(
+      in oklch,
+      color-mix(in oklch, var(--_cut) 70%, transparent),
+      var(--motiv-materia-energy) calc(var(--_dawn, 0) * 100%)
+    );
+    stroke-width: 0.8;
+    filter: drop-shadow(0 0.6px 0 color-mix(in oklch, var(--motiv-materia-glow) 22%, transparent));
+    transition:
+      fill var(--motiv-duration) var(--motiv-ease),
+      stroke var(--motiv-duration) var(--motiv-ease);
+
+    [data-lit] > svg > & {
+      fill: var(--_lit);
+      stroke: color-mix(in oklch, var(--_lit), var(--motiv-materia-glow) 50%);
+      filter: drop-shadow(0 0 1px var(--motiv-materia-energy))
+        drop-shadow(0 0 3px color-mix(in oklch, var(--motiv-materia-energy) 40%, transparent));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-moon-phases__moon,
+    .motiv-materia-moon-phases__light {
+      transition: none;
+    }
+  }
+}

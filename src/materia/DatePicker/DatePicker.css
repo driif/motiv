@@ -1,0 +1,102 @@
+@layer motiv.components {
+  /* The field is TextField's engraved channel; room at the end for the clear seal. */
+  .motiv-materia-date-picker__input {
+    padding-inline-end: calc(var(--motiv-space) * 11);
+    accent-color: var(--_accent);
+
+    /* iOS Safari centers the date value. */
+    &::-webkit-date-and-time-value {
+      text-align: start;
+    }
+
+    /* The native calendar button becomes a four-pointed star cut into the channel. */
+    &::-webkit-calendar-picker-indicator {
+      background: var(--_accent);
+      mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1C12.8 8 16 11.2 23 12C16 12.8 12.8 16 12 23C11.2 16 8 12.8 1 12C8 11.2 11.2 8 12 1Z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      opacity: 0.8;
+      cursor: pointer;
+      transition:
+        opacity var(--motiv-duration) var(--motiv-ease),
+        rotate var(--motiv-duration) var(--motiv-ease);
+    }
+
+    @media (hover: hover) {
+      &:not(:disabled, [readonly])::-webkit-calendar-picker-indicator:hover {
+        background: color-mix(in oklch, var(--_accent), var(--motiv-materia-energy) 40%);
+        opacity: 1;
+        rotate: 45deg;
+      }
+    }
+  }
+
+  /* A small round seal of the slab material with an engraved cross. */
+  .motiv-materia-date-picker__clear {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(var(--motiv-space) * 1.5);
+    display: grid;
+    place-items: center;
+    width: max(24px, calc(var(--motiv-space) * 7));
+    height: max(24px, calc(var(--motiv-space) * 7));
+    margin-block: auto;
+    padding: 0;
+    color: var(--motiv-color-text);
+    background: var(--motiv-materia-slab);
+    background-color: var(--motiv-color-surface);
+    background-size: var(--motiv-materia-slab-size);
+    border: var(--motiv-materia-line) solid
+      color-mix(in oklch, var(--motiv-color-border) 60%, transparent);
+    border-radius: 50%;
+    box-shadow: var(--motiv-materia-depth-1);
+    cursor: pointer;
+    transition:
+      color var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease),
+      transform var(--motiv-duration) var(--motiv-ease);
+
+    & > svg {
+      width: 55%;
+      height: 55%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.25;
+      stroke-linecap: round;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--_accent);
+        box-shadow:
+          var(--motiv-materia-depth-2),
+          0 0 10px color-mix(in oklch, var(--motiv-materia-energy) 40%, transparent);
+      }
+    }
+
+    &:active {
+      transform: translateY(1px);
+      box-shadow: var(--motiv-materia-inset);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-date-picker__input::-webkit-calendar-picker-indicator,
+    .motiv-materia-date-picker__clear {
+      transition: none;
+    }
+
+    .motiv-materia-date-picker__input::-webkit-calendar-picker-indicator:hover {
+      rotate: none;
+    }
+
+    .motiv-materia-date-picker__clear:active {
+      transform: none;
+    }
+  }
+}

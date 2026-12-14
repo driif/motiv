@@ -1,0 +1,154 @@
+@layer motiv.components {
+  /* A crystal (or ember) core with bodies on tilted elliptical orbits. Each body slides along x
+     and y on two eased, quarter-shifted alternations, which traces the ellipse, and grows as it
+     swings to the near side. */
+  .motiv-materia-orrery {
+    position: relative;
+    display: inline-block;
+    inline-size: calc(var(--motiv-space) * 16);
+    aspect-ratio: 1;
+    vertical-align: middle;
+  }
+
+  .motiv-materia-orrery__core {
+    position: absolute;
+    inset: 39%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 38% 34%,
+      var(--motiv-materia-glow) 0%,
+      color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-color-primary) 30%) 50%,
+      color-mix(in oklch, var(--motiv-color-primary), var(--motiv-materia-deep) 35%) 100%
+    );
+    box-shadow:
+      var(--motiv-materia-glow-shadow),
+      inset 0 -1px 2px color-mix(in oklch, var(--motiv-materia-deep) 35%, transparent);
+    animation: motiv-materia-orrery-breath var(--motiv-materia-breath) var(--motiv-ease) infinite;
+  }
+
+  .motiv-materia-orrery__orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    inline-size: var(--_rx);
+    aspect-ratio: var(--_shape);
+    border: var(--motiv-materia-line) solid
+      color-mix(in oklch, var(--motiv-color-border) 55%, transparent);
+    border-radius: 50%;
+    translate: -50% -50%;
+    rotate: var(--_tilt);
+  }
+
+  .motiv-materia-orrery__orbit--1 {
+    --_rx: 52%;
+    --_shape: 3.2;
+    --_tilt: -16deg;
+    --_t: 2.4s;
+    --_body: var(--motiv-materia-energy);
+  }
+
+  .motiv-materia-orrery__orbit--2 {
+    --_rx: 80%;
+    --_shape: 2.9;
+    --_tilt: 22deg;
+    --_t: 3.9s;
+    --_phase: calc(var(--_t) / -2);
+    --_body: var(--motiv-color-primary);
+  }
+
+  .motiv-materia-orrery__orbit--3 {
+    --_rx: 98%;
+    --_shape: 3.6;
+    --_tilt: -4deg;
+    --_t: 6.2s;
+    --_phase: calc(var(--_t) / -4);
+    --_body: var(--motiv-materia-rare);
+  }
+
+  .motiv-materia-orrery__sweep,
+  .motiv-materia-orrery__rise {
+    position: absolute;
+    inset: 0;
+    /* Symmetric easing on purpose: two eased alternations a quarter apart approximate a sine. */
+    animation: ease-in-out infinite alternate;
+    animation-duration: calc(var(--_t) / 2);
+  }
+
+  .motiv-materia-orrery__sweep {
+    animation-name: motiv-materia-orrery-sweep;
+    animation-delay: var(--_phase, 0s);
+  }
+
+  .motiv-materia-orrery__rise {
+    animation-name: motiv-materia-orrery-rise;
+    animation-delay: calc(var(--_t) / -4 + var(--_phase, 0s));
+  }
+
+  .motiv-materia-orrery__body {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    inline-size: calc(var(--motiv-space) * 2);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: radial-gradient(
+      circle at 35% 30%,
+      var(--motiv-materia-glow),
+      var(--_body) 55%,
+      color-mix(in oklch, var(--_body), var(--motiv-materia-deep) 40%)
+    );
+    box-shadow: 0 0 5px color-mix(in oklch, var(--_body) 70%, transparent);
+    animation: motiv-materia-orrery-near ease-in-out infinite alternate;
+    animation-duration: calc(var(--_t) / 2);
+    animation-delay: calc(var(--_t) / -4 + var(--_phase, 0s));
+  }
+
+  @keyframes motiv-materia-orrery-sweep {
+    from {
+      translate: -50% 0;
+    }
+    to {
+      translate: 50% 0;
+    }
+  }
+
+  @keyframes motiv-materia-orrery-rise {
+    from {
+      translate: 0 -50%;
+    }
+    to {
+      translate: 0 50%;
+    }
+  }
+
+  @keyframes motiv-materia-orrery-near {
+    from {
+      scale: 0.65;
+      opacity: 0.7;
+    }
+    to {
+      scale: 1.2;
+      opacity: 1;
+    }
+  }
+
+  @keyframes motiv-materia-orrery-breath {
+    50% {
+      box-shadow:
+        0 0 4px color-mix(in oklch, var(--motiv-materia-energy) 60%, transparent),
+        0 0 10px color-mix(in oklch, var(--motiv-materia-energy) 25%, transparent),
+        inset 0 -1px 2px color-mix(in oklch, var(--motiv-materia-deep) 35%, transparent);
+    }
+  }
+
+  /* Still: each body rests where its orbit starts, on different sides of the core. */
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-orrery__core,
+    .motiv-materia-orrery__sweep,
+    .motiv-materia-orrery__rise,
+    .motiv-materia-orrery__body {
+      animation-play-state: paused;
+    }
+  }
+}

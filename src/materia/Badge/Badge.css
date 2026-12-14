@@ -1,0 +1,68 @@
+@layer motiv.components {
+  /* A chipped mineral tag with a small faceted gem inlaid before the text, cut in the tone. */
+  .motiv-materia-badge {
+    --_tone: var(--motiv-color-border);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--motiv-space) * 1.5);
+    padding: calc(var(--motiv-space) * 0.25) calc(var(--motiv-space) * 2.25);
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 700;
+    line-height: calc(var(--motiv-line-height) / 1.5 * 1.4);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--motiv-badge-color, var(--motiv-color-text));
+    background-color: var(
+      --motiv-badge-bg,
+      color-mix(in oklch, var(--_tone) 12%, var(--motiv-color-surface))
+    );
+    background-image: var(--motiv-materia-grain);
+    background-size: 280px 280px;
+    border-radius: var(--motiv-badge-radius, 2px);
+    box-shadow:
+      inset 0 0 0 var(--motiv-materia-line)
+      var(--motiv-badge-border-color, color-mix(in oklch, var(--_tone) 45%, transparent)),
+      inset 0 -2px 0 color-mix(in oklch, var(--motiv-shadow-color) 10%, transparent),
+      inset 0 1px 0 var(--motiv-materia-highlight);
+    clip-path: var(--motiv-materia-cut-sm);
+
+    /* The gem: facets from a conic sweep, a glint from a small radial highlight. */
+    &::before {
+      content: "";
+      flex: none;
+      width: 0.75em;
+      aspect-ratio: 1;
+      background:
+        radial-gradient(circle at 34% 30%, var(--motiv-materia-highlight) 0 16%, transparent 42%),
+        conic-gradient(
+          from 25deg,
+          color-mix(in oklch, var(--_tone), var(--motiv-materia-highlight) 35%),
+          var(--_tone) 22%,
+          color-mix(in oklch, var(--_tone), var(--motiv-materia-deep) 45%) 48%,
+          var(--_tone) 72%,
+          color-mix(in oklch, var(--_tone), var(--motiv-materia-highlight) 35%)
+        );
+      clip-path: polygon(28% 0, 72% 0, 100% 36%, 84% 86%, 50% 100%, 16% 86%, 0 36%);
+    }
+  }
+
+  .motiv-materia-badge--success {
+    --_tone: var(--motiv-color-success);
+  }
+
+  .motiv-materia-badge--warning {
+    --_tone: var(--motiv-color-warning);
+  }
+
+  .motiv-materia-badge--danger {
+    --_tone: var(--motiv-color-danger);
+  }
+
+  .motiv-materia-badge--md {
+    padding: calc(var(--motiv-space) * 0.75) calc(var(--motiv-space) * 3);
+    font-size: var(--motiv-font-size-sm);
+  }
+}

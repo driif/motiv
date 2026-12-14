@@ -1,0 +1,57 @@
+@layer motiv.components {
+  /* Two tablets set edge to edge: chipped only on their outer corners and joined by a dark seam,
+     which fills with energy while the menu is open. */
+  .motiv-materia-split-button {
+    display: inline-flex;
+  }
+
+  /* Child selectors outrank the Button's own rules whatever the stylesheet order. */
+  .motiv-materia-split-button > .motiv-materia-split-button__main::before {
+    clip-path: polygon(0 4px, 4px 0, 100% 0, 100% 100%, 6px 100%, 0 calc(100% - 4px));
+  }
+
+  .motiv-materia-split-button > .motiv-materia-split-button__toggle {
+    padding-inline: calc(var(--motiv-space) * 2.5);
+    border-inline-start: 2px solid color-mix(in oklch, var(--motiv-materia-deep) 55%, transparent);
+    transition:
+      transform var(--motiv-duration) var(--motiv-ease),
+      filter var(--motiv-duration) var(--motiv-ease),
+      border-color var(--motiv-duration) var(--motiv-ease);
+
+    &:is(.motiv-materia-btn--outline, .motiv-materia-btn--ghost) {
+      border-inline-start-color: color-mix(in oklch, var(--motiv-color-border) 60%, transparent);
+    }
+
+    &::before {
+      clip-path: polygon(
+        0 0,
+        calc(100% - 7px) 0,
+        100% 3px,
+        100% calc(100% - 5px),
+        calc(100% - 3px) 100%,
+        0 100%
+      );
+    }
+
+    &[aria-expanded="true"] {
+      border-inline-start-color: var(--motiv-materia-energy);
+    }
+
+    & svg {
+      width: var(--motiv-icon-size-sm);
+      height: var(--motiv-icon-size-sm);
+      transition: rotate var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &[aria-expanded="true"] svg {
+      rotate: 180deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-split-button > .motiv-materia-split-button__toggle,
+    .motiv-materia-split-button > .motiv-materia-split-button__toggle svg {
+      transition: none;
+    }
+  }
+}

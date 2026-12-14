@@ -27,6 +27,12 @@ const entries = {
     '@driif/motiv/comic/markdown': '../dist/comic/markdown/index.js',
     '@driif/motiv/comic/data-table': '../dist/comic/data-table/index.js',
   },
+  materia: {
+    '@driif/motiv/materia': '../dist/materia/index.js',
+    '@driif/motiv/materia/action-menu': '../dist/materia/action-menu/index.js',
+    '@driif/motiv/materia/markdown': '../dist/materia/markdown/index.js',
+    '@driif/motiv/materia/data-table': '../dist/materia/data-table/index.js',
+  },
 };
 
 const problems = [];

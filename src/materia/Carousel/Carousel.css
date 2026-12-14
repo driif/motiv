@@ -1,0 +1,177 @@
+@layer motiv.components {
+  .motiv-materia-carousel {
+    --_accent: var(--motiv-carousel-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 3);
+    width: 100%;
+    max-width: calc(var(--motiv-space) * 90);
+    color: var(--motiv-carousel-color, var(--motiv-color-text));
+    font-family: var(--motiv-font-body);
+    touch-action: pan-y;
+  }
+
+  /* A frame carved into the ground; each slide is a slab resting in it. */
+  .motiv-materia-carousel__view {
+    overflow: hidden;
+    background-color: color-mix(in oklch, var(--motiv-shadow-color) 7%, var(--motiv-color-bg));
+    border: var(--motiv-materia-line) solid
+      var(
+        --motiv-carousel-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 40%, transparent)
+      );
+    border-radius: var(--motiv-carousel-radius, var(--motiv-materia-carve));
+    box-shadow: var(--motiv-materia-inset);
+  }
+
+  .motiv-materia-carousel__track {
+    display: flex;
+    translate: calc(var(--_index) * -100%) 0;
+  }
+
+  /* The slab sits in ::before, inset from the slide, so a neighbour never shows in the frame. */
+  .motiv-materia-carousel__slide {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--motiv-space);
+    box-sizing: border-box;
+    min-height: calc(var(--motiv-space) * 40);
+    padding: calc(var(--motiv-space) * 7) calc(var(--motiv-space) * 8);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    line-height: 1.25;
+    text-shadow: var(--motiv-materia-engrave);
+    visibility: hidden;
+    user-select: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(var(--motiv-space) * 2);
+      z-index: -1;
+      background-color: var(--motiv-carousel-bg, var(--motiv-color-surface));
+      background-image: var(--motiv-materia-slab);
+      background-size: var(--motiv-materia-slab-size);
+      border-radius: var(--motiv-materia-carve-sm);
+      box-shadow: var(--motiv-materia-depth-1);
+    }
+
+    &[data-current="true"] {
+      visibility: visible;
+    }
+  }
+
+  .motiv-materia-carousel__controls {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 3);
+  }
+
+  .motiv-materia-carousel__dots {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* A 24px hit area around a small cut gem; the current gem is set alight and breathes. */
+  .motiv-materia-carousel__dot {
+    --_hi: color-mix(in oklch, var(--motiv-color-border), var(--motiv-color-surface) 45%);
+    --_mid: var(--motiv-color-border);
+    --_lo: color-mix(in oklch, var(--motiv-color-border), var(--motiv-materia-deep) 35%);
+
+    display: grid;
+    place-items: center;
+    width: max(24px, calc(var(--motiv-space) * 7));
+    height: max(24px, calc(var(--motiv-space) * 11));
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      width: calc(var(--motiv-space) * 2.5);
+      aspect-ratio: 1;
+      background: conic-gradient(
+        from -45deg,
+        var(--_hi) 0 25%,
+        var(--_mid) 0 50%,
+        var(--_lo) 0 75%,
+        var(--_mid) 0
+      );
+      border-radius: 1px;
+      rotate: 45deg;
+      transition:
+        scale var(--motiv-duration) var(--motiv-ease),
+        box-shadow var(--motiv-duration) var(--motiv-ease);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([aria-current="true"]) {
+        --_hi: var(--motiv-carousel-bg-hover, var(--motiv-materia-glow));
+        --_mid: color-mix(in oklch, var(--motiv-materia-energy) 40%, var(--motiv-color-border));
+      }
+    }
+
+    &[aria-current="true"] {
+      --_hi: color-mix(in oklch, var(--_accent), var(--motiv-materia-glow) 60%);
+      --_mid: var(--_accent);
+      --_lo: color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 30%);
+
+      &::before {
+        scale: 1.4;
+        box-shadow: var(--motiv-materia-glow-shadow);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: -2px;
+      border-radius: var(--motiv-materia-carve-sm);
+    }
+  }
+
+  .motiv-materia-carousel__count {
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    font-variant-numeric: lining-nums tabular-nums;
+    text-shadow: var(--motiv-materia-engrave);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .motiv-materia-carousel__track {
+      transition: translate 0.6s var(--motiv-ease);
+    }
+
+    .motiv-materia-carousel__slide {
+      transition: visibility 0s 0.6s;
+
+      &[data-current="true"] {
+        transition: visibility 0s;
+      }
+    }
+
+    .motiv-materia-carousel__dot[aria-current="true"]::before {
+      animation: motiv-materia-carousel-breath var(--motiv-materia-breath) var(--motiv-ease)
+        infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-carousel__dot::before {
+      transition: none;
+    }
+  }
+
+  @keyframes motiv-materia-carousel-breath {
+    50% {
+      box-shadow: 0 0 3px color-mix(in oklch, var(--motiv-materia-energy) 45%, transparent);
+    }
+  }
+}

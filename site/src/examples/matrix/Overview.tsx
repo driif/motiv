@@ -26,7 +26,7 @@ const style = 'matrix';
 
 const stats = [
   { value: '38', label: 'categories', note: 'in every style' },
-  { value: '4', label: 'styles', note: 'one API' },
+  { value: '5', label: 'styles', note: 'one API' },
   { value: '0', label: 'runtime providers', note: 'drop in anywhere' },
   { value: 'SSR', label: 'safe', note: 'Astro and React' },
 ];
@@ -52,6 +52,11 @@ const styles = [
     entry: '@driif/motiv/comic',
     pitch: 'Ink outlines, halftone dots and a POW! on every click.',
   },
+  {
+    id: 'materia',
+    entry: '@driif/motiv/materia',
+    pitch: 'Carved marble by day, ember-lit oak by night.',
+  },
 ];
 
 type Row = { name: string; note: string };
@@ -73,6 +78,7 @@ const stylesheets: Row[] = [
   { name: 'drawn.css', note: 'drawn: tokens, base, components and fonts' },
   { name: 'matrix.css', note: 'matrix: tokens, base and components' },
   { name: 'comic.css', note: 'comic: tokens, base, components and fonts' },
+  { name: 'materia.css', note: 'Materia components, tokens, base and fonts' },
   { name: 'tokens.css', note: 'Only the --motiv-* custom properties' },
   { name: 'base.css', note: 'Only the base element styles' },
 ];
@@ -186,7 +192,7 @@ export function Overview() {
         <p className="mx-over__prompt">~/motiv $ cat README</p>
         <h1 className="mx-over__title">motiv</h1>
         <p className="mx-over__tagline">
-          React components with plain, themeable CSS — in four styles.
+          React components with plain, themeable CSS — in five styles.
         </p>
         <div className="mx-row">
           {/* biome-ignore lint/a11y/useValidAnchor: a real #start link that also scrolls inside the preview frame */}
@@ -212,7 +218,7 @@ export function Overview() {
 
       <section className="mx-over__section" aria-labelledby="styles-title">
         <h2 id="styles-title" className="mx-over__heading">
-          Four styles
+          Five styles
         </h2>
         <ul className="mx-over__grid mx-over__grid--wide">
           {styles.map((s) => (

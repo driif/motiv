@@ -1,0 +1,149 @@
+@layer motiv.components {
+  /* A round plate of the material: an engraved scale of 60 marks, an open-work star map (rete)
+     turning above it, and an energy arc sunk into a channel with a star riding its tip. */
+  .motiv-materia-astrolabe {
+    --_lit: color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-color-text) 22%);
+    --_cut: color-mix(in oklch, var(--motiv-materia-vein), var(--motiv-materia-deep) 40%);
+    --_turn: calc(var(--_p, 0) * 3.6deg);
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-block;
+    inline-size: calc(var(--motiv-space) * 44);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--motiv-color-text);
+    background: var(--motiv-materia-slab);
+    background-color: var(--motiv-color-surface);
+    background-size: var(--motiv-materia-slab-size);
+    box-shadow:
+      var(--motiv-materia-depth-2),
+      inset 0 0 0 var(--motiv-materia-line)
+      color-mix(in oklch, var(--motiv-color-border) 30%, transparent);
+  }
+
+  .motiv-materia-astrolabe__dial {
+    display: block;
+    inline-size: 100%;
+    overflow: visible;
+  }
+
+  /* Cut into the plate: a dark stroke with light catching its lower lip. */
+  .motiv-materia-astrolabe__engraving {
+    fill: none;
+    stroke: var(--_cut);
+    stroke-width: 1;
+    filter: drop-shadow(0 0.75px 0 var(--motiv-materia-highlight));
+  }
+
+  .motiv-materia-astrolabe__rete {
+    fill: none;
+    stroke: color-mix(in oklch, var(--motiv-color-text) 42%, transparent);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    transform: rotate(calc(var(--_turn) * 0.25));
+    transition: transform 900ms var(--motiv-ease);
+  }
+
+  .motiv-materia-astrolabe__tropic {
+    stroke-dasharray: 1 3;
+  }
+
+  .motiv-materia-astrolabe__star {
+    fill: color-mix(in oklch, var(--motiv-color-text) 70%, transparent);
+    stroke: none;
+  }
+
+  .motiv-materia-astrolabe__track {
+    fill: none;
+    stroke: color-mix(in oklch, var(--motiv-shadow-color) 16%, transparent);
+    stroke-width: 6;
+    filter: drop-shadow(0 0.75px 0 var(--motiv-materia-highlight));
+  }
+
+  .motiv-materia-astrolabe__orbit {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
+
+  .motiv-materia-astrolabe__arc {
+    fill: none;
+    stroke: var(--_lit);
+    stroke-width: 4;
+    stroke-linecap: round;
+    /* The circumference of r=66, so the dash maps to percent without pathLength. */
+    stroke-dasharray: 414.69;
+    stroke-dashoffset: calc(414.69 * (100 - var(--_p, 0)) / 100);
+    filter: drop-shadow(0 0 2px var(--motiv-materia-energy))
+      drop-shadow(0 0 6px color-mix(in oklch, var(--motiv-materia-energy) 50%, transparent));
+    transition: stroke-dashoffset 900ms var(--motiv-ease);
+  }
+
+  .motiv-materia-astrolabe__pointer {
+    fill: var(--motiv-materia-glow);
+    stroke: var(--_lit);
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    transform: rotate(var(--_turn));
+    filter: drop-shadow(0 0 3px var(--motiv-materia-energy));
+    transition: transform 900ms var(--motiv-ease);
+  }
+
+  .motiv-materia-astrolabe__value {
+    font-family: var(--motiv-font-title);
+    font-variant-numeric: lining-nums tabular-nums;
+    fill: currentColor;
+    filter: drop-shadow(0 1px 0 var(--motiv-materia-highlight));
+  }
+
+  /* Indeterminate: a quarter arc orbits while the rete drifts. */
+  .motiv-materia-astrolabe[data-indeterminate] {
+    --_p: 25;
+
+    & .motiv-materia-astrolabe__orbit {
+      animation: motiv-materia-astrolabe-turn 2.8s linear infinite;
+    }
+
+    & .motiv-materia-astrolabe__rete {
+      animation: motiv-materia-astrolabe-turn 40s linear infinite;
+    }
+  }
+
+  /* Complete: one pulse of light runs through the closed ring. */
+  .motiv-materia-astrolabe[data-complete] .motiv-materia-astrolabe__arc {
+    animation: motiv-materia-astrolabe-pulse 1.4s var(--motiv-ease) 900ms 1;
+  }
+
+  @keyframes motiv-materia-astrolabe-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes motiv-materia-astrolabe-pulse {
+    40% {
+      stroke: var(--motiv-materia-glow);
+      stroke-width: 6;
+      filter: drop-shadow(0 0 4px var(--motiv-materia-energy))
+        drop-shadow(0 0 14px var(--motiv-materia-energy));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-astrolabe__rete,
+    .motiv-materia-astrolabe__arc,
+    .motiv-materia-astrolabe__pointer {
+      transition: none;
+    }
+
+    .motiv-materia-astrolabe[data-indeterminate]
+      :is(.motiv-materia-astrolabe__orbit, .motiv-materia-astrolabe__rete),
+    .motiv-materia-astrolabe[data-complete] .motiv-materia-astrolabe__arc {
+      animation: none;
+    }
+  }
+}

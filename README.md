@@ -16,7 +16,8 @@ motiv comes in styles that share one component API. **kinetic** is the default: 
 exports with `styles.css`. **drawn** is the hand-drawn style under `@driif/motiv/drawn` (see
 [Drawn style](#drawn-style)). **matrix** is the phosphor-green terminal style under
 `@driif/motiv/matrix` (see [Matrix style](#matrix-style)). **comic** is the inked comic book style
-under `@driif/motiv/comic` (see [Comic style](#comic-style)).
+under `@driif/motiv/comic` (see [Comic style](#comic-style)). **materia** is carved marble by day
+and ember-lit oak by night, under `@driif/motiv/materia` (see [Materia style](#materia-style)).
 
 Import the stylesheet once, at the app's entry or base layout:
 
@@ -426,9 +427,9 @@ style; the default stays `square`.
 
 ## Style subpaths
 
-Drawn, matrix and comic also ship `Badge`, `Dialog`, `NotificationList` and `Splitter` from their
+Drawn, matrix, comic and materia also ship `Badge`, `Dialog`, `NotificationList` and `Splitter` from their
 main entry, and the heavy components from their own subpaths, with the kinetic props and styles
-already in `drawn.css`, `matrix.css` and `comic.css`:
+already in `drawn.css`, `matrix.css`, `comic.css` and `materia.css`:
 
 ```tsx
 import { ActionMenu, SplitButton } from '@driif/motiv/drawn/action-menu';
@@ -437,7 +438,8 @@ import { Markdown, MarkdownEditor } from '@driif/motiv/drawn/markdown';
 ```
 
 Matrix uses `@driif/motiv/matrix/action-menu`, `/matrix/data-table` and `/matrix/markdown`, comic
-the same under `/comic`. The main `drawn`, `matrix` and `comic` entries never load Radix, TanStack
+and materia the same under `/comic` and `/materia`. The main `drawn`, `matrix`, `comic` and
+`materia` entries never load Radix, TanStack
 Virtual or the Markdown parser.
 
 ## Matrix style
@@ -491,6 +493,41 @@ is decorative unless it gets an `aria-label`; `--motiv-burst-size` sets its size
 `motiv-comic-halftone` class adds the halftone dots to any element, such as `<body>`. Heavy
 components come from `@driif/motiv/comic/action-menu` (`ActionMenu`, `SplitButton`),
 `/comic/data-table` (`DataTable`) and `/comic/markdown` (`Markdown`, `MarkdownEditor`).
+
+## Materia style
+
+`@driif/motiv/materia` makes interfaces feel like crafted physical objects. **Glacial Marble**
+(light) is Carrara marble with turquoise crystal veins, emerald and a rare amethyst; **Ember Oak**
+(dark) is carved oak with embers, redstone and garnet. Every component has its own construction:
+chipped tablets, carved slabs with visible thickness, channels engraved into the ground, stone
+seals and gem inlays. It covers every category under the generic names with the same props as the
+comic components without `bursts` (see Docs/Parity), plus materia-only pieces:
+
+- `RuneScale`: an intensity slider of twenty differently shaped rune stones (`value`,
+  `defaultValue`, `onValueChange`, `max`, `label`, `valueText`); click, drag, touch or keys.
+- `Astrolabe`, `MoonPhases`: progress as a celestial dial or as waxing moons; `Orrery`: a loader.
+- `SortableList` (`items`, `onReorder`), `Board` (`columns`, `onChange`) and `Inlay` (`gems`,
+  `sockets`, `value`, `onChange`): drag and drop with pointer, touch and keyboard (Space lifts,
+  arrows move, Space drops, Escape cancels) and polite announcements, with no dependency.
+- `RelicCard` (`beneath`): a card whose surface cracks back to reveal another material.
+- `Divider`: an engraved separator with an inlaid crystal; `Eclipse`: a decorative illustration
+  that follows the pointer.
+
+Its stylesheet is self-contained (tokens, base, materia components, the marble and oak textures and
+the bundled EB Garamond and Inter fonts), so a materia app imports it **instead of** `styles.css`:
+
+```tsx
+import '@driif/motiv/materia.css';
+import { Button, RuneScale } from '@driif/motiv/materia';
+
+<RuneScale label="Heat" defaultValue={12} />;
+<Button>Fire the kiln</Button>;
+```
+
+The `motiv-materia-ground` class puts the marble or oak ground on any element, such as `<body>`.
+`ThemeToggle` reveals the new theme through a fracture where the browser has View Transitions.
+Heavy components come from `@driif/motiv/materia/action-menu`, `/materia/data-table` and
+`/materia/markdown`.
 
 ## Theming
 

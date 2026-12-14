@@ -1,0 +1,112 @@
+@layer motiv.components {
+  .motiv-materia-progress {
+    --_accent: var(--motiv-progress-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 1.5);
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-materia-progress__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: calc(var(--motiv-space) * 4);
+    font-size: var(--motiv-font-size-sm);
+  }
+
+  .motiv-materia-progress__value {
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+    text-shadow: var(--motiv-materia-engrave);
+  }
+
+  /* A vein channel cut into the ground; the energy that fills it brightens towards its tip. */
+  .motiv-materia-progress__track {
+    position: relative;
+    box-sizing: border-box;
+    height: calc(var(--motiv-space) * 2.75);
+    padding: calc(var(--motiv-space) / 2);
+    overflow: hidden;
+    background-color: var(
+      --motiv-progress-bg,
+      color-mix(in oklch, var(--motiv-shadow-color) 9%, var(--motiv-color-bg))
+    );
+    background-image: var(--motiv-materia-grain);
+    background-size: 280px 280px;
+    border: var(--motiv-materia-line) solid
+      var(
+        --motiv-progress-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 30%, transparent)
+      );
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow: var(--motiv-materia-inset);
+  }
+
+  .motiv-materia-progress__fill {
+    position: relative;
+    width: calc(var(--_value) * 1%);
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 20%),
+      var(--_accent) 55%,
+      color-mix(in oklch, var(--_accent), var(--motiv-materia-glow) 45%)
+    );
+    border-radius: 1px 4px 2px 3px;
+    box-shadow:
+      0 0 6px color-mix(in oklch, var(--motiv-materia-energy) 55%, transparent),
+      inset 0 1px 0 color-mix(in oklch, var(--motiv-materia-glow) 60%, transparent);
+    transition: width 0.7s var(--motiv-ease);
+  }
+
+  /* A dim charge along the whole vein with a soft light drifting through it. */
+  .motiv-materia-progress[data-indeterminate] .motiv-materia-progress__fill {
+    width: 100%;
+    background: color-mix(in oklch, var(--_accent) 22%, transparent);
+    box-shadow: none;
+    transition: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      width: 32%;
+      background: radial-gradient(
+        closest-side,
+        var(--motiv-materia-glow),
+        color-mix(in oklch, var(--_accent) 70%, var(--motiv-materia-energy)) 40%,
+        transparent
+      );
+      animation: motiv-materia-progress-drift 2.6s var(--motiv-ease) infinite;
+    }
+  }
+
+  @keyframes motiv-materia-progress-drift {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 320% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-progress__fill {
+      transition: none;
+    }
+
+    .motiv-materia-progress[data-indeterminate] .motiv-materia-progress__fill {
+      background: color-mix(in oklch, var(--_accent) 40%, transparent);
+
+      &::after {
+        animation: none;
+        display: none;
+      }
+    }
+  }
+}

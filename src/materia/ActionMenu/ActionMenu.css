@@ -1,0 +1,129 @@
+@layer motiv.components {
+  /* A slab that holds a stack of carved strips; the strip under focus rises out of it and a vein
+     of energy wakes along its edge. */
+  .motiv-materia-action-menu__content {
+    --_accent: var(--motiv-menu-accent, var(--motiv-color-primary));
+
+    z-index: 20;
+    box-sizing: border-box;
+    display: grid;
+    gap: 2px;
+    min-width: max(var(--radix-dropdown-menu-trigger-width), calc(var(--motiv-space) * 44));
+    max-width: min(
+      calc(var(--motiv-space) * 80),
+      var(--radix-dropdown-menu-content-available-width)
+    );
+    max-height: var(--radix-dropdown-menu-content-available-height);
+    padding: calc(var(--motiv-space) * 1.5);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-menu-color, var(--motiv-color-text));
+    background-color: var(--motiv-menu-bg, var(--motiv-color-surface));
+    background-image: var(--motiv-materia-slab);
+    background-size: var(--motiv-materia-slab-size);
+    border: var(--motiv-materia-line) solid
+      var(
+        --motiv-menu-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 50%, transparent)
+      );
+    border-radius: var(--motiv-menu-radius, var(--motiv-materia-carve));
+    box-shadow: var(--motiv-materia-depth-2);
+    transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+
+    &[data-state="open"] {
+      animation: motiv-materia-menu-in var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  /* Each strip is cut apart from the next by an engraved line. */
+  .motiv-materia-action-menu__item {
+    display: flex;
+    gap: calc(var(--motiv-space) * 2);
+    align-items: center;
+    min-height: calc(var(--motiv-row-height) * 10 / 7);
+    padding: var(--motiv-space) calc(var(--motiv-space) * 3);
+    font-size: var(--motiv-font-size-sm);
+    overflow-wrap: anywhere;
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow: 0 1px 0 color-mix(in oklch, var(--motiv-shadow-color) 12%, transparent);
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    transition:
+      background-color var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    &:last-child {
+      box-shadow: none;
+    }
+
+    &[data-highlighted],
+    &[data-state="open"] {
+      color: var(--_accent);
+      background-color: var(
+        --motiv-menu-bg-hover,
+        color-mix(in oklch, var(--_accent) 10%, var(--motiv-color-surface))
+      );
+      box-shadow:
+        inset 2px 0 0 var(--_accent),
+        inset 12px 0 12px -10px color-mix(in oklch, var(--motiv-materia-energy) 55%, transparent),
+        var(--motiv-materia-depth-1);
+    }
+
+    &[data-disabled] {
+      color: var(--motiv-color-text-muted);
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-materia-action-menu__icon {
+    display: inline-grid;
+    flex: none;
+    width: var(--motiv-icon-size-sm);
+    height: var(--motiv-icon-size-sm);
+
+    & > svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .motiv-materia-action-menu__chevron {
+    flex: none;
+    width: var(--motiv-icon-size-sm);
+    height: var(--motiv-icon-size-sm);
+    margin-inline-start: auto;
+  }
+
+  .motiv-materia-action-menu__text {
+    display: grid;
+    min-width: 0;
+  }
+
+  .motiv-materia-action-menu__reason {
+    font-size: var(--motiv-font-size-xs);
+    color: var(--motiv-color-text-muted);
+  }
+
+  @keyframes motiv-materia-menu-in {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-action-menu__content[data-state="open"] {
+      animation: none;
+    }
+
+    .motiv-materia-action-menu__item {
+      transition: none;
+    }
+  }
+}

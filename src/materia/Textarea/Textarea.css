@@ -1,0 +1,182 @@
+@layer motiv.components {
+  .motiv-materia-textarea {
+    --_accent: var(--motiv-textarea-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 1.5);
+    width: 100%;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+  }
+
+  .motiv-materia-textarea__label {
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: var(--motiv-materia-engrave);
+  }
+
+  /* Same channel as TextField: a vein lights along its floor on focus, an invalid entry cracks it. */
+  .motiv-materia-textarea__channel {
+    --_vein: color-mix(in oklch, var(--_accent), var(--motiv-materia-energy) 35%);
+
+    position: relative;
+    min-width: 0;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    &::before {
+      inset-inline: calc(var(--motiv-space) * 3);
+      inset-block-end: var(--motiv-materia-line);
+      height: calc(var(--motiv-space) * 1.5);
+      background: linear-gradient(90deg, transparent, var(--_vein) 10% 90%, transparent);
+      mask: var(--motiv-materia-vein-mask) center / 100% 100% no-repeat;
+      opacity: 0;
+      scale: 0 1;
+      transform-origin: 0 50%;
+      transition:
+        scale calc(var(--motiv-duration) * 2.5) var(--motiv-ease),
+        opacity var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &::after {
+      inset-inline: calc(var(--motiv-space) * 2);
+      inset-block-end: 0;
+      height: calc(var(--motiv-space) * 3);
+      background: var(--motiv-color-danger);
+      mask: var(--motiv-materia-fissure) center / 100% 100% no-repeat;
+      opacity: 0;
+      transition: opacity var(--motiv-duration) var(--motiv-ease);
+    }
+
+    &:has(> .motiv-materia-textarea__input:focus)::before {
+      opacity: 1;
+      scale: 1;
+    }
+
+    &:has(> .motiv-materia-textarea__input:is([aria-invalid="true"], :user-invalid)) {
+      --_vein: var(--motiv-color-danger);
+
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  .motiv-materia-textarea__input {
+    --_pad: calc(var(--motiv-space) * 2.5);
+    --_veil: color-mix(in oklch, var(--_floor) 60%, transparent);
+    --_floor: var(
+      --motiv-textarea-bg,
+      color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 5%)
+    );
+
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-height: calc(var(--_max-rows) * 1lh + var(--_pad) * 2 + var(--motiv-materia-line) * 2);
+    margin: 0;
+    padding: var(--_pad) calc(var(--motiv-space) * 3.5);
+    overflow-y: auto;
+    font: inherit;
+    line-height: var(--motiv-line-height);
+    color: var(--motiv-textarea-color, var(--motiv-color-text));
+    caret-color: var(--_accent);
+    background-color: var(--_floor);
+    /* A veil of the floor colour keeps the grain quiet behind the text. */
+    background-image: linear-gradient(var(--_veil), var(--_veil)), var(--motiv-materia-grain);
+    border: var(--motiv-materia-line) solid
+      var(--motiv-textarea-border-color, var(--motiv-color-border));
+    border-radius: var(--motiv-textarea-radius, var(--motiv-materia-carve));
+    box-shadow: var(--motiv-materia-inset);
+    outline: none;
+    resize: none;
+    transition:
+      background-color var(--motiv-duration) var(--motiv-ease),
+      border-color var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    &::placeholder {
+      color: var(--motiv-color-text-muted);
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, :focus) {
+        border-color: color-mix(
+          in oklch,
+          var(--motiv-textarea-border-color, var(--motiv-color-border)),
+          var(--_accent) 40%
+        );
+      }
+    }
+
+    &:focus {
+      --_floor: var(--motiv-textarea-bg, var(--motiv-color-surface));
+
+      border-color: var(--_accent);
+      box-shadow:
+        var(--motiv-materia-inset),
+        0 8px 14px -10px color-mix(in oklch, var(--motiv-materia-energy) 80%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+    }
+
+    &:is([aria-invalid="true"], :user-invalid) {
+      border-color: var(--motiv-color-danger);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background-image: none;
+    }
+  }
+
+  .motiv-materia-textarea__hint {
+    margin: 0;
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+  }
+
+  /* An invalid entry turns the hint into its error: danger text behind a faceted "!" mark. */
+  .motiv-materia-textarea:has(
+    .motiv-materia-textarea__input:is([aria-invalid="true"], :user-invalid)
+  ) .motiv-materia-textarea__hint {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--motiv-space) * 1.5);
+    color: var(--motiv-color-danger);
+
+    &::before {
+      content: "!" / "";
+      flex-shrink: 0;
+      display: inline-grid;
+      place-items: center;
+      width: 1.7em;
+      aspect-ratio: 1;
+      font-size: var(--motiv-font-size-xs);
+      font-weight: 700;
+      color: var(--motiv-color-on-danger);
+      background: var(--motiv-color-danger);
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-textarea__input,
+    .motiv-materia-textarea__channel::before,
+    .motiv-materia-textarea__channel::after {
+      transition: none;
+    }
+  }
+}

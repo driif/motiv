@@ -1,0 +1,144 @@
+@layer motiv.components {
+  /* Two layers in one cell: a slab of the material over a bed of crystal (or embers). On hover,
+     keyboard focus on the card or focus inside the hidden layer, the slab fractures back into
+     its top-right corner along a jagged line, with energy glowing at the break. */
+  .motiv-materia-relic-card {
+    --_pad: calc(var(--motiv-space) * 6);
+    --_reveal: 760ms;
+    /* Fracture lines with the same points: at rest beyond the far corner, revealed in the near one. */
+    --_whole: polygon(
+      100% 0,
+      -140% 0,
+      -96% 38%,
+      -78% 70%,
+      -32% 104%,
+      -4% 136%,
+      36% 168%,
+      100% 232%
+    );
+    --_rim: polygon(
+      100% 0,
+      -146% 0,
+      -102% 42%,
+      -84% 74%,
+      -38% 108%,
+      -10% 140%,
+      30% 172%,
+      100% 238%
+    );
+    --_shard: polygon(100% 0, 74% 0, 78% 6%, 80% 11%, 87% 13%, 89% 19%, 94% 21%, 100% 28%);
+    --_shard-rim: polygon(100% 0, 71% 0, 75% 8%, 77% 13%, 84% 16%, 87% 22%, 92% 24%, 100% 31%);
+
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: grid;
+    overflow: hidden;
+    font-size: var(--motiv-font-size);
+    color: var(--motiv-color-text);
+    border-radius: var(--motiv-materia-carve-lg);
+    box-shadow:
+      0 3px 0 color-mix(in oklch, var(--motiv-shadow-color) 22%, var(--motiv-color-surface)),
+      0 4px 2px color-mix(in oklch, var(--motiv-shadow-color) 16%, transparent),
+      0 20px 36px -18px color-mix(in oklch, var(--motiv-shadow-color) 45%, transparent);
+
+    /* The glowing edge of the break, just outside the slab's fracture line. */
+    &::after {
+      content: "";
+      grid-area: 1 / 1;
+      z-index: 1;
+      background: linear-gradient(135deg, var(--motiv-materia-glow), var(--motiv-materia-energy));
+      filter: drop-shadow(0 0 6px var(--motiv-materia-energy));
+      clip-path: var(--_rim);
+      transition: clip-path var(--_reveal) var(--motiv-ease);
+      pointer-events: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  .motiv-materia-relic-card__surface,
+  .motiv-materia-relic-card__beneath {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 3);
+    min-width: 0;
+    padding: var(--_pad);
+  }
+
+  .motiv-materia-relic-card__surface {
+    position: relative;
+    z-index: 2;
+    background: var(--motiv-materia-slab);
+    background-color: var(--motiv-color-surface);
+    background-size: var(--motiv-materia-slab-size);
+    box-shadow: inset 0 1px 0 var(--motiv-materia-highlight);
+    clip-path: var(--_whole);
+    transition: clip-path var(--_reveal) var(--motiv-ease);
+
+    /* A hairline crack in the corner hints that the slab can break. */
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 34%;
+      height: calc(var(--motiv-space) * 10);
+      background: var(--motiv-materia-energy);
+      mask: var(--motiv-materia-fissure) center / 100% 100% no-repeat;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+  }
+
+  .motiv-materia-relic-card__beneath {
+    color: var(--motiv-materia-glow);
+    background:
+      radial-gradient(
+        60% 70% at 100% 0%,
+        color-mix(in oklch, var(--motiv-materia-glow) 40%, transparent),
+        transparent 70%
+      ),
+      conic-gradient(
+        from 200deg at 28% 58%,
+        color-mix(in oklch, var(--motiv-materia-energy) 34%, transparent) 0 7%,
+        transparent 7% 19%,
+        color-mix(in oklch, var(--motiv-materia-glow) 16%, transparent) 19% 30%,
+        transparent 30% 46%,
+        color-mix(in oklch, var(--motiv-materia-energy) 24%, transparent) 46% 53%,
+        transparent 53% 71%,
+        color-mix(in oklch, var(--motiv-materia-glow) 12%, transparent) 71% 79%,
+        transparent 79%
+      ),
+      conic-gradient(
+        from 40deg at 82% 92%,
+        color-mix(in oklch, var(--motiv-materia-energy) 20%, transparent) 0 9%,
+        transparent 9% 24%,
+        color-mix(in oklch, var(--motiv-materia-glow) 14%, transparent) 24% 32%,
+        transparent 32%
+      ),
+      linear-gradient(
+        160deg,
+        color-mix(in oklch, var(--motiv-materia-deep), var(--motiv-materia-energy) 18%),
+        var(--motiv-materia-deep) 75%
+      );
+  }
+
+  .motiv-materia-relic-card:is(:hover, :focus-visible),
+  .motiv-materia-relic-card:has(.motiv-materia-relic-card__beneath:focus-within) {
+    --_whole: var(--_shard);
+    --_rim: var(--_shard-rim);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-relic-card::after,
+    .motiv-materia-relic-card__surface {
+      transition: none;
+    }
+  }
+}

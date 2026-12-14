@@ -1,0 +1,167 @@
+@layer motiv.components {
+  .motiv-materia-switch {
+    --_accent: var(--motiv-switch-accent, var(--motiv-color-secondary));
+
+    font-size: var(--motiv-font-size);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 3);
+    min-height: max(24px, calc(var(--motiv-space) * 11));
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-switch-color, var(--motiv-color-text));
+  }
+
+  /* A channel cut into the stone. Turning it on lets energy flow along the groove. */
+  .motiv-materia-switch__track {
+    --_w: calc(var(--motiv-space) * 14);
+    --_knob: calc(var(--motiv-space) * 5);
+    --_gap: calc(var(--motiv-space) - var(--motiv-materia-line));
+
+    position: relative;
+    isolation: isolate;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: var(--_w);
+    min-height: calc(var(--motiv-space) * 7);
+    padding: 0;
+    background-color: var(
+      --motiv-switch-bg,
+      color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 9%)
+    );
+    border: var(--motiv-materia-line) solid
+      var(
+        --motiv-switch-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 60%, transparent)
+      );
+    border-radius: var(--motiv-switch-radius, 999px 940px 999px 960px);
+    box-shadow: var(--motiv-materia-inset);
+    cursor: pointer;
+    transition: border-color var(--motiv-duration) var(--motiv-ease);
+
+    /* The energy fill and its brighter vein draw themselves from the left. */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      z-index: -1;
+      border-radius: inherit;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path var(--motiv-duration) var(--motiv-ease);
+      pointer-events: none;
+    }
+
+    &::before {
+      background: linear-gradient(
+        90deg,
+        color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 20%),
+        var(--_accent) 55%,
+        color-mix(in oklch, var(--_accent), var(--motiv-materia-energy) 45%)
+      );
+      box-shadow:
+        inset 0 2px 3px color-mix(in oklch, var(--motiv-materia-deep) 35%, transparent),
+        inset 0 0 8px color-mix(in oklch, var(--motiv-materia-energy) 50%, transparent);
+    }
+
+    &::after {
+      inset: 22% 10%;
+      background: var(--motiv-materia-glow);
+      mask: var(--motiv-materia-vein-mask) center / 100% 100% no-repeat;
+      filter: drop-shadow(0 0 3px var(--motiv-materia-energy));
+      transition-delay: 60ms;
+    }
+
+    &[aria-checked="true"] {
+      border-color: var(
+        --motiv-switch-border-color,
+        color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 30%)
+      );
+
+      &::before,
+      &::after {
+        clip-path: inset(0);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-materia-switch__label {
+    cursor: pointer;
+
+    :disabled + & {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  /* A carved pebble resting in the channel; it takes the light when the switch is on. */
+  .motiv-materia-switch__knob {
+    position: absolute;
+    top: 50%;
+    left: var(--_gap);
+    box-sizing: border-box;
+    width: var(--_knob);
+    height: var(--_knob);
+    background-color: color-mix(
+      in oklch,
+      var(--motiv-color-surface),
+      var(--motiv-color-border) 22%
+    );
+    background-image: var(--motiv-materia-grain);
+    border: var(--motiv-materia-line) solid var(--motiv-color-border);
+    border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%;
+    box-shadow: var(--motiv-materia-depth-1);
+    translate: 0 -50%;
+    transition:
+      translate var(--motiv-duration) var(--motiv-ease),
+      scale var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    [aria-checked="true"] > & {
+      translate: calc(var(--_w) - var(--_knob) - var(--_gap) * 2 - var(--motiv-materia-line) * 2)
+        -50%;
+      border-color: color-mix(in oklch, var(--motiv-materia-glow) 70%, transparent);
+      box-shadow: var(--motiv-materia-depth-1), var(--motiv-materia-glow-shadow);
+    }
+
+    :active:not(:disabled) > & {
+      scale: 0.92;
+    }
+  }
+
+  @media (hover: hover) {
+    .motiv-materia-switch__track:hover:not(:disabled) {
+      border-color: color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-color-border));
+
+      & > .motiv-materia-switch__knob {
+        box-shadow: var(--motiv-materia-depth-2);
+      }
+
+      &[aria-checked="true"] > .motiv-materia-switch__knob {
+        box-shadow: var(--motiv-materia-depth-2), var(--motiv-materia-glow-shadow);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-switch__track,
+    .motiv-materia-switch__track::before,
+    .motiv-materia-switch__track::after,
+    .motiv-materia-switch__knob {
+      transition: none;
+    }
+
+    .motiv-materia-switch__track:active > .motiv-materia-switch__knob {
+      scale: none;
+    }
+  }
+}

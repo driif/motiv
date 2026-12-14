@@ -4,22 +4,24 @@ import { examples } from '../site/src/examples.mjs';
 
 // Bytes, about 15% above the sizes measured when the budget was set; raise them on purpose.
 const pages = {
-  // Raised from 23_000 for the home page's example apps section (measured 24_689).
-  'index.html': 28_500,
+  // Raised from 28_500 for the fifth style's card and tour stop (measured 29_846).
+  'index.html': 34_500,
   // Raised from 56_000 for the sidebar's Overview example link (measured 56_074).
   'kinetic/index.html': 64_500,
   'drawn/index.html': 82_000,
   'matrix/index.html': 83_000,
   'comic/index.html': 73_500,
+  'materia/index.html': 85_000,
 };
-// Every generated component page, /<style>/<slug>/; the largest measured 49_259 (kinetic table),
-// raised from 48_500 for the sidebar's Examples group.
-const componentPage = 52_000;
+// Every generated component page, /<style>/<slug>/; the largest measured 56_918 (materia table,
+// the longest sidebar).
+const componentPage = 65_500;
 // Example app pages, /<style>/examples/<id>/, carry a whole app's highlighted source; the largest
-// measured 102_277 (kinetic overview).
-const examplePage = 105_000;
-// Raised from 550_000 for comic.css, the fourth style's stylesheet (measured 627_485).
-const totalCss = 720_000;
+// measured 108_443 (materia overview).
+const examplePage = 125_000;
+// Raised from 720_000 for materia.css, the fifth style's stylesheet and its textures
+// (measured 871_682).
+const totalCss = 1_000_000;
 const largestJs = 245_000;
 
 const dist = new URL('../site/dist/', import.meta.url);

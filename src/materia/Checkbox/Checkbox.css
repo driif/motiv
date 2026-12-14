@@ -1,0 +1,143 @@
+@layer motiv.components {
+  .motiv-materia-checkbox {
+    --_accent: var(--motiv-checkbox-accent, var(--motiv-color-primary));
+
+    font-size: var(--motiv-font-size);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    min-height: max(24px, calc(var(--motiv-space) * 11));
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-checkbox-color, var(--motiv-color-text));
+    cursor: pointer;
+  }
+
+  /* A square socket sunk into the stone; ticking sets a faceted gem into it. */
+  .motiv-materia-checkbox__box {
+    position: relative;
+    isolation: isolate;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: calc(var(--motiv-space) * 6);
+    height: calc(var(--motiv-space) * 6);
+    background: color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 7%);
+    border: var(--motiv-materia-line) solid
+      var(
+        --motiv-checkbox-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 70%, transparent)
+      );
+    border-radius: var(--motiv-checkbox-radius, var(--motiv-materia-carve-sm));
+    box-shadow: var(--motiv-materia-inset);
+    transition:
+      border-color var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease),
+      transform var(--motiv-duration) var(--motiv-ease);
+
+    /* The gem: eight uneven facets lit from the top left. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      z-index: -1;
+      clip-path: polygon(30% 0, 74% 4%, 100% 32%, 96% 72%, 68% 100%, 26% 96%, 0 70%, 4% 28%);
+      background:
+        linear-gradient(
+          140deg,
+          color-mix(in oklch, var(--_accent), var(--motiv-materia-glow) 55%) 0 22%,
+          transparent 22%
+        ),
+        conic-gradient(
+          from 20deg at 42% 40%,
+          color-mix(in oklch, var(--_accent), var(--motiv-materia-glow) 30%),
+          var(--_accent) 25%,
+          color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 30%) 50%,
+          var(--_accent) 72%,
+          color-mix(in oklch, var(--_accent), var(--motiv-materia-glow) 30%)
+        );
+      opacity: 0;
+      scale: 0.4;
+      transition:
+        opacity var(--motiv-duration) var(--motiv-ease),
+        scale var(--motiv-duration) var(--motiv-ease);
+    }
+
+    & > svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--motiv-color-on-primary);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 2px color-mix(in oklch, var(--motiv-materia-glow) 70%, transparent));
+    }
+  }
+
+  .motiv-materia-checkbox__tick,
+  .motiv-materia-checkbox__dash {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--motiv-duration) var(--motiv-ease) 80ms;
+  }
+
+  .motiv-materia-checkbox__input:is(:checked, :indeterminate) + .motiv-materia-checkbox__box {
+    border-color: var(
+      --motiv-checkbox-border-color,
+      color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 25%)
+    );
+    box-shadow:
+      var(--motiv-materia-inset),
+      0 0 10px color-mix(in oklch, var(--motiv-materia-energy) 45%, transparent);
+
+    &::before {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .motiv-materia-checkbox__input:checked:not(:indeterminate) + * .motiv-materia-checkbox__tick,
+  .motiv-materia-checkbox__input:indeterminate + * .motiv-materia-checkbox__dash {
+    stroke-dashoffset: 0;
+  }
+
+  .motiv-materia-checkbox__input:focus-visible + .motiv-materia-checkbox__box {
+    outline: 2px solid var(--motiv-materia-focus);
+    outline-offset: 3px;
+  }
+
+  .motiv-materia-checkbox__input:disabled ~ * {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .motiv-materia-checkbox:active .motiv-materia-checkbox__input:not(:disabled) + * {
+    transform: translateY(1px);
+    box-shadow: inset 0 3px 4px color-mix(in oklch, var(--motiv-shadow-color) 32%, transparent);
+  }
+
+  @media (hover: hover) {
+    .motiv-materia-checkbox:hover
+      .motiv-materia-checkbox__input:not(:disabled, :checked, :indeterminate)
+      + * {
+      border-color: color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-color-border));
+      box-shadow:
+        var(--motiv-materia-inset),
+        inset 0 0 8px color-mix(in oklch, var(--motiv-materia-energy) 30%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-checkbox__box,
+    .motiv-materia-checkbox__box::before,
+    .motiv-materia-checkbox__tick,
+    .motiv-materia-checkbox__dash {
+      transition: none;
+    }
+
+    .motiv-materia-checkbox:active .motiv-materia-checkbox__input:not(:disabled) + * {
+      transform: none;
+    }
+  }
+}

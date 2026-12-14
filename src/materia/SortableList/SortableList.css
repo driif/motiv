@@ -1,0 +1,174 @@
+@layer motiv.components {
+  /* A stack of tablets cut from the slab (marble by day, oak strips by night). The list's own
+     ::before is the drop slot: a recess engraved into the ground where the lifted tablet lands. */
+  .motiv-materia-sortable {
+    --_energy: var(--motiv-materia-energy);
+    --_groove: color-mix(in oklch, var(--motiv-color-text) 45%, transparent);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--motiv-space) * 2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size);
+    color: var(--motiv-color-text);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--_slot-w);
+      height: var(--_slot-h);
+      transform: translate(var(--_slot-x), var(--_slot-y));
+      border-radius: var(--motiv-materia-carve-sm);
+      background: color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 7%);
+      box-shadow:
+        var(--motiv-materia-inset),
+        inset 0 0 0 var(--motiv-materia-line) color-mix(in oklch, var(--_energy) 40%, transparent),
+        0 0 14px -4px color-mix(in oklch, var(--_energy) 45%, transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &[data-over]::before {
+      opacity: 1;
+    }
+  }
+
+  .motiv-materia-sortable__item {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2);
+    min-height: var(--motiv-field-height);
+    padding: var(--motiv-space) calc(var(--motiv-space) * 4) var(--motiv-space) var(--motiv-space);
+    background-color: var(--motiv-color-surface);
+    background-image: var(--motiv-materia-slab);
+    background-size: var(--motiv-materia-slab-size);
+    border: var(--motiv-materia-line) solid
+      color-mix(in oklch, var(--motiv-color-border) 30%, transparent);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow: var(--motiv-materia-depth-1);
+    transition:
+      rotate var(--motiv-duration) var(--motiv-ease),
+      scale var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    /* Raised out of its row: tilted, lifted a level and lit along its edge by the energy. */
+    &[data-lifted] {
+      z-index: 1;
+      rotate: -1.2deg;
+      scale: 1.02;
+      box-shadow:
+        var(--motiv-materia-depth-3),
+        inset 0 0 0 var(--motiv-materia-line) color-mix(in oklch, var(--_energy) 75%, transparent),
+        var(--motiv-materia-glow-shadow);
+    }
+
+    &[data-settling] {
+      animation: motiv-materia-sortable-settle var(--motiv-duration) var(--motiv-ease);
+    }
+  }
+
+  /* While a tablet is lifted the others glide to make room; the pointer-held one follows at once. */
+  .motiv-materia-sortable[data-dragging]
+  > .motiv-materia-sortable__item:not([data-lifted="pointer"]) {
+    transition:
+      transform var(--motiv-duration) var(--motiv-ease),
+      rotate var(--motiv-duration) var(--motiv-ease),
+      scale var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+  }
+
+  /* The grip: three short grooves engraved into the tablet; energy runs into them when it wakes. */
+  .motiv-materia-sortable__handle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: calc(var(--motiv-space) * 8);
+    min-height: calc(var(--motiv-space) * 8);
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--motiv-materia-carve-sm);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    @media (hover: hover) {
+      &:hover {
+        --_groove: color-mix(in oklch, var(--_energy) 80%, var(--motiv-materia-deep));
+
+        box-shadow: var(--motiv-materia-inset);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .motiv-materia-sortable__item[data-lifted] .motiv-materia-sortable__handle {
+    --_groove: var(--_energy);
+
+    cursor: grabbing;
+  }
+
+  .motiv-materia-sortable__grip {
+    width: calc(var(--motiv-space) * 3.5);
+    height: calc(var(--motiv-space) * 3.5);
+    background:
+      linear-gradient(
+        var(--_groove) 0 1.5px,
+        var(--motiv-materia-highlight) 1.5px 2.5px,
+        transparent 2.5px
+      )
+      0 0 / 100% calc(var(--motiv-space) * 1.25) repeat-y;
+  }
+
+  .motiv-materia-sortable__body {
+    display: grid;
+    gap: calc(var(--motiv-space) * 0.5);
+    min-width: 0;
+  }
+
+  .motiv-materia-sortable__label {
+    text-shadow: var(--motiv-materia-engrave);
+  }
+
+  .motiv-materia-sortable__content {
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+  }
+
+  @keyframes motiv-materia-sortable-settle {
+    from {
+      transform: translate(var(--_settle-x), var(--_settle-y));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-sortable__item,
+    .motiv-materia-sortable[data-dragging]
+      > .motiv-materia-sortable__item:not([data-lifted="pointer"]) {
+      transition: none;
+
+      &[data-lifted] {
+        rotate: none;
+        scale: none;
+      }
+
+      &[data-settling] {
+        animation: none;
+      }
+    }
+  }
+}

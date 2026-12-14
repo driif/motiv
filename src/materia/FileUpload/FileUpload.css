@@ -1,0 +1,190 @@
+@layer motiv.components {
+  .motiv-materia-file-upload {
+    --_accent: var(--motiv-color-primary);
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 4);
+    width: 100%;
+    min-width: 0;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  /* A basin carved into the ground under a Roman arch: an elliptical crown across the full
+     width, small unequal feet. Light pools in it while the pointer or a dragged file is over it. */
+  .motiv-materia-file-upload__niche {
+    --_edge: var(--motiv-color-border);
+    --_light: transparent;
+    --_floor: color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 6%);
+    --_veil: color-mix(in oklch, var(--_floor) 60%, transparent);
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: calc(var(--motiv-control-height) * 3);
+    padding: calc(var(--motiv-space) * 8) calc(var(--motiv-space) * 4) calc(var(--motiv-space) * 5);
+    background-color: var(--_floor);
+    background-image:
+      radial-gradient(70% 80% at 50% 0%, var(--_light), transparent 75%),
+      linear-gradient(var(--_veil), var(--_veil)), var(--motiv-materia-grain);
+    border: var(--motiv-materia-line) solid var(--_edge);
+    border-radius:
+      50% 50% 4px 9px / calc(var(--motiv-space) * 14) calc(var(--motiv-space) * 14) 8px 3px;
+    box-shadow:
+      inset 0 8px 14px -6px color-mix(in oklch, var(--motiv-shadow-color) 30%, transparent),
+      var(--motiv-materia-inset);
+    transition:
+      border-color var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    @media (hover: hover) {
+      &:has(> .motiv-materia-file-upload__input:hover:not(:disabled)) {
+        --_edge: color-mix(in oklch, var(--motiv-color-border), var(--_accent) 45%);
+        --_light: color-mix(in oklch, var(--motiv-materia-energy) 16%, transparent);
+      }
+    }
+
+    &:has(> .motiv-materia-file-upload__input:focus-visible) {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+    }
+
+    &[data-dragging] {
+      --_edge: var(--_accent);
+      --_light: color-mix(in oklch, var(--motiv-materia-energy) 40%, transparent);
+
+      box-shadow:
+        inset 0 8px 14px -6px color-mix(in oklch, var(--motiv-shadow-color) 30%, transparent),
+        var(--motiv-materia-inset),
+        var(--motiv-materia-glow-shadow);
+    }
+
+    &:has(> .motiv-materia-file-upload__input:disabled) {
+      opacity: 0.5;
+      background-image: none;
+    }
+  }
+
+  .motiv-materia-file-upload__input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+
+    &::file-selector-button {
+      cursor: pointer;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  /* Carved lettering under a small inlaid gem. */
+  .motiv-materia-file-upload__picker {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--motiv-space) * 2);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-xl);
+    line-height: 1.1;
+    text-align: center;
+    text-shadow: var(--motiv-materia-engrave);
+
+    &::before {
+      content: "";
+      width: calc(var(--motiv-space) * 4);
+      aspect-ratio: 1;
+      background: linear-gradient(
+        140deg,
+        var(--motiv-materia-glow),
+        var(--_accent) 55%,
+        color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 45%)
+      );
+      clip-path: polygon(50% 0, 100% 38%, 80% 100%, 20% 100%, 0 38%);
+    }
+  }
+
+  .motiv-materia-file-upload__list {
+    display: grid;
+    gap: calc(var(--motiv-space) * 3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Each file is a small tablet of the slab material. */
+  .motiv-materia-file-upload__row {
+    display: grid;
+    gap: calc(var(--motiv-space) * 2);
+    min-width: 0;
+    padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 4);
+    font-weight: 700;
+    background: var(--motiv-materia-slab);
+    background-color: var(--motiv-color-surface);
+    background-size: var(--motiv-materia-slab-size);
+    border: var(--motiv-materia-line) solid
+      color-mix(in oklch, var(--motiv-color-border) 35%, transparent);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow: var(--motiv-materia-depth-1);
+
+    &:nth-child(even) {
+      border-radius: var(--motiv-materia-carve);
+    }
+  }
+
+  .motiv-materia-file-upload__progress {
+    min-width: 0;
+  }
+
+  .motiv-materia-file-upload__details,
+  .motiv-materia-file-upload__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--motiv-space) * 2);
+  }
+
+  .motiv-materia-file-upload__details {
+    justify-content: space-between;
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--motiv-color-text-muted);
+  }
+
+  /* The message in text colour behind a faceted danger "!" mark. */
+  .motiv-materia-file-upload__error {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--motiv-space) * 2);
+    margin: 0;
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 400;
+
+    &::before {
+      content: "!" / "";
+      flex-shrink: 0;
+      display: inline-grid;
+      place-items: center;
+      width: 1.7em;
+      aspect-ratio: 1;
+      font-size: var(--motiv-font-size-xs);
+      font-weight: 700;
+      color: var(--motiv-color-on-danger);
+      background: var(--motiv-color-danger);
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-file-upload__niche {
+      transition: none;
+    }
+  }
+}

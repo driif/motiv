@@ -1,7 +1,7 @@
 import { buttonClassName, SegmentedControl } from '@driif/motiv';
 import { useState } from 'react';
 
-const styles = ['kinetic', 'drawn', 'matrix', 'comic'];
+const styles = ['kinetic', 'drawn', 'matrix', 'comic', 'materia'];
 const options = styles.map((style) => ({ value: style, label: style }));
 
 // Rendered client-only, so the frame loads the visitor's last style without loading kinetic first.

@@ -1,0 +1,389 @@
+@layer motiv.tokens, motiv.base, motiv.components;
+
+@import "./tokens.css";
+@import "./base.css";
+@import "../materia/Button/Button.css";
+@import "../materia/IconButton/IconButton.css";
+@import "../materia/Link/Link.css";
+@import "../materia/Card/Card.css";
+@import "../materia/Badge/Badge.css";
+@import "../materia/TextField/TextField.css";
+@import "../materia/DatePicker/DatePicker.css";
+@import "../materia/Textarea/Textarea.css";
+@import "../materia/OtpInput/OtpInput.css";
+@import "../materia/Checkbox/Checkbox.css";
+@import "../materia/Chips/Chips.css";
+@import "../materia/Radio/Radio.css";
+@import "../materia/Progress/Progress.css";
+@import "../materia/FileUpload/FileUpload.css";
+@import "../materia/ThemeToggle/ThemeToggle.css";
+@import "../materia/Select/Select.css";
+@import "../materia/MultiSelect/MultiSelect.css";
+@import "../materia/MenuButton/MenuButton.css";
+@import "../materia/Tabs/Tabs.css";
+@import "../materia/SegmentedControl/SegmentedControl.css";
+@import "../materia/Nav/Nav.css";
+@import "../materia/Switch/Switch.css";
+@import "../materia/Slider/Slider.css";
+@import "../materia/Tooltip/Tooltip.css";
+@import "../materia/CommandMenu/CommandMenu.css";
+@import "../materia/Accordion/Accordion.css";
+@import "../materia/Stepper/Stepper.css";
+@import "../materia/Carousel/Carousel.css";
+@import "../materia/Toast/Toast.css";
+@import "../materia/Dialog/Dialog.css";
+@import "../materia/Confirm/Confirm.css";
+@import "../materia/Table/Table.css";
+@import "../data-table/DataTable/DataTable.css";
+@import "../materia/ActionMenu/ActionMenu.css";
+@import "../materia/SplitButton/SplitButton.css";
+@import "../materia/NotificationList/NotificationList.css";
+@import "../materia/Splitter/Splitter.css";
+@import "../markdown/Markdown/Markdown.css";
+@import "../materia/markdown/Markdown/Markdown.css";
+@import "../markdown/MarkdownEditor/MarkdownEditor.css";
+@import "../materia/markdown/MarkdownEditor/MarkdownEditor.css";
+@import "../materia/RuneScale/RuneScale.css";
+@import "../materia/Astrolabe/Astrolabe.css";
+@import "../materia/SortableList/SortableList.css";
+@import "../materia/MoonPhases/MoonPhases.css";
+@import "../materia/Orrery/Orrery.css";
+@import "../materia/Board/Board.css";
+@import "../materia/RelicCard/RelicCard.css";
+@import "../materia/Divider/Divider.css";
+@import "../materia/Eclipse/Eclipse.css";
+@import "../materia/Inlay/Inlay.css";
+
+@layer motiv.tokens {
+  /* tokens.css carries the kinetic palette; materia is carved marble by day and oak by night. */
+  :root {
+    --motiv-radius: 0.5rem;
+    --motiv-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --motiv-font-title: "EB Garamond", "Cormorant Garamond", Garamond, "Times New Roman", serif;
+    --motiv-ease: cubic-bezier(0.22, 0.75, 0.25, 1);
+    --motiv-duration: 240ms;
+    --motiv-materia-breath: 5.5s;
+    --motiv-materia-line: 1px;
+    /* Unequal carved radii and chipped corners: no two corners of a piece are cut alike. */
+    --motiv-materia-carve-sm: 3px 7px 4px 9px / 7px 4px 8px 3px;
+    --motiv-materia-carve: 6px 14px 8px 18px / 12px 6px 16px 9px;
+    --motiv-materia-carve-lg: 10px 26px 14px 32px / 24px 12px 28px 14px;
+    --motiv-materia-cut-sm: polygon(
+      0 4px,
+      4px 0,
+      calc(100% - 7px) 0,
+      100% 3px,
+      100% calc(100% - 5px),
+      calc(100% - 3px) 100%,
+      6px 100%,
+      0 calc(100% - 4px)
+    );
+    --motiv-materia-cut: polygon(
+      0 7px,
+      6px 0,
+      calc(100% - 12px) 0,
+      100% 5px,
+      100% calc(100% - 9px),
+      calc(100% - 5px) 100%,
+      10px 100%,
+      0 calc(100% - 6px)
+    );
+    --motiv-materia-cut-lg: polygon(
+      0 12px,
+      14px 0,
+      38% 0,
+      calc(38% + 6px) 3px,
+      calc(100% - 22px) 0,
+      100% 9px,
+      100% calc(100% - 16px),
+      calc(100% - 9px) 100%,
+      62% 100%,
+      calc(62% - 5px) calc(100% - 2px),
+      18px 100%,
+      0 calc(100% - 10px)
+    );
+    /* Masks for the energy that wakes inside a piece: a jagged crack and a branching vein. */
+    --motiv-materia-fissure: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M-2 30 L9 27 L15 31 L27 22 L34 24 L43 15 L52 18 L58 11 L67 13 L74 6 L83 9 L91 3 L102 1 M43 15 L46 25 L41 33 M74 6 L77 14' fill='none' stroke='black' stroke-width='1.4' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --motiv-materia-vein-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 C20 6 30 14 52 9 S88 5 104 11 S150 15 166 8 S190 9 200 10' fill='none' stroke='black' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+    --motiv-shadow-color: rgb(16 46 53);
+    --motiv-color-primary: #007a73;
+    --motiv-color-on-primary: #f4fffd;
+    --motiv-color-secondary: #12634f;
+    --motiv-color-on-secondary: #f4fffd;
+    --motiv-color-danger: #a3304b;
+    --motiv-color-on-danger: #fff6f7;
+    --motiv-color-primary-hover-mix: black;
+    --motiv-color-danger-hover-mix: black;
+    --motiv-color-success: #1e7a4e;
+    --motiv-color-warning: #8a5a0a;
+    --motiv-color-bg: #f5f7f5;
+    --motiv-color-surface: #fcfdfb;
+    --motiv-color-text: #103c40;
+    --motiv-color-border: #6e8d89;
+    --motiv-materia-energy: #21e2ce;
+    --motiv-materia-glow: #97fff1;
+    --motiv-materia-rare: #7a4bae;
+    --motiv-materia-deep: #102e35;
+    --motiv-materia-vein: #b4c9c5;
+    --motiv-materia-highlight: rgb(255 255 255 / 0.9);
+    --motiv-materia-focus: #007a73;
+    --motiv-materia-ground:
+      var(--motiv-materia-marble-fissures), var(--motiv-materia-marble-veins),
+      var(--motiv-materia-marble-veins-fine), var(--motiv-materia-marble-grain);
+    --motiv-materia-ground-size: 1400px 1000px, 1100px 900px, 560px 640px, 280px 280px;
+    --motiv-materia-slab:
+      var(--motiv-materia-marble-veins-fine), var(--motiv-materia-marble-grain),
+      linear-gradient(165deg, #ffffff 0%, #f6f9f7 45%, #edf2f0 100%);
+    --motiv-materia-slab-size: 560px 640px, 280px 280px, 100% 100%;
+    --motiv-materia-grain: var(--motiv-materia-marble-grain);
+    --motiv-materia-marble-veins: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='900'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0021 0.0043' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0.45 0 0 0 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.45 0 0 0 0 0.46 0.3 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+    --motiv-materia-marble-veins-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='640'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.0045' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0 0.6 0 0 0 0 0 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.55 0 0 0 0 0.55 0.16 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+    --motiv-materia-marble-fissures: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0017 0.0026' numOctaves='5' seed='29' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.8 0 0 0 0 0.75 0.7 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+    --motiv-materia-marble-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.33 0 0 0 0 0.34 0.55 0 0 0 -0.27'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --motiv-shadow-color: rgb(10 5 3);
+    --motiv-color-primary: #f46a40;
+    --motiv-color-on-primary: #1a0f0a;
+    --motiv-color-secondary: #8d1632;
+    --motiv-color-on-secondary: #f2e2cf;
+    --motiv-color-danger: #ff6b4a;
+    --motiv-color-on-danger: #1a0f0a;
+    --motiv-color-primary-hover-mix: white;
+    --motiv-color-danger-hover-mix: white;
+    --motiv-color-success: #6fcf8f;
+    --motiv-color-warning: #f2b34a;
+    --motiv-color-bg: #291b14;
+    --motiv-color-surface: #38251b;
+    --motiv-color-text: #f2e2cf;
+    --motiv-color-border: #8a6a58;
+    --motiv-materia-energy: #ff591c;
+    --motiv-materia-glow: #ffab52;
+    --motiv-materia-rare: #f44336;
+    --motiv-materia-deep: #160e0b;
+    --motiv-materia-vein: #1e130e;
+    --motiv-materia-highlight: rgb(255 226 196 / 0.14);
+    --motiv-materia-focus: #ffab52;
+    --motiv-materia-ground:
+      var(--motiv-materia-oak-char), var(--motiv-materia-oak-grain), var(--motiv-materia-oak-fibres);
+    --motiv-materia-ground-size: 1300px 900px, 1200px 700px, 900px 520px;
+    --motiv-materia-slab:
+      var(--motiv-materia-oak-grain), var(--motiv-materia-oak-fibres),
+      linear-gradient(170deg, #614330 0%, #503826 55%, #45301f 100%);
+    --motiv-materia-slab-size: 600px 340px, 450px 260px, 100% 100%;
+    --motiv-materia-grain: var(--motiv-materia-oak-fibres);
+    --motiv-materia-oak-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0024 0.055' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.04 0 0 0 0 0.03 1.2 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+    --motiv-materia-oak-fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.16' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.68 0 0 0 0 0.47 0 0 0 0 0.33 0.75 0 0 0 -0.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+    --motiv-materia-oak-char: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1300' height='900'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.009' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.03 0 0 0 0 0.02 2.4 0 0 0 -1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --motiv-shadow-color: rgb(10 5 3);
+      --motiv-color-primary: #f46a40;
+      --motiv-color-on-primary: #1a0f0a;
+      --motiv-color-secondary: #8d1632;
+      --motiv-color-on-secondary: #f2e2cf;
+      --motiv-color-danger: #ff6b4a;
+      --motiv-color-on-danger: #1a0f0a;
+      --motiv-color-primary-hover-mix: white;
+      --motiv-color-danger-hover-mix: white;
+      --motiv-color-success: #6fcf8f;
+      --motiv-color-warning: #f2b34a;
+      --motiv-color-bg: #291b14;
+      --motiv-color-surface: #38251b;
+      --motiv-color-text: #f2e2cf;
+      --motiv-color-border: #8a6a58;
+      --motiv-materia-energy: #ff591c;
+      --motiv-materia-glow: #ffab52;
+      --motiv-materia-rare: #f44336;
+      --motiv-materia-deep: #160e0b;
+      --motiv-materia-vein: #1e130e;
+      --motiv-materia-highlight: rgb(255 226 196 / 0.14);
+      --motiv-materia-focus: #ffab52;
+      --motiv-materia-ground:
+        var(--motiv-materia-oak-char), var(--motiv-materia-oak-grain),
+        var(--motiv-materia-oak-fibres);
+      --motiv-materia-ground-size: 1300px 900px, 1200px 700px, 900px 520px;
+      --motiv-materia-slab:
+        var(--motiv-materia-oak-grain), var(--motiv-materia-oak-fibres),
+        linear-gradient(170deg, #614330 0%, #503826 55%, #45301f 100%);
+      --motiv-materia-slab-size: 600px 340px, 450px 260px, 100% 100%;
+      --motiv-materia-grain: var(--motiv-materia-oak-fibres);
+      --motiv-materia-oak-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0024 0.055' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.04 0 0 0 0 0.03 1.2 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+      --motiv-materia-oak-fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.16' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.68 0 0 0 0 0.47 0 0 0 0 0.33 0.75 0 0 0 -0.36'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+      --motiv-materia-oak-char: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1300' height='900'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.009' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.03 0 0 0 0 0.02 2.4 0 0 0 -1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+    }
+  }
+
+  /* Re-declared on every [data-theme] element, like the derived tokens in tokens.css,
+     so a themed subtree carves its depth and light in its own colours. */
+  :where(:root, [data-theme]) {
+    --motiv-shadow-sm: 0 1px 2px color-mix(in oklch, var(--motiv-shadow-color) 16%, transparent);
+    --motiv-shadow-md:
+      0 2px 3px color-mix(in oklch, var(--motiv-shadow-color) 14%, transparent),
+      0 10px 22px -8px color-mix(in oklch, var(--motiv-shadow-color) 30%, transparent);
+    --motiv-shadow-lg:
+      0 3px 6px color-mix(in oklch, var(--motiv-shadow-color) 16%, transparent),
+      0 24px 48px -16px color-mix(in oklch, var(--motiv-shadow-color) 40%, transparent);
+    --motiv-focus-ring: 0 0 0 2px var(--motiv-color-bg), 0 0 0 4px var(--motiv-materia-focus);
+    /* Raised pieces: a lit top edge, a darker bevel at the foot and a soft cast shadow. */
+    --motiv-materia-depth-1:
+      inset 0 1px 0 var(--motiv-materia-highlight),
+      inset 0 -2px 0 color-mix(in oklch, var(--motiv-shadow-color) 12%, transparent),
+      0 1px 2px color-mix(in oklch, var(--motiv-shadow-color) 18%, transparent),
+      0 4px 10px -4px color-mix(in oklch, var(--motiv-shadow-color) 26%, transparent);
+    --motiv-materia-depth-2:
+      inset 0 1px 0 var(--motiv-materia-highlight),
+      inset 0 -3px 0 color-mix(in oklch, var(--motiv-shadow-color) 14%, transparent),
+      0 2px 3px color-mix(in oklch, var(--motiv-shadow-color) 18%, transparent),
+      0 12px 24px -10px color-mix(in oklch, var(--motiv-shadow-color) 36%, transparent);
+    --motiv-materia-depth-3:
+      inset 0 1px 0 var(--motiv-materia-highlight),
+      inset 0 -4px 0 color-mix(in oklch, var(--motiv-shadow-color) 16%, transparent),
+      0 4px 6px color-mix(in oklch, var(--motiv-shadow-color) 18%, transparent),
+      0 28px 52px -18px color-mix(in oklch, var(--motiv-shadow-color) 46%, transparent);
+    /* A channel cut into the material: shadow along the top inner edge, light along the foot. */
+    --motiv-materia-inset:
+      inset 0 2px 3px color-mix(in oklch, var(--motiv-shadow-color) 26%, transparent),
+      inset 0 -1px 0 var(--motiv-materia-highlight);
+    --motiv-materia-engrave:
+      0 1px 0 var(--motiv-materia-highlight),
+      0 -1px 0 color-mix(in oklch, var(--motiv-shadow-color) 22%, transparent);
+    --motiv-materia-glow-shadow:
+      0 0 6px color-mix(in oklch, var(--motiv-materia-energy) 70%, transparent),
+      0 0 18px color-mix(in oklch, var(--motiv-materia-energy) 35%, transparent);
+  }
+}
+
+@layer motiv.base {
+  /* The urls are relative to this file, which build-css publishes as dist/materia.css next to dist/fonts. */
+  @font-face {
+    font-family: "EB Garamond";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./fonts/eb-garamond-latin-400.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "EB Garamond";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("./fonts/eb-garamond-latin-700.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./fonts/inter-latin-400.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("./fonts/inter-latin-700.woff2") format("woff2");
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  .motiv-materia-ground {
+    background-color: var(--motiv-color-bg);
+    background-image: var(--motiv-materia-ground);
+    background-size: var(--motiv-materia-ground-size);
+  }
+
+  .motiv-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ThemeToggle reveals the next material through a fracture: marble cracks open onto oak. */
+  ::view-transition-new(root) {
+    animation: motiv-materia-fracture 900ms var(--motiv-ease) both;
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  @keyframes motiv-materia-fracture {
+    from {
+      clip-path: polygon(
+        48% 0,
+        52% 0,
+        50% 22%,
+        54% 41%,
+        49% 63%,
+        53% 81%,
+        51% 100%,
+        49% 100%,
+        47% 80%,
+        51% 62%,
+        46% 42%,
+        50% 21%
+      );
+    }
+    55% {
+      clip-path: polygon(
+        30% 0,
+        68% 0,
+        62% 22%,
+        74% 41%,
+        64% 63%,
+        76% 81%,
+        70% 100%,
+        28% 100%,
+        24% 80%,
+        36% 62%,
+        22% 42%,
+        38% 21%
+      );
+    }
+    to {
+      clip-path: polygon(
+        -40% 0,
+        140% 0,
+        140% 22%,
+        140% 41%,
+        140% 63%,
+        140% 81%,
+        140% 100%,
+        -40% 100%,
+        -40% 80%,
+        -40% 62%,
+        -40% 42%,
+        -40% 21%
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-new(root) {
+      animation: none;
+    }
+  }
+}

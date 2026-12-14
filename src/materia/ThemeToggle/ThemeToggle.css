@@ -1,0 +1,147 @@
+@layer motiv.components {
+  /* A celestial seal: a stone disc with an engraved horizon. Behind it turns a dial carrying a
+     crystal sun above and an ember moon below; switching theme sets one and raises the other. */
+  .motiv-materia-theme-toggle {
+    --_bg: var(--motiv-theme-toggle-bg, var(--motiv-color-surface));
+    --_light: color-mix(in oklch, var(--motiv-materia-energy) 14%, transparent);
+    --_turn: 0deg;
+    --_depth: var(--motiv-materia-depth-1);
+
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: max(24px, var(--motiv-field-height));
+    height: max(24px, var(--motiv-field-height));
+    padding: 0;
+    overflow: hidden;
+    color: var(--motiv-theme-toggle-color, var(--motiv-color-primary));
+    background:
+      radial-gradient(70% 60% at 50% 42%, var(--_light), transparent), var(--motiv-materia-grain),
+      linear-gradient(
+        170deg,
+        var(--_bg) 0%,
+        color-mix(in oklch, var(--_bg), var(--motiv-materia-deep) 14%) 100%
+      );
+    background-size:
+      100% 100%,
+      280px 280px,
+      100% 100%;
+    border: var(--motiv-materia-line) solid
+      var(
+        --motiv-theme-toggle-border-color,
+        color-mix(in oklch, var(--motiv-color-border) 70%, transparent)
+      );
+    border-radius: 50% 47% 52% 49% / 48% 52% 47% 51%;
+    box-shadow: var(--_depth);
+    cursor: pointer;
+    transition:
+      transform var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    /* The engraved horizon the bodies set behind. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 14% 20%;
+      border-top: var(--motiv-materia-line) solid
+        color-mix(in oklch, var(--motiv-shadow-color) 28%, transparent);
+      box-shadow: 0 1px 0 var(--motiv-materia-highlight);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        --_light: color-mix(in oklch, var(--motiv-materia-energy) 32%, transparent);
+        --_depth: var(--motiv-materia-depth-2);
+
+        transform: translateY(-1px);
+      }
+    }
+
+    &:active:not(:disabled) {
+      --_depth: var(--motiv-materia-inset);
+
+      transform: translateY(1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      filter: saturate(0.4);
+      cursor: not-allowed;
+    }
+  }
+
+  /* Twice the seal's height, turning about the seal's lower edge. */
+  .motiv-materia-theme-toggle__dial {
+    position: absolute;
+    inset: 0 0 -100%;
+    z-index: -1;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    place-items: center;
+    rotate: var(--_turn);
+    transition: rotate 0.7s var(--motiv-ease);
+
+    & svg {
+      width: 62%;
+      height: 62%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      overflow: visible;
+    }
+  }
+
+  .motiv-materia-theme-toggle__moon {
+    rotate: 180deg;
+  }
+
+  .motiv-materia-theme-toggle__body {
+    fill: color-mix(in oklch, var(--motiv-materia-glow) 70%, transparent);
+    filter: drop-shadow(0 0 2px var(--motiv-materia-energy));
+  }
+
+  .motiv-materia-theme-toggle--dark {
+    --_turn: 180deg;
+  }
+
+  @media (hover: hover) {
+    .motiv-materia-theme-toggle:hover:not(:disabled) .motiv-materia-theme-toggle__dial {
+      rotate: calc(var(--_turn) + 14deg);
+    }
+  }
+
+  /* With no aria-pressed yet (server render, before hydration) the root theme picks the body. */
+  :root[data-theme="dark"] .motiv-materia-theme-toggle:not([aria-pressed]) {
+    --_turn: 180deg;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .motiv-materia-theme-toggle:not([aria-pressed]) {
+      --_turn: 180deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-theme-toggle,
+    .motiv-materia-theme-toggle__dial {
+      transition: none;
+    }
+
+    .motiv-materia-theme-toggle:is(:hover, :active):not(:disabled) {
+      transform: none;
+
+      & .motiv-materia-theme-toggle__dial {
+        rotate: var(--_turn);
+      }
+    }
+  }
+}

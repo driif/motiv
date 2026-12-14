@@ -1,0 +1,268 @@
+@layer motiv.components {
+  .motiv-materia-select {
+    --_accent: var(--motiv-select-accent, var(--motiv-color-primary));
+    --_bg: var(--motiv-select-bg, var(--motiv-color-surface));
+    --_border: var(
+      --motiv-select-border-color,
+      color-mix(in oklch, var(--motiv-color-border) 65%, transparent)
+    );
+    --_hover: var(
+      --motiv-select-bg-hover,
+      color-mix(in oklch, var(--motiv-materia-energy) 12%, transparent)
+    );
+
+    font-size: var(--motiv-font-size);
+    display: grid;
+    gap: calc(var(--motiv-space) * 1.5);
+    min-width: 0;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-select-color, var(--motiv-color-text));
+  }
+
+  .motiv-materia-select__label {
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 700;
+  }
+
+  .motiv-materia-select__anchor {
+    position: relative;
+  }
+
+  /* An engraved channel sunk into the stone; a vein of energy wakes along its foot. */
+  .motiv-materia-select__trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--motiv-field-height);
+    padding: 0 0 0 calc(var(--motiv-space) * 3.5);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    background: color-mix(in oklch, var(--_bg), var(--motiv-materia-deep) 4%);
+    border: var(--motiv-materia-line) solid var(--_border);
+    border-radius: var(--motiv-select-radius, var(--motiv-materia-carve-sm));
+    box-shadow: var(--motiv-materia-inset);
+    cursor: pointer;
+    transition:
+      border-color var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 8% -1px;
+      height: calc(var(--motiv-space) * 1.5);
+      background: var(--motiv-materia-energy);
+      mask: var(--motiv-materia-vein-mask) center / 100% 100% no-repeat;
+      opacity: 0;
+      filter: drop-shadow(0 0 2px var(--motiv-materia-energy));
+      transition: opacity var(--motiv-duration) var(--motiv-ease);
+      pointer-events: none;
+    }
+
+    .motiv-materia-select--open > .motiv-materia-select__anchor > & {
+      border-color: color-mix(in oklch, var(--motiv-materia-energy), var(--_border));
+      box-shadow:
+        var(--motiv-materia-inset),
+        inset 0 0 10px color-mix(in oklch, var(--motiv-materia-energy) 25%, transparent);
+
+      &::after {
+        opacity: 0.8;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-materia-select__value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .motiv-materia-select__value--empty {
+    color: var(--motiv-color-text-muted);
+  }
+
+  /* A code chiselled into a small sunken plate. */
+  .motiv-materia-select__code {
+    flex-shrink: 0;
+    padding: 0 calc(var(--motiv-space) * 1.5);
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--motiv-select-color, var(--motiv-color-text));
+    background: color-mix(in oklch, var(--motiv-color-text) 8%, transparent);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow: var(--motiv-materia-inset);
+  }
+
+  /* The chevron is cut into the stone past an engraved groove. */
+  .motiv-materia-select__cap {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    flex-shrink: 0;
+    width: calc(var(--motiv-space) * 9);
+    color: var(--motiv-color-text-muted);
+    box-shadow:
+      inset var(--motiv-materia-line) 0 0
+      color-mix(in oklch, var(--motiv-shadow-color) 22%, transparent),
+      inset calc(var(--motiv-materia-line) * 2) 0 0 var(--motiv-materia-highlight);
+  }
+
+  .motiv-materia-select__arrow {
+    width: 50%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 1px 0 var(--motiv-materia-highlight));
+    transition: rotate var(--motiv-duration) var(--motiv-ease);
+
+    .motiv-materia-select--open & {
+      rotate: 180deg;
+    }
+  }
+
+  /* A polished slab of the material, raised above the page. */
+  .motiv-materia-select__list {
+    position: fixed;
+    inset: auto;
+    z-index: 10;
+    box-sizing: border-box;
+    display: grid;
+    align-content: start;
+    margin: 0;
+    padding: calc(var(--motiv-space) * 1.5);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-select-color, var(--motiv-color-text));
+    background-color: var(--_bg);
+    background-image: var(--motiv-materia-slab);
+    background-size: var(--motiv-materia-slab-size);
+    border: var(--motiv-materia-line) solid var(--_border);
+    border-radius: var(--motiv-select-radius, var(--motiv-materia-carve));
+    box-shadow: var(--motiv-materia-depth-3);
+    transition:
+      opacity var(--motiv-duration) var(--motiv-ease),
+      translate var(--motiv-duration) var(--motiv-ease);
+
+    &[hidden] {
+      display: none;
+    }
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--motiv-space) * (var(--_flip, 0) * 2 - 1));
+    }
+  }
+
+  /* Each option is a strip carved into the slab; a vein of energy lights the active one. */
+  .motiv-materia-select__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 2.5);
+    min-height: calc(var(--motiv-row-height) * 1.35);
+    padding: calc(var(--motiv-space) * 1.5) calc(var(--motiv-space) * 3);
+    overflow-wrap: anywhere;
+    border-radius: var(--motiv-materia-carve-sm);
+    cursor: pointer;
+
+    &:not(:first-child) {
+      box-shadow:
+        inset 0 var(--motiv-materia-line) 0
+        color-mix(in oklch, var(--motiv-shadow-color) 12%, transparent),
+        inset 0 calc(var(--motiv-materia-line) * 2) 0 var(--motiv-materia-highlight);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 18%;
+      left: 0;
+      width: 3px;
+      background: linear-gradient(var(--motiv-materia-glow), var(--motiv-materia-energy));
+      border-radius: 2px 1px 3px 1px;
+      box-shadow: 0 0 6px var(--motiv-materia-energy);
+      opacity: 0;
+      transition: opacity var(--motiv-duration) var(--motiv-ease);
+    }
+
+    /* The picked option carries a small faceted gem. */
+    &[aria-selected="true"] {
+      font-weight: 700;
+
+      &::after {
+        content: "";
+        flex-shrink: 0;
+        width: calc(var(--motiv-space) * 2.5);
+        height: calc(var(--motiv-space) * 2.5);
+        margin-inline-start: auto;
+        background: conic-gradient(
+          from 45deg,
+          color-mix(in oklch, var(--_accent), var(--motiv-materia-glow) 55%),
+          var(--_accent) 25%,
+          color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 30%) 50%,
+          var(--_accent) 75%,
+          color-mix(in oklch, var(--_accent), var(--motiv-materia-glow) 55%)
+        );
+        border-radius: 1px 3px 1px 2px;
+        box-shadow: 0 0 6px color-mix(in oklch, var(--motiv-materia-energy) 60%, transparent);
+        rotate: 45deg;
+      }
+    }
+  }
+
+  .motiv-materia-select__option--active {
+    background: var(--_hover);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  .motiv-materia-select__hint {
+    margin: 0;
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+  }
+
+  @media (hover: hover) {
+    .motiv-materia-select__trigger:hover:not(:disabled) {
+      border-color: color-mix(in oklch, var(--motiv-materia-energy), var(--_border));
+
+      &::after {
+        opacity: 0.6;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-select__trigger,
+    .motiv-materia-select__trigger::after,
+    .motiv-materia-select__arrow,
+    .motiv-materia-select__list,
+    .motiv-materia-select__option::before {
+      transition: none;
+    }
+  }
+}

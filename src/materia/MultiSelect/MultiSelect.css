@@ -1,0 +1,405 @@
+@layer motiv.components {
+  .motiv-materia-multi-select {
+    --_accent: var(--motiv-select-accent, var(--motiv-color-primary));
+    --_bg: var(--motiv-select-bg, var(--motiv-color-surface));
+    --_border: var(
+      --motiv-select-border-color,
+      color-mix(in oklch, var(--motiv-color-border) 65%, transparent)
+    );
+    --_hover: var(
+      --motiv-select-bg-hover,
+      color-mix(in oklch, var(--motiv-materia-energy) 12%, transparent)
+    );
+    --_cap: calc(var(--motiv-space) * 9);
+
+    font-size: var(--motiv-font-size);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 1.5);
+    min-width: 0;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-select-color, var(--motiv-color-text));
+  }
+
+  .motiv-materia-multi-select__label {
+    flex-basis: 100%;
+    font-size: var(--motiv-font-size-sm);
+    font-weight: 700;
+  }
+
+  /* One engraved channel: the picked tablets rest in it, the trigger fills the rest. */
+  .motiv-materia-multi-select__field {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 1.5);
+    width: 100%;
+    min-height: var(--motiv-field-height);
+    padding: calc(var(--motiv-space) * 1.25) calc(var(--_cap) + var(--motiv-space) * 1.5)
+      calc(var(--motiv-space) * 1.25) calc(var(--motiv-space) * 2);
+    background: color-mix(in oklch, var(--_bg), var(--motiv-materia-deep) 4%);
+    border: var(--motiv-materia-line) solid var(--_border);
+    border-radius: var(--motiv-select-radius, var(--motiv-materia-carve-sm));
+    box-shadow: var(--motiv-materia-inset);
+    cursor: pointer;
+    transition:
+      border-color var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    .motiv-materia-multi-select--open > & {
+      border-color: color-mix(in oklch, var(--motiv-materia-energy), var(--_border));
+      box-shadow:
+        var(--motiv-materia-inset),
+        inset 0 0 10px color-mix(in oklch, var(--motiv-materia-energy) 25%, transparent);
+    }
+
+    .motiv-materia-multi-select--disabled > & {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-materia-multi-select__trigger {
+    display: flex;
+    flex: 1 0 32px;
+    align-items: center;
+    align-self: stretch;
+    min-width: 0;
+    padding: 0 0 0 var(--motiv-space);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    background: none;
+    border: 0;
+    border-radius: inherit;
+    cursor: inherit;
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    /* The ring goes round the whole field, which is the positioned ancestor. */
+    &:focus-visible::after {
+      content: "";
+      position: absolute;
+      inset: calc(var(--motiv-materia-line) * -1);
+      border-radius: inherit;
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+      pointer-events: none;
+    }
+  }
+
+  .motiv-materia-multi-select__summary {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .motiv-materia-multi-select__summary--empty {
+    color: var(--motiv-color-text-muted);
+  }
+
+  /* The chevron is cut into the stone past an engraved groove. */
+  .motiv-materia-multi-select__cap {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: grid;
+    place-items: center;
+    width: var(--_cap);
+    color: var(--motiv-color-text-muted);
+    box-shadow:
+      inset var(--motiv-materia-line) 0 0
+      color-mix(in oklch, var(--motiv-shadow-color) 22%, transparent),
+      inset calc(var(--motiv-materia-line) * 2) 0 0 var(--motiv-materia-highlight);
+  }
+
+  .motiv-materia-multi-select__arrow {
+    width: 50%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 1px 0 var(--motiv-materia-highlight));
+    transition: rotate var(--motiv-duration) var(--motiv-ease);
+
+    .motiv-materia-multi-select--open & {
+      rotate: 180deg;
+    }
+  }
+
+  /* Picks are small chipped mineral tablets: the stone is clipped in ::before so the remove
+     button's focus ring stays whole. */
+  .motiv-materia-multi-select__chip {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--motiv-space);
+    min-width: 0;
+    max-width: 100%;
+    min-height: calc(var(--motiv-field-height) - var(--motiv-space) * 3.5);
+    padding: 0 calc(var(--motiv-space) * 0.75) 0 calc(var(--motiv-space) * 2.5);
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-select-color, var(--motiv-color-text));
+    cursor: default;
+    filter: drop-shadow(0 1px 1px color-mix(in oklch, var(--motiv-shadow-color) 30%, transparent));
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      clip-path: var(--motiv-materia-cut-sm);
+      background:
+        var(--motiv-materia-grain),
+        linear-gradient(
+          170deg,
+          color-mix(in oklch, var(--_accent) 10%, var(--_bg)),
+          color-mix(in oklch, var(--_accent) 22%, var(--_bg))
+        );
+      background-blend-mode: soft-light, normal;
+      box-shadow:
+        inset 0 1px 0 var(--motiv-materia-highlight),
+        inset 0 0 0 var(--motiv-materia-line) color-mix(in oklch, var(--_accent) 40%, transparent);
+    }
+
+    &:nth-child(even)::before {
+      transform: scaleX(-1);
+    }
+  }
+
+  .motiv-materia-multi-select__remove {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: calc(var(--motiv-space) * 6);
+    height: calc(var(--motiv-space) * 6);
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 0;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .motiv-materia-multi-select__cross {
+    width: 55%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .motiv-materia-multi-select__more {
+    font-size: var(--motiv-font-size-xs);
+    font-weight: 700;
+    color: var(--motiv-color-text-muted);
+  }
+
+  /* A polished slab of the material, raised above the page. */
+  .motiv-materia-multi-select__panel {
+    position: fixed;
+    inset: auto;
+    z-index: 10;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-height: 320px;
+    margin: 0;
+    padding: calc(var(--motiv-space) * 1.5);
+    overflow: hidden;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-select-color, var(--motiv-color-text));
+    background-color: var(--_bg);
+    background-image: var(--motiv-materia-slab);
+    background-size: var(--motiv-materia-slab-size);
+    border: var(--motiv-materia-line) solid var(--_border);
+    border-radius: var(--motiv-select-radius, var(--motiv-materia-carve));
+    box-shadow: var(--motiv-materia-depth-3);
+    transition:
+      opacity var(--motiv-duration) var(--motiv-ease),
+      translate var(--motiv-duration) var(--motiv-ease);
+
+    &[hidden] {
+      display: none;
+    }
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--motiv-space) * (var(--_flip, 0) * 2 - 1));
+    }
+  }
+
+  /* The search is a channel engraved into the top of the slab. */
+  .motiv-materia-multi-select__search {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: max(24px, calc(var(--motiv-space) * 10));
+    margin-bottom: calc(var(--motiv-space) * 1.5);
+    padding: 0 calc(var(--motiv-space) * 3);
+    font: inherit;
+    color: inherit;
+    caret-color: var(--motiv-materia-energy);
+    background: color-mix(in oklch, var(--_bg), var(--motiv-materia-deep) 5%);
+    border: var(--motiv-materia-line) solid var(--_border);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow: var(--motiv-materia-inset);
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 1px;
+    }
+  }
+
+  .motiv-materia-multi-select__list {
+    display: grid;
+    align-content: start;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+
+  /* Each option is a strip carved into the slab; a vein of energy lights the active one. */
+  .motiv-materia-multi-select__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--motiv-space) * 3);
+    min-height: calc(var(--motiv-row-height) * 1.35);
+    padding: calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 2.5);
+    overflow-wrap: anywhere;
+    border-radius: var(--motiv-materia-carve-sm);
+    cursor: pointer;
+
+    &:not(:first-child) {
+      box-shadow:
+        inset 0 var(--motiv-materia-line) 0
+        color-mix(in oklch, var(--motiv-shadow-color) 12%, transparent),
+        inset 0 calc(var(--motiv-materia-line) * 2) 0 var(--motiv-materia-highlight);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 18%;
+      left: 0;
+      width: 3px;
+      background: linear-gradient(var(--motiv-materia-glow), var(--motiv-materia-energy));
+      border-radius: 2px 1px 3px 1px;
+      box-shadow: 0 0 6px var(--motiv-materia-energy);
+      opacity: 0;
+    }
+  }
+
+  .motiv-materia-multi-select__option--active {
+    background: var(--_hover);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  /* A small stone socket; picking the option sets a faceted gem, ticked in light. */
+  .motiv-materia-multi-select__box {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: calc(var(--motiv-space) * 5);
+    height: calc(var(--motiv-space) * 5);
+    background: color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 8%);
+    border: var(--motiv-materia-line) solid
+      color-mix(in oklch, var(--motiv-color-border) 60%, transparent);
+    border-radius: var(--motiv-materia-carve-sm);
+    box-shadow: var(--motiv-materia-inset);
+
+    & > svg {
+      position: relative;
+      width: 100%;
+      fill: none;
+      stroke: var(--motiv-color-on-primary);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+    }
+
+    [aria-selected="true"] > & {
+      background: conic-gradient(
+        from 20deg at 42% 40%,
+        color-mix(in oklch, var(--_accent), var(--motiv-materia-glow) 30%),
+        var(--_accent) 25%,
+        color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 30%) 50%,
+        var(--_accent) 72%,
+        color-mix(in oklch, var(--_accent), var(--motiv-materia-glow) 30%)
+      );
+      border-color: color-mix(in oklch, var(--_accent), var(--motiv-materia-deep) 25%);
+      box-shadow: 0 0 8px color-mix(in oklch, var(--motiv-materia-energy) 45%, transparent);
+
+      & > svg {
+        opacity: 1;
+      }
+    }
+  }
+
+  .motiv-materia-multi-select__hint {
+    display: block;
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+  }
+
+  .motiv-materia-multi-select__empty {
+    margin: 0;
+    padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 4);
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+  }
+
+  @media (hover: hover) {
+    .motiv-materia-multi-select:not(.motiv-materia-multi-select--disabled)
+      > .motiv-materia-multi-select__field:hover {
+      border-color: color-mix(in oklch, var(--motiv-materia-energy), var(--_border));
+    }
+
+    .motiv-materia-multi-select__remove:hover:not(:disabled) {
+      color: var(--motiv-color-danger);
+      box-shadow: var(--motiv-materia-inset);
+    }
+
+    .motiv-materia-multi-select__option:hover {
+      background: var(--_hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-multi-select__field,
+    .motiv-materia-multi-select__arrow,
+    .motiv-materia-multi-select__panel {
+      transition: none;
+    }
+  }
+}

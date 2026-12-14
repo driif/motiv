@@ -1,0 +1,285 @@
+@layer motiv.components {
+  .motiv-materia-inlay {
+    --_energy: var(--motiv-materia-energy);
+
+    display: grid;
+    gap: calc(var(--motiv-space) * 6);
+    font-family: var(--motiv-font-body);
+    font-size: var(--motiv-font-size);
+    color: var(--motiv-color-text);
+  }
+
+  /* The tray: a long channel sunk into the ground where loose gems wait. */
+  .motiv-materia-inlay__tray {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: calc(var(--motiv-space) * 7) calc(var(--motiv-space) * 2);
+    min-height: calc(var(--motiv-space) * 22);
+    margin: 0;
+    padding: calc(var(--motiv-space) * 3) calc(var(--motiv-space) * 2) calc(var(--motiv-space) * 8);
+    list-style: none;
+    background: color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 6%);
+    border-radius: var(--motiv-materia-carve);
+    box-shadow:
+      inset 0 3px 8px color-mix(in oklch, var(--motiv-shadow-color) 28%, transparent),
+      var(--motiv-materia-inset);
+    transition: box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    &[data-over] {
+      box-shadow:
+        inset 0 3px 8px color-mix(in oklch, var(--motiv-shadow-color) 28%, transparent),
+        var(--motiv-materia-inset),
+        inset 0 0 0 var(--motiv-materia-line) color-mix(in oklch, var(--_energy) 45%, transparent);
+    }
+  }
+
+  /* Wide enough for the name hanging under each gem. */
+  .motiv-materia-inlay__tray > li {
+    display: grid;
+    justify-items: center;
+    min-width: calc(var(--motiv-space) * 20);
+  }
+
+  .motiv-materia-inlay__sockets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--motiv-space) * 6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .motiv-materia-inlay__socket {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: calc(var(--motiv-space) * 1.5);
+    width: calc(var(--motiv-space) * 26);
+    text-align: center;
+  }
+
+  /* A round setting bored into the stone, ringed by an engraved groove that lights up when a gem
+     is set and breathes slowly while it holds one. */
+  .motiv-materia-inlay__well {
+    --_ring: color-mix(in oklch, var(--motiv-color-border) 55%, transparent);
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(var(--motiv-space) * 18);
+    height: calc(var(--motiv-space) * 18);
+    margin-bottom: var(--motiv-space);
+    background: radial-gradient(
+      circle at 50% 40%,
+      color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 4%),
+      color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 16%)
+    );
+    border-radius: 50%;
+    box-shadow:
+      inset 0 4px 8px color-mix(in oklch, var(--motiv-shadow-color) 34%, transparent),
+      inset 0 -1px 0 var(--motiv-materia-highlight),
+      0 0 0 4px color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 3%),
+      0 0 0 5px var(--_ring),
+      0 0 0 6px var(--motiv-materia-highlight);
+    transition: box-shadow var(--motiv-duration) var(--motiv-ease);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      box-shadow:
+        var(--motiv-materia-glow-shadow),
+        inset 0 0 16px color-mix(in oklch, var(--motiv-materia-rare) 40%, transparent);
+      opacity: 0;
+      transition: opacity var(--motiv-duration) var(--motiv-ease);
+      pointer-events: none;
+    }
+  }
+
+  .motiv-materia-inlay__well[data-over] {
+    --_ring: color-mix(in oklch, var(--_energy) 60%, transparent);
+
+    &::after {
+      opacity: 0.5;
+    }
+  }
+
+  .motiv-materia-inlay__socket[data-set] .motiv-materia-inlay__well {
+    --_ring: var(--_energy);
+
+    &::after {
+      opacity: 1;
+      animation: motiv-materia-inlay-breath var(--motiv-materia-breath) ease-in-out infinite;
+    }
+  }
+
+  .motiv-materia-inlay__label {
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-lg);
+    line-height: 1.1;
+    text-shadow: var(--motiv-materia-engrave);
+  }
+
+  .motiv-materia-inlay__set {
+    font-size: var(--motiv-font-size-sm);
+    color: var(--motiv-color-text-muted);
+  }
+
+  .motiv-materia-inlay__piece {
+    position: relative;
+    display: inline-block;
+    transition: scale var(--motiv-duration) var(--motiv-ease);
+
+    &[data-lifted] {
+      z-index: 2;
+      scale: 1.12;
+    }
+
+    &[data-settling] {
+      animation: motiv-materia-inlay-settle var(--motiv-duration) var(--motiv-ease);
+    }
+  }
+
+  .motiv-materia-inlay[data-dragging] .motiv-materia-inlay__piece[data-lifted="keyboard"] {
+    transition:
+      transform var(--motiv-duration) var(--motiv-ease),
+      scale var(--motiv-duration) var(--motiv-ease);
+  }
+
+  /* The gem's box is the crystal alone, so a lifted gem centres its crystal on a socket. */
+  .motiv-materia-inlay__gem {
+    position: relative;
+    display: block;
+    padding: var(--motiv-space);
+    font: inherit;
+    font-size: var(--motiv-font-size-sm);
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--motiv-materia-carve-sm);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--motiv-materia-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .motiv-materia-inlay__piece[data-lifted] .motiv-materia-inlay__gem {
+    cursor: grabbing;
+  }
+
+  .motiv-materia-inlay__name {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    white-space: nowrap;
+    transition: opacity var(--motiv-duration) var(--motiv-ease);
+  }
+
+  .motiv-materia-inlay__piece[data-lifted] .motiv-materia-inlay__name {
+    opacity: 0;
+  }
+
+  /* A faceted crystal: six conic facets meeting at the table, a highlight, and a cut outline that
+     differs per gem. The outline lives in ::before so the cast shadow is not clipped with it. */
+  .motiv-materia-inlay__crystal {
+    --_hue: var(--_energy);
+
+    display: block;
+    width: calc(var(--motiv-space) * 10);
+    height: calc(var(--motiv-space) * 10);
+    filter: drop-shadow(0 2px 2px color-mix(in oklch, var(--motiv-shadow-color) 35%, transparent));
+    transition: filter var(--motiv-duration) var(--motiv-ease);
+
+    &::before {
+      content: "";
+      display: block;
+      height: 100%;
+      clip-path: var(--_cut);
+      background:
+        radial-gradient(
+          circle at 36% 30%,
+          color-mix(in oklch, var(--motiv-materia-glow) 90%, transparent) 0 7%,
+          transparent 24%
+        ),
+        conic-gradient(
+          from 15deg,
+          color-mix(in oklch, var(--_hue), var(--motiv-materia-glow) 45%) 0 60deg,
+          var(--_hue) 0 120deg,
+          color-mix(in oklch, var(--_hue), var(--motiv-materia-deep) 30%) 0 180deg,
+          color-mix(in oklch, var(--_hue), var(--motiv-materia-deep) 50%) 0 240deg,
+          color-mix(in oklch, var(--_hue), var(--motiv-materia-deep) 15%) 0 300deg,
+          color-mix(in oklch, var(--_hue), var(--motiv-materia-glow) 20%) 0
+        );
+    }
+  }
+
+  .motiv-materia-inlay__crystal--0 {
+    --_cut: polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%);
+  }
+  .motiv-materia-inlay__crystal--1 {
+    --_hue: var(--motiv-materia-rare);
+    --_cut: polygon(50% 0, 90% 50%, 50% 100%, 10% 50%);
+  }
+  .motiv-materia-inlay__crystal--2 {
+    --_hue: var(--motiv-color-secondary);
+    --_cut: polygon(30% 2%, 70% 2%, 98% 30%, 98% 70%, 70% 98%, 30% 98%, 2% 70%, 2% 30%);
+  }
+  .motiv-materia-inlay__crystal--3 {
+    --_hue: var(--motiv-materia-glow);
+    --_cut: polygon(50% 0, 97% 36%, 79% 100%, 21% 100%, 3% 36%);
+  }
+
+  .motiv-materia-inlay__piece[data-lifted] .motiv-materia-inlay__crystal,
+  .motiv-materia-inlay__socket[data-set] .motiv-materia-inlay__crystal {
+    filter: drop-shadow(0 0 6px color-mix(in oklch, var(--_energy) 70%, transparent))
+      drop-shadow(0 6px 6px color-mix(in oklch, var(--motiv-shadow-color) 35%, transparent));
+  }
+
+  @keyframes motiv-materia-inlay-breath {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes motiv-materia-inlay-settle {
+    from {
+      transform: translate(var(--_settle-x), var(--_settle-y));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-inlay__tray,
+    .motiv-materia-inlay__well,
+    .motiv-materia-inlay__piece,
+    .motiv-materia-inlay__crystal,
+    .motiv-materia-inlay__name,
+    .motiv-materia-inlay[data-dragging] .motiv-materia-inlay__piece[data-lifted="keyboard"] {
+      transition: none;
+    }
+
+    .motiv-materia-inlay__piece {
+      &[data-lifted] {
+        scale: none;
+      }
+
+      &[data-settling] {
+        animation: none;
+      }
+    }
+
+    .motiv-materia-inlay__socket[data-set] .motiv-materia-inlay__well::after {
+      animation: none;
+    }
+  }
+}

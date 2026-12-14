@@ -1,0 +1,131 @@
+@layer motiv.components {
+  /* Two engraved medallions joined by a channel carved into the ground; the numeral sits in it. */
+  .motiv-materia-stepper {
+    --_rim: var(
+      --motiv-stepper-border-color,
+      color-mix(in oklch, var(--motiv-color-border) 55%, transparent)
+    );
+
+    font-size: var(--motiv-font-size);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    font-family: var(--motiv-font-body);
+    color: var(--motiv-stepper-color, var(--motiv-color-text));
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 16% calc(var(--motiv-field-height) / 2);
+      z-index: -1;
+      background: color-mix(in oklch, var(--motiv-color-bg), var(--motiv-materia-deep) 6%);
+      border-radius: var(--motiv-materia-carve-sm);
+      box-shadow:
+        var(--motiv-materia-inset),
+        inset 0 0 0 var(--motiv-materia-line) color-mix(in oklch, var(--_rim) 50%, transparent);
+    }
+  }
+
+  .motiv-materia-stepper__button {
+    --_bg: var(--motiv-stepper-bg, var(--motiv-color-surface));
+
+    display: grid;
+    place-items: center;
+    width: var(--motiv-field-height);
+    height: var(--motiv-field-height);
+    padding: 0;
+    color: inherit;
+    background-color: var(--_bg);
+    background-image: var(--motiv-materia-grain);
+    border: 0;
+    border-radius: var(--motiv-stepper-radius, 50%);
+    box-shadow:
+      var(--motiv-materia-depth-1),
+      inset 0 0 0 var(--motiv-materia-line) var(--_rim);
+    cursor: pointer;
+    transition:
+      transform var(--motiv-duration) var(--motiv-ease),
+      box-shadow var(--motiv-duration) var(--motiv-ease),
+      background-color var(--motiv-duration) var(--motiv-ease);
+
+    & svg {
+      width: var(--motiv-icon-size);
+      height: var(--motiv-icon-size);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      filter: drop-shadow(0 1px 0 var(--motiv-materia-highlight));
+    }
+
+    /* The medallion wakes: its rim catches the energy and the carved sign lights up. */
+    @media (hover: hover) {
+      &:hover {
+        color: var(--motiv-color-primary);
+        background-color: var(--motiv-stepper-bg-hover, var(--_bg));
+        box-shadow:
+          var(--motiv-materia-depth-2),
+          inset 0 0 0 var(--motiv-materia-line)
+          color-mix(in oklch, var(--motiv-materia-energy) 70%, transparent),
+          0 0 10px color-mix(in oklch, var(--motiv-materia-energy) 30%, transparent);
+        transform: translateY(-1px);
+      }
+    }
+
+    &:active {
+      box-shadow:
+        var(--motiv-materia-inset),
+        inset 0 0 0 var(--motiv-materia-line) var(--_rim);
+      transform: translateY(1px);
+    }
+  }
+
+  .motiv-materia-stepper__value {
+    display: grid;
+    place-items: center;
+    min-width: 3ch;
+    padding: 0 calc(var(--motiv-space) * 5);
+    font-family: var(--motiv-font-title);
+    font-size: var(--motiv-font-size-xl);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums lining-nums;
+    text-shadow: var(--motiv-materia-engrave);
+    border-radius: var(--motiv-materia-carve-sm);
+  }
+
+  .motiv-materia-stepper__digits {
+    animation: motiv-materia-stepper-lit calc(var(--motiv-duration) * 4) var(--motiv-ease);
+  }
+
+  .motiv-materia-stepper__button:focus-visible,
+  .motiv-materia-stepper__value:focus-visible {
+    outline: 2px solid var(--motiv-materia-focus);
+    outline-offset: 2px;
+  }
+
+  /* A new value is lit from within for a moment, then settles into its engraving. */
+  @keyframes motiv-materia-stepper-lit {
+    from {
+      color: var(--motiv-color-primary);
+      text-shadow:
+        0 0 6px color-mix(in oklch, var(--motiv-materia-energy) 80%, transparent),
+        0 0 16px color-mix(in oklch, var(--motiv-materia-energy) 40%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-stepper__button {
+      transition: none;
+
+      &:is(:hover, :active) {
+        transform: none;
+      }
+    }
+
+    .motiv-materia-stepper__digits {
+      animation: none;
+    }
+  }
+}

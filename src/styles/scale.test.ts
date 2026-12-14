@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 const componentCss = import.meta.glob<string>(
-  '../{components,drawn,matrix,comic,markdown,data-table}/**/*.css',
+  '../{components,drawn,matrix,comic,materia,markdown,data-table}/**/*.css',
   { query: '?raw', import: 'default', eager: true },
 );
 
@@ -17,6 +17,9 @@ const allowed: Record<string, string> = {
   'comic/MenuButton/MenuButton.css height: 3px': 'stroke',
   'comic/SpeechBubble/SpeechBubble.css height: 20px': 'illustration',
   'comic/SpeechBubble/SpeechBubble.css height: 12px': 'illustration',
+  'materia/Button/Button.css height: 1.1em': 'icon, follows its text in em',
+  'materia/Button/Button.css height: 1em': 'spinner, follows its text in em',
+  'materia/Link/Link.css height: 1.1em': 'icon, follows its text in em',
   'components/Accordion/Accordion.css height: 18px': 'icon',
   'components/Button/Button.css height: 1.15em': 'icon, follows its text in em',
   'components/Button/Button.css height: 1em': 'spinner, follows its text in em',

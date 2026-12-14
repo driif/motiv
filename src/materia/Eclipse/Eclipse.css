@@ -1,0 +1,146 @@
+@layer motiv.components {
+  /* A carved plaque of night sky: a dark disc ringed by a corona of fine rays (crystal by day,
+     fire by night). A flare of brighter corona and a bead of light on the rim turn toward the
+     pointer; the element sets --_angle on itself as the pointer moves. */
+  .motiv-materia-eclipse {
+    --_sky: var(--motiv-materia-deep);
+    --_ray: var(--motiv-materia-glow);
+    --_ray-deep: color-mix(in oklch, var(--motiv-materia-energy), var(--motiv-color-secondary) 35%);
+    /* Disc and corona widths in percent of the plaque; the mask starts the corona at the rim. */
+    --_disc: 30;
+    --_corona: 66;
+    --_rim: calc(var(--_disc) / var(--_corona) * 100%);
+
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    inline-size: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--motiv-materia-carve-lg);
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        color-mix(in oklch, var(--_sky), var(--motiv-materia-energy) 14%) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        120% 90% at 50% 50%,
+        var(--_sky) 40%,
+        color-mix(in oklch, var(--_sky), var(--motiv-shadow-color) 45%) 100%
+      );
+    box-shadow:
+      var(--motiv-materia-depth-2),
+      inset 0 0 0 var(--motiv-materia-line)
+      color-mix(in oklch, var(--motiv-materia-glow) 14%, transparent),
+      inset 0 2px 14px color-mix(in oklch, var(--motiv-shadow-color) 50%, transparent);
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .motiv-materia-eclipse__stars {
+    inline-size: 100%;
+    block-size: 100%;
+    fill: var(--motiv-materia-glow);
+  }
+
+  .motiv-materia-eclipse__corona,
+  .motiv-materia-eclipse__flare {
+    inline-size: calc(var(--_corona) * 1%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    mask: radial-gradient(
+      circle closest-side,
+      transparent calc(var(--_rim) - 2%),
+      var(--motiv-color-text) var(--_rim),
+      transparent 100%
+    );
+  }
+
+  /* Two ray combs of different pitch over a soft halo read as fine, irregular crystal spikes. */
+  .motiv-materia-eclipse__corona {
+    background:
+      repeating-conic-gradient(
+        from 2deg,
+        color-mix(in oklch, var(--_ray) 50%, transparent) 0deg 0.6deg,
+        transparent 0.6deg 7.3deg
+      ),
+      repeating-conic-gradient(
+        from 0deg,
+        color-mix(in oklch, var(--_ray-deep) 45%, transparent) 0deg 0.45deg,
+        transparent 0.45deg 4.7deg
+      ),
+      radial-gradient(
+        circle closest-side,
+        color-mix(in oklch, var(--_ray) 60%, transparent) calc(var(--_rim) + 1%),
+        color-mix(in oklch, var(--motiv-materia-energy) 22%, transparent) calc(var(--_rim) + 10%),
+        transparent 75%
+      );
+  }
+
+  .motiv-materia-eclipse__flare {
+    rotate: var(--_angle, -40deg);
+    background:
+      radial-gradient(
+        circle at 50% calc(50% - var(--_rim) / 2),
+        var(--_ray) 0,
+        var(--_ray) 2%,
+        color-mix(in oklch, var(--_ray) 45%, transparent) 5%,
+        transparent 12%
+      ),
+      radial-gradient(22% 1.4% at 50% calc(50% - var(--_rim) / 2), var(--_ray), transparent),
+      radial-gradient(
+        46% 42% at 50% 14%,
+        var(--_ray),
+        color-mix(in oklch, var(--motiv-materia-energy) 45%, transparent) 50%,
+        transparent 100%
+      ),
+      repeating-conic-gradient(
+        from 1deg,
+        color-mix(in oklch, var(--_ray) 80%, transparent) 0deg 0.6deg,
+        transparent 0.6deg 2.9deg
+      );
+    mask:
+      radial-gradient(
+        circle closest-side,
+        transparent calc(var(--_rim) - 2%),
+        var(--motiv-color-text) var(--_rim),
+        transparent 100%
+      ),
+      linear-gradient(var(--motiv-color-text) 30%, transparent 58%);
+    mask-composite: intersect;
+    opacity: 0.9;
+    transition:
+      rotate 700ms var(--motiv-ease),
+      opacity var(--motiv-duration) var(--motiv-ease);
+  }
+
+  .motiv-materia-eclipse:hover .motiv-materia-eclipse__flare {
+    opacity: 1;
+  }
+
+  .motiv-materia-eclipse__disc {
+    inline-size: calc(var(--_disc) * 1%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 40% 36%,
+      color-mix(in oklch, var(--_sky), var(--motiv-materia-energy) 9%),
+      color-mix(in oklch, var(--_sky), var(--motiv-shadow-color) 55%) 70%
+    );
+    box-shadow:
+      0 0 0 var(--motiv-materia-line) color-mix(in oklch, var(--_ray) 80%, transparent),
+      0 0 6px color-mix(in oklch, var(--_ray) 70%, transparent),
+      inset 0 0 10px color-mix(in oklch, var(--motiv-materia-energy) 12%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motiv-materia-eclipse__flare {
+      transition: none;
+    }
+  }
+}
