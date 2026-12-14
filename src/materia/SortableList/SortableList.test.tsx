@@ -200,6 +200,23 @@ describe('materia SortableList', () => {
     expect(labels()).toEqual(['BetaSecond', 'Alpha', 'Gamma']);
   });
 
+  it('follows the rows when the list scrolls itself under a held pointer', () => {
+    render(<Controlled />);
+    const handle = screen.getByRole('button', { name: 'Move Alpha' });
+    const list = screen.getByRole('list');
+    const pointer = { pointerId: 7, button: 0, clientX: 10 };
+    fireEvent.pointerDown(handle, { ...pointer, clientY: 25 });
+    fireEvent.pointerMove(handle, { ...pointer, clientY: 30 });
+    list.scrollTop = 50;
+    act(() => {
+      list.dispatchEvent(new Event('scroll'));
+    });
+    expect(handle.closest('li')).toHaveStyle({ transform: 'translate(0px, 55px)' });
+    expect(status()).toHaveTextContent('Alpha moved to position 2 of 3.');
+    fireEvent.pointerUp(handle, { ...pointer, clientY: 30 });
+    expect(labels()).toEqual(['BetaSecond', 'Alpha', 'Gamma']);
+  });
+
   it('ignores secondary buttons', () => {
     render(<Controlled />);
     const handle = screen.getByRole('button', { name: 'Move Alpha' });

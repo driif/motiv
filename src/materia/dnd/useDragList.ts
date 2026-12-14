@@ -24,6 +24,8 @@ export type DragAnnouncement = {
 type Geometry = {
   items: Map<string, DOMRect>;
   containers: Map<string, DOMRect>;
+  /** Each container's own scroll position, since its contents move when it scrolls itself. */
+  scrolls: Map<string, { x: number; y: number }>;
   lifted: DOMRect;
   /** Where the first item sits inside its container, to place an item in an empty one. */
   inset: { x: number; y: number };
@@ -138,6 +140,9 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
     return {
       items,
       containers: boxes,
+      scrolls: new Map(
+        [...elements.containers].map(([id, el]) => [id, { x: el.scrollLeft, y: el.scrollTop }]),
+      ),
       lifted,
       inset: { x: first.left - box.left, y: first.top - box.top },
       gap: list ? Number.parseFloat(getComputedStyle(list).rowGap) || 0 : 0,
@@ -218,11 +223,17 @@ export function useDragList({ containers, slots = false, onDrop, announce }: Opt
     return { x, y: last ? last.bottom + gap : box.top + inset.y };
   }
 
-  /** How far a container has moved in the viewport since lift, when an ancestor scrolled. */
+  /** How far a container's contents have moved in the viewport since lift, by any scrolling. */
   function scrolled(d: Drag, id: string) {
+    const el = elements.containers.get(id);
     const then = d.geometry.containers.get(id);
-    const now = elements.containers.get(id)?.getBoundingClientRect();
-    return then && now ? { x: now.left - then.left, y: now.top - then.top } : { x: 0, y: 0 };
+    const from = d.geometry.scrolls.get(id);
+    if (!el || !then || !from) return { x: 0, y: 0 };
+    const now = el.getBoundingClientRect();
+    return {
+      x: now.left - then.left - (el.scrollLeft - from.x),
+      y: now.top - then.top - (el.scrollTop - from.y),
+    };
   }
 
   function pointerTarget(d: Drag, px: number, py: number): DragPlace {
